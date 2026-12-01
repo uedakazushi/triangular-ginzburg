@@ -14,7 +14,7 @@
 | 楕円正値錐 | 固有値・錐の二次不等式・初期値の記号恒等式、原始類の構成、既知結果との接続を点検 | 非埋込み応用の全節を独立に監査したわけではない |
 | Frobenius/Koszul模型・固定14型 | 積表、bar微分の符号、corner、完備化、既知代数からの被覆と非構成可能性の証明を読解 | Roos原論文全文は未確認。直接入力のMcCullough–Seceleanu Theorem 5.1を確認 |
 | 正則開領域 | `op:chain`, `op:balanced-open`, `op:344`, `op:quartic` の核の鎖・colon・階数層・因数分解を点検 | 全ての明示族と巨大行列を再計算したわけではない |
-| 論文III–V | 保存本文と証明書の対応を確認し、下記の有限計算を再現 | 全証明・全新規性を完全監査したとは扱わない。全冪の純性とfiltration閉包は未解決 |
+| 論文III–V | 保存本文と証明書の対応、HIO・高次Koszul双対・Ulrich/外積syzygyとの重点比較、下記の有限計算を確認 | 全証明・全新規性を完全監査したとは扱わない。全冪の純性とfiltration閉包は未解決 |
 
 詳しい一次資料と仮定は [文献比較](literature-review.md) と個別調査に記す。
 `claims.csv` の95主張を保持し、原稿ファイル・ラベルの存在を確認した。
@@ -75,8 +75,20 @@ python3 -m venv .venv
 LuaLaTeX・latexmk・BibTeXで五原稿と研究ノートを組版し、PDFとSyncTeXの出力を確認した。
 主原稿・分割稿・文献・外部定理参照を現在のパスへ統一した。
 全六文書で、未解決引用・未解決参照・欠字・overfull hbox/vboxは0。
-各PDFのテキスト抽出と、表紙・数式を含む代表頁の画像表示を確認した。
-全ページを等倍で精読・目視したという意味ではない。
+
+| 文書 | 最終頁数 |
+|---|---:|
+| triangular-ginzburg | 20 |
+| regular-locus | 35 |
+| white-surface-syzygies | 14 |
+| enlargement-obstructions | 12 |
+| finite-purity | 9 |
+| research-notes | 14 |
+| 合計 | 104 |
+
+各PDFのテキスト抽出を確認した。画像確認は、全頁の縮小一覧（引用追加前の103頁）と、
+最終版の各文書の冒頭4頁・末尾3頁、数式を含む代表頁で行った。
+最終追加した序論・参考文献に切れや重なりはない。全104頁の逐字校閲ではない。
 
 今回の実行環境には一部TeX依存が不足していたため、LuaTeX/LuaTeX-jaとIPAexを作業用環境に補い、
 ローカルformatとfont mapを生成して実行した。システム設定は変更していない。

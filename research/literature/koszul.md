@@ -58,6 +58,26 @@ Polishchuk–Positselski の[56]は R. Fröberg, T. Gulliksen, C. Löfwall, *Fla
 
 ## 正則開集合の監査と新規性の焦点
 
+### 2026年の Koszul filtration 文献との比較
+
+Emily Berghofer, Lisa Nicklasson, Peder Thompson, Thomas Westerbäck,
+*Constructing Koszul filtrations: existence and non-existence for G-quadratic algebras*,
+[arXiv:2602.06490v2](https://arxiv.org/abs/2602.06490v2)
+（2026-06-15改訂、[一次本文](https://arxiv.org/pdf/2602.06490v2)）も確認した。
+Introductionと§2は全体を可換標準次数付き代数 `R=k[x₁,…,xₙ]/I` に限定する。
+Theorem 3.8はquadratic Gröbner basisとG-set/strong G-setに対するcolonの線形性、
+Theorem 3.9は互いに素なsupportを持つ二項式のreduced quadratic Gröbner basisに対する具体化。
+Theorem 4.2はgeneric matrixの2-minor環、Theorem 4.3はquadratic Gröbner basisを持つ
+binomial edge idealの環にmonomial Koszul filtrationを与える。
+Theorem 1.2（詳細はTheorem 6.4）はG-quadraticでもKoszul filtrationを持たない例の存在を示す。
+具体的なTheorem 6.4はExample 6.1の12生成元代数を基礎体 `F₃` 上で扱う。
+これらは本稿の非可換三頂点代数、縮約の階数層、双方向の核の鎖、余次元評価を含む定理ではない。
+従って `op:chain`・`op:balanced-open` を既知に格下げする直接の包含は認められない。
+ただしfiltrationの有無を調べる計算方法の比較文献として有用であり、一般の
+G-quadratic性からfiltrationの存在を結論しないという注意を補強する。
+**版の注意:** arXiv metadataはv2で旧Theorem 3.7を訂正してTheorem 3.9へ置換したと明記する。
+v1のより広い主張をそのまま使わない。
+
 ### 等辺型
 
 `op:chain` は両方向無限鎖の存在を用いる。`ann(a_m)=a_{m+1}E` と、2次元以上で `a_m` を含む部分空間の積の全射性を次数別に点検した。2次元前段のcolon超平面に `a_{m−2}` を入れるために負の添字が必要であり、片方向鎖だけに弱めてはならない。
