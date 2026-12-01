@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "dimensions": [
+    4,
+    4,
+    4
+  ],
+  "field": "Q(q)",
+  "start_vertex": 0,
+  "actual": [
+    1,
+    4,
+    12,
+    33,
+    88,
+    232,
+    609,
+    1596,
+    4184
+  ],
+  "required": [
+    1,
+    4,
+    12,
+    33,
+    88,
+    232,
+    609,
+    1596,
+    4180
+  ],
+  "pivot_polynomials_in_variable_x": [
+    "(-1)",
+    "(-1)*x",
+    "(-1)*x + (-1)",
+    "(-1)*x + (-2)",
+    "(-1)*x + 1",
+    "(-1)*x^2 + (-1)*x",
+    "(-1)*x^2 + (-2)*x",
+    "(-1)*x^2 + (-3)*x + (-2)",
+    "(-1)*x^3 + (-2)*x^2 + x + 3",
+    "(-1)*x^3 + 2*x^2 + 8*x + (-1)",
+    "(-2)",
+    "(-2)*x",
+    "(-2)*x + (-1)",
+    "(-2)*x + (-2)",
+    "(-2)*x + 1",
+    "(-2)*x^3",
+    "(-2)*x^3 + (-4)*x^2 + 2*x + 6",
+    "(-2)*x^4 + (-3)*x^3 + 4*x^2 + 5*x + (-3)",
+    "(-4)",
+    "(-4)*x",
+    "1",
+    "2",
+    "2*x",
+    "2*x + (-1)",
+    "2*x + (-2)",
+    "2*x + 1",
+    "2*x + 2",
+    "2*x + 4",
+    "2*x^2 + 2*x + 2",
+    "2*x^2 + 4*x + 2",
+    "2*x^2 + 6*x + 4",
+    "2*x^2 + 8*x + 8",
+    "2*x^3 + 4*x^2 + (-2)*x + (-6)",
+    "2*x^3 + 4*x^2 + 2*x",
+    "3*x + (-1)",
+    "4",
+    "4*x + 4",
+    "4*x + 8",
+    "8*x^3 + 28*x^2 + 16*x + (-16)",
+    "x",
+    "x + (-1)",
+    "x + (-2)",
+    "x + 1",
+    "x + 2",
+    "x^2",
+    "x^2 + (-1)*x",
+    "x^2 + (-2)",
+    "x^2 + (-2)*x + 1",
+    "x^2 + 2*x",
+    "x^2 + 3*x + 2",
+    "x^2 + x",
+    "x^3",
+    "x^3 + 2*x^2 + (-1)*x + (-3)",
+    "x^3 + 3*x^2 + 2*x",
+    "x^3 + 4*x^2 + 5*x + 2"
+  ],
+  "records": [
+    {
+      "weight": 2,
+      "rows": 4,
+      "columns": 16,
+      "dimension": 12,
+      "seconds": 0.0007163219997892156
+    },
+    {
+      "weight": 3,
+      "rows": 16,
+      "columns": 48,
+      "dimension": 33,
+      "seconds": 0.003180314999553957
+    },
+    {
+      "weight": 4,
+      "rows": 48,
+      "columns": 132,
+      "dimension": 88,
+      "seconds": 0.023996394999812765
+    },
+    {
+      "weight": 5,
+      "rows": 132,
+      "columns": 352,
+      "dimension": 232,
+      "seconds": 0.14975381400017795
+    },
+    {
+      "weight": 6,
+      "rows": 352,
+      "columns": 928,
+      "dimension": 609,
+      "seconds": 1.6550024719999783
+    },
+    {
+      "weight": 7,
+      "rows": 928,
+      "columns": 2436,
+      "dimension": 1596,
+      "seconds": 18.606782565000685
+    },
+    {
+      "weight": 8,
+      "rows": 2436,
+      "columns": 6384,
+      "dimension": 4184,
+      "seconds": 212.58570288700048
+    }
+  ],
+  "seconds": 233.32149173900052,
+  "claim": "Every complex specialization is nonregular, by upper semicontinuity of the weight8 Jacobian component.",
+  "scope": "This family cannot exhibit arbitrary delay. It does not decide openness of the entire potential space."
+}

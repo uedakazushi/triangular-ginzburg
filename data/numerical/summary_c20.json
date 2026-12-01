@@ -1,0 +1,10 @@
+{
+  "limit_c": 20,
+  "total": 989,
+  "counts": {
+    "YES": 940,
+    "NO": 1,
+    "OPEN": 48
+  },
+  "scope": "Reduced triples only. OPEN is not a nonexistence assertion."
+}

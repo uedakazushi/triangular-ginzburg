@@ -1,0 +1,630 @@
+% !TeX root = ../finite-purity.tex
+\section{序論：有限の補助加群から逆 Serre 冪を制御する}
+\label{fp:introduction}
+
+基礎体 $k$ は標数零の代数閉体とする。加群は有限次元右加群である。
+大域次元二の有限次元代数 $\Lambda$ に対し、
+\[
+ \nu=-\otimes_\Lambda^{\mathbf L}D\Lambda,\qquad F=\nu^{-1}[2]
+\]
+とおく。$\Lambda$ が $2$-representation infinite であるという条件は、全ての $r\geq0$ について $F^r\Lambda$ が通常の加群となることである。
+Herschend--Iyama--Oppermann \cite{HIO2014} はこの条件を基礎に、高次 preprojective、preinjective、regular 部分圏を構築した。
+Keller の Calabi--Yau completion \cite{KellerCompletion} と higher preprojective 代数の理論
+\cite{GrantIyama} によって、この純性条件は三次ポテンシャルと Ginzburg 正則性を調べる際にも自然に現れる。
+
+本稿は、無限個の純性を有限個の加群と写像から証明する方法、およびその方法に必要な補助加群の性質を扱う。
+既知の有限個の純粋な $F^r\Lambda$ を通常の拡大で閉じるだけでは先へ進めない。
+一方、適切な補助加群が存在し、その有限 filtration が $F$ で保存されれば、全冪の純性を結論できる。
+この十分条件は、単なる有限次数の消滅検査とは異なり、帰納を支える具体的な閉性を要求する。
+
+さらに、三角 cut
+\[
+ \Lambda=k(0\xrightarrow{\,X\,}1\xrightarrow{\,Y\,}2)/(R),
+ \qquad(\dim X,\dim Y,\dim R)=(3,4,6)
+\]
+に対し、そのような補助加群の候補を明示的に構成する。
+一般の関係空間 $R$ には、$\operatorname{Gr}(2,Y)$ 内の二十一点から自然に例外加群 $N_K$ が得られる。
+さらに一点のパラメータ $[w]\in\mathbb P(Y)$ を用いて、非分裂拡張
+\[
+ 0\to N_K\to G_{K,w}\to Q_w\to0
+\]
+を作る。$G_{K,w}$ は次元ベクトル $(2,5,8)$、射影次元二、自己準同型環 $k$ を持ち、その最初の $F$ 像は加群である。
+これらの加群は、一般の cut で必要となる頂点零成分の下限二を達成する。
+
+二十一という数は、標準的な退化軌跡の交点理論から得られる。
+Thom--Porteous 公式については Pragacz \cite{Pragacz1988} を用いる。
+また標準的な高次 Auslander--Reiten 部分圏との比較には
+\cite[Theorem 4.17]{HIO2014} を用いる。
+本稿で新たに扱うのは、その退化軌跡からの具体的な加群構成、純性の有限証明書、および有限 filtration 法との関係である。
+Chan \cite{ChanWeighted2017} の幾何的な $2$-hereditary 条件とは、純性を保証する入力の種類が異なる。
+
+本稿の構成した加群について、全ての前進像が純粋であるとは主張しない。
+$F(G_{K,w})$ を有限個の補助加群で filtration する写像の構成は未解決であり、
+一般の $(3,4,6)$ cut の $2$-representation infinite 性も本稿の結論には含まれない。
+この区別の下で、以下の有限構造定理と明示的な加群族は独立した結論である。
+
+\section{有限 filtration による十分条件}
+\label{fp:certificate}
+
+非零有限次元代数 $\Lambda$ の大域次元を高々二とする。
+有限次元右加群を用い、$T_r=F^r\Lambda$ とおく。
+$\nu T_r=T_{r-1}[2]$ である。
+有限族 $\mathcal G=\{G_1,\ldots,G_s\}$ に対し、
+$\operatorname{Filt}(\mathcal G)$ を因子が $G_i$ のいずれかである有限 filtration を持つ加群の圏、
+$\mathcal C=\operatorname{add}\operatorname{Filt}(\mathcal G)$ と書く。
+
+\begin{theorem}\label{fp:finite-certificate}
+$F=-\otimes_\Lambda^{\mathbf L}\theta$ とし、
+$\theta\simeq M$ が有限次元両側加群 $M$ によって表されると仮定する。
+次の三条件が成立すれば、全ての $r\geq0$ について $T_r$ は加群である。
+\begin{enumerate}
+\item $\Lambda\in\mathcal C$。
+\item 全 $i$ について $\operatorname{Tor}_{1,2}^{\Lambda}(G_i,M)=0$。
+\item 全 $i$ について $G_i\otimes_\Lambda M\in\mathcal C$。
+\end{enumerate}
+また $F|_{\mathcal C}$ は完全自己関手であり、
+$N,N'\in\mathcal C$、$q\geq0$ に対して
+\[
+ \operatorname{Ext}^q_\Lambda(FN,FN')
+ \simeq\operatorname{Ext}^q_\Lambda(N,N')
+\]
+である。
+\end{theorem}
+\begin{proof}
+まず $\mathcal C$ は拡大閉である。
+$X,Y\in\mathcal C$ の拡大に、それぞれを filtered module の直和因子として実現する補加群の分裂拡大を加える。
+得られた中項は filtered なので、元の中項は $\mathcal C$ に属する。
+
+$\operatorname{Tor}_{>0}(-,M)=0$ を満たす加群の類は、長完全列により拡大、有限直和、直和因子で閉じる。
+大域次元の仮定と第二条件により、この類は $\mathcal C$ を含む。
+従って $\mathcal C$ の短完全列を $-\otimes_\Lambda M$ に送っても完全である。
+第三条件から filtration 長による帰納と直和因子の保存を用いて
+$N\otimes_\Lambda M\in\mathcal C$ が全 $N\in\mathcal C$ に従う。
+そのような $N$ では導来 tensor が通常の tensor に等しい。
+第一条件から反復すれば全 $T_r$ の純性を得る。
+最後の Ext 同型は $F$ が導来自己同値であることから従う。
+\end{proof}
+
+この定理の有限入力は、加群の作用行列、長さ高々二の射影分解、filtration の包含・商写像、および必要な直和分解の写像である。
+有限個のコホモロジー消滅だけでなく、第三条件の帰還が本質である。
+
+\begin{proposition}\label{fp:prefix-rigidity}
+$T_0,\ldots,T_N$ が加群ならば、$0\leq i,j\leq N$ について
+\[
+ \operatorname{Ext}^1(T_i,T_j)=0,\qquad
+ \operatorname{Hom}(T_i,T_j)=0\quad(i>j).
+\]
+$i\leq j$ では正次数の Ext は全て消え、
+$\operatorname{Hom}(T_i,T_j)=\operatorname{Hom}(\Lambda,T_{j-i})$ である。
+$i>j$ では
+$\operatorname{Ext}^2(T_i,T_j)
+=D\operatorname{Hom}(\Lambda,T_{i-j-1})$ である。
+従ってこれらの加群の拡大・直和因子閉包は単なる additive closure であり、$T_{N+1}$ を含まない。
+\end{proposition}
+\begin{proof}
+$i\leq j$ では $F^{-i}$ を適用し、射影加群 $\Lambda$ から加群 $T_{j-i}$ への Ext を計算する。
+$i>j$ では Serre 双対性により
+\[
+ \operatorname{Hom}(T_i,T_j[q])
+ =D\operatorname{Hom}(T_j,T_{i-1}[2-q])
+ =D\operatorname{Hom}(\Lambda,T_{i-j-1}[2-q]).
+\]
+これが全ての消滅と同型を与える。
+拡大が分裂することから閉包は additive closure である。
+また $j\leq N$ について、$T_{N+1}$ 自身が加群かどうかにかかわらず
+\[
+ \operatorname{Hom}_{D^b}(T_{N+1},T_j)
+ =D\operatorname{Hom}_{D^b}(\Lambda,T_{N-j}[2])=0.
+\]
+非零の $T_{N+1}$ がその additive closure の直和因子なら、分裂単射が零となって矛盾する。
+\end{proof}
+
+\section{補助加群に必要な性質}
+\label{fp:obstructions}
+
+\begin{proposition}\label{fp:pd-obstruction}
+$T_1$ が加群ならば
+\[
+ \operatorname{Hom}(T_1,G)=D\operatorname{Ext}^2(G,\Lambda)
+\]
+である。定理 \ref{fp:finite-certificate} の補助族は少なくとも一つ
+$\operatorname{Ext}^2(G_i,\Lambda)\ne0$ を持つ。
+さらに、全補助加群が
+$G_i\simeq F^{s_i}N_i$、$s_i\geq0$、$\operatorname{pd}N_i\leq1$
+の有限直和の直和因子であるような証明は存在しない。
+\end{proposition}
+\begin{proof}
+第一の同型は $\nu T_1=\Lambda[2]$ に Serre 双対性を適用したものである。
+もし全 Ext が零なら、$\operatorname{Hom}(T_1,-)$ は補助加群からの拡大・直和因子閉包上で零になる。
+しかし証明条件によって $T_1$ 自身がそこに入り、恒等写像と矛盾する。
+
+後半では証明条件が全 $T_r$ の純性を導くことを先に用いる。
+全 $s_i$ より大きな $r$ を選ぶと
+\[
+ \operatorname{Hom}(T_r,F^{s_i}N_i)
+ =D\operatorname{Ext}^2(N_i,T_{r-s_i-1})=0.
+\]
+同じ閉性と $T_r\in\mathcal C$ により矛盾する。
+\end{proof}
+
+\begin{proposition}\label{fp:standard-obstruction}
+$\Lambda$ が $2$-representation infinite と仮定し、
+\[
+ \mathcal P=\operatorname{add}\{T_r:r\geq0\},\qquad
+ \mathcal R=\{R:F^jR\in\operatorname{mod}\Lambda\text{ for all }j\in\mathbb Z\}
+\]
+とおく。$\mathcal P\vee\mathcal R$ の有限族からは定理 \ref{fp:finite-certificate} の証明を作れない。
+特に、同定
+$\mathcal C^0=\mathcal P\vee\mathcal R\vee\mathcal I$
+\cite[Theorem 4.17]{HIO2014} の下で、そのような証明には $\mathcal C^0$ の外の補助加群が必要である。
+\end{proposition}
+\begin{proof}
+$R\in\mathcal R$ について
+\[
+ \operatorname{Ext}^1(T_a,R)
+ =\operatorname{Ext}^1(\Lambda,F^{-a}R)=0,\qquad
+ \operatorname{Ext}^1(R,T_a)=D\operatorname{Ext}^1(T_{a+1},R)=0.
+\]
+$\mathcal R$ は拡大・直和因子で閉じる。
+有限補助族に現れる preprojective 成分はある $T_0,\ldots,T_N$ の additive closure に入るので、
+その拡大閉包は
+$\operatorname{add}(T_0\oplus\cdots\oplus T_N)\vee\mathcal R$
+に含まれる。
+$T_{N+1}$ がここに属すれば、低い preprojective への Hom 消滅から $\mathcal R$ に属す。
+しかし $F^{-(N+2)}T_{N+1}=D\Lambda[-2]$ は加群でなく矛盾する。
+
+preinjective の非零成分 $F^{-a}I$、$I=\nu P$ は、
+$a+1$ 回前進すると $P[2]$ になる。
+証明条件は全前進像の純性を強制するので、補助加群はその成分を持たない。
+従って全補助加群が $\mathcal C^0$ にあるとすれば、既に排除した $\mathcal P\vee\mathcal R$ 内にある。
+\end{proof}
+
+この証明は、固定した regular 加群への Hom が最終的に消えるという原理を用いていない。
+実際、非零の $R\in\mathcal R$ に対して
+$\operatorname{Hom}(T_r,R)=\operatorname{Hom}(\Lambda,F^{-r}R)\ne0$
+が全 $r\geq0$ で成立する。
+
+\subsection{一般の三・四・六型における頂点成分の下限}
+
+ここから $X:0\to1$、$Y:1\to2$、
+$\dim X=3$、$\dim Y=4$、$R\subset X\otimes Y$、$\dim R=6$ とする。
+右射影加群を $P_i=e_i\Lambda$ と書き、道は左から右に合成する。
+
+\begin{proposition}\label{fp:minimal-bound}
+$R$ と $R^\perp$ がともに非零分解可能テンソルを含まないとする。
+$\dim Ne_0\leq1$ で $F(N)$ が加群なら、$\operatorname{pd}N\leq1$ である。
+従って有限 filtration の証明には
+$\dim G_ie_0\geq2$ かつ $\operatorname{Ext}^2(G_i,\Lambda)\ne0$
+となる補助加群が少なくとも一つ必要である。
+仮定は $R$ の非空 Zariski 開集合上で成立する。
+\end{proposition}
+\begin{proof}
+$Ne_0=0$ の場合は hereditary な部分箙に支持されるので明らかである。
+$Ne_0=k$ とし、矢写像 $f:X\to Ne_1$ の階数を $r$ とする。
+$r=0$ なら $S_0=I_0=\nu P_0$ が直和因子となり、
+$F(S_0)=P_0[2]$ が純性に反する。
+$r=1$ なら $f(x)=\alpha(x)\ell$ と書ける。
+$R^\perp$ の仮定から $(\alpha\otimes1)(R)=Y$ なので、
+全 $Y$ 矢は $\ell$ を消す。
+従って次元 $(1,1,0)$ の加群が直和因子となる。
+一方、
+\[
+ F_*=\begin{pmatrix}1&-3&6\\3&-8&14\\6&-14&21\end{pmatrix}
+\]
+はこの次元を $(-2,-5,-8)$ に送るので、その $F$ 像は加群にはなれない。
+
+$r=2,3$ の場合、射影被覆の核 $K$ は $Ke_0=0$、
+$Ke_1=\ker f$ を満たす。
+$r=3$ なら $K$ は頂点二だけに支持され射影的である。
+$r=2$ なら $\ker f=kx$ であり、
+$Y\to(X\otimes Y)/R,\ y\mapsto xy$ は $R$ の仮定で単射である。
+従って $K\simeq P_1\oplus P_2^m$ となり、やはり射影的である。
+最後に一般の $\mathbb P(R)=\mathbb P^5$ は
+$\mathbb P^{11}$ 内の五次元 Segre 多様体を避ける。
+双対側も同様であり、Grassmannian の既約性により二つの開条件を同時に課せる。
+\end{proof}
+
+\section{二十一個の退化点と例外加群}
+\label{fp:twentyone}
+
+\begin{theorem}\label{fp:exceptionals}
+一般の $R\in\operatorname{Gr}(6,X\otimes Y)$ に対して
+\[
+ \mathcal J_R=
+ \{K\in\operatorname{Gr}(2,Y):\dim(R\cap(X\otimes K))\geq2\}
+\]
+は二十一個の被約点からなり、各交わりは二次元である。
+各点 $K$ は自然な例外加群 $N_K$ を定める。その極小分解は
+\[
+ 0\to P_2\to P_1^2\to P_0^2\to N_K\to0
+\]
+であり、次元は $(2,4,5)$ である。
+異なる $K$ は異なる同型類を与える。
+また
+\[
+ \operatorname{Hom}(N_K,P_i)=\operatorname{Ext}^1(N_K,P_i)=0,\qquad
+ \bigl(\dim\operatorname{Ext}^2(N_K,P_i)\bigr)_{i=0}^2=(2,2,1).
+\]
+従って $F^{-1}(N_K)$ は次元 $(2,2,1)$ の加群である。
+\end{theorem}
+\begin{proof}
+$H=\operatorname{Gr}(2,Y)$ の普遍商束を $\mathcal Q$ とする。
+$\mathcal J_R$ は階数六の写像
+$R\otimes\mathcal O_H\to X\otimes\mathcal Q$
+の階数四以下の退化集合である。
+枠付きの $R$ を変えると各 $K$ での全行列へ評価が全射なので、
+一般の階数四の集合は滑らかな零次元集合で、階数三以下は期待余次元九により空である。
+
+Thom--Porteous 公式 \cite[p.\ 414]{Pragacz1988} により長さは
+$\int_H(c_2^2-c_1c_3)(X\otimes\mathcal Q)$ である。
+$h=c_1(\mathcal Q)$、$t=c_2(\mathcal Q)$ とすると
+\[
+ c_1=3h,\quad c_2=3h^2+3t,\quad c_3=h^3+6ht,\quad
+ c_2^2-c_1c_3=6h^4+9t^2.
+\]
+$\int_Hh^4=2$、$\int_Ht^2=1$ なので長さは $21$ であり、特に空ではない。
+
+$A_K=R\cap(X\otimes K)$、$V=A_K^*$ とする。
+恒等元 $1_{A_K}\in V\otimes X\otimes K$ は
+$\ell:K^*\to V\otimes X$ を定める。
+$\ell$ を矢の係数とする $K^*\otimes P_1\to V\otimes P_0$ の余核を $N_K$ とする。
+一般の $R$ は分解可能テンソルを含まないので、$A_K$ は全非零元が階数二である行列束である。
+適切な基底を取れば
+\[
+ A_K=\langle x_0y_0+x_1y_1,\ x_1y_0+x_2y_1\rangle,\qquad
+ L:=\operatorname{im}\ell=
+ \langle a_0x_0+a_1x_1,\ a_0x_1+a_1x_2\rangle.
+\]
+この正規形は $\mathbb P(A_K)=\mathbb P^1$ 上の完全列
+$0\to K^*\otimes\mathcal O(-1)\to X\otimes\mathcal O\to\mathcal O(2)\to0$
+の切断を取れば得られる。
+
+$Q=Y/K$、$C_0=(X\otimes Q)/\operatorname{im}R$ とする。
+退化軌跡の接写像は
+\[
+ L\otimes Q\simeq\operatorname{Hom}(K,Q)
+ \longrightarrow\operatorname{Hom}(A_K,C_0)\simeq V\otimes C_0,
+ \quad t\longmapsto-\bigl[(1\otimes t)|_{A_K}\bigr]
+\]
+である。横断性によりこれは同型である。
+頂点二での $P_1^2\to P_0^2$ の核は
+$(L\otimes Y)\cap(V\otimes R)$ であり、
+商 $Y/K$ に写すと上の接写像の核に入る。
+従ってこの核は $(L\otimes K)\cap(V\otimes A_K)$ に等しく、
+正規形から $\ell_0y_0+\ell_1y_1$ の張る一次元空間である。
+これが $P_2$ を与え、表示された極小分解を得る。
+
+$N_K$ は頂点零から生成されるので、自己準同型は $L\subset V\otimes X$ を保つ $V$ の自己準同型である。
+正規形の係数比較によりそれはスカラーに限る。
+また
+\[
+ \operatorname{Ext}^2(N_K,N_K)
+ = (N_K)_2/((N_K)_1K)
+ \simeq\operatorname{coker}(L\otimes Q\to V\otimes C_0)=0.
+\]
+自己 Euler 数は
+$4+16+25-24-80+60=1$ なので $\operatorname{Ext}^1(N_K,N_K)=0$ である。
+$P_i$ への Hom 複体は、$i=0$ で
+$A_K\hookrightarrow X\otimes K\to(X\otimes Y)/R$、
+$i=1$ で $0\to K\hookrightarrow Y$、
+$i=2$ で最後の $k$ のみである。
+これが全 Ext 次元を与える。
+$F^{-1}=\nu[-2]$ と Serre 双対性により逆方向純性も従う。
+極小分解の第二微分の矢成分から $K$ が回復するので同型類は相異なる。
+\end{proof}
+
+\section{前進純性を持つ拡張加群}
+\label{fp:extensions}
+
+\begin{theorem}\label{fp:extension-main}
+一般の関係空間 $R$ について、全二十一個の $N_K$ はさらに
+\[
+ F(N_K)\in\operatorname{mod}\Lambda,\qquad
+ \underline{\dim}F(N_K)=(20,44,61)
+\]
+を満たす。
+共通の一般の $[w]\in\mathbb P(Y)$ を選ぶと、
+\[
+ Q_w=\operatorname{coker}(P_2\xrightarrow{w}P_1),\qquad
+ \underline{\dim}Q_w=(0,1,3)
+\]
+は $F(Q_w)$ が加群であることを満たし、その次元は $(15,34,49)$ である。
+また
+\[
+ \operatorname{Hom}(Q_w,N_K)=\operatorname{Hom}(N_K,Q_w)=0,\qquad
+ \dim\operatorname{Ext}^1(Q_w,N_K)=1.
+\]
+非零拡張の中項 $G=G_{K,w}$ は同型を除いて一意で、
+\[
+ \underline{\dim}G=(2,5,8),\quad
+ \operatorname{pd}G=2,\quad \operatorname{End}(G)=k,\quad
+ \underline{\dim}F(G)=(35,78,110),
+\]
+かつ $F(G)$ は加群である。
+さらに
+\[
+ \begin{array}{c|ccc}
+ &P_0&P_1&P_2\\\hline
+ \dim\operatorname{Ext}^1(G,P_i)&3&3&1\\
+ \dim\operatorname{Ext}^2(G,P_i)&2&2&1
+ \end{array},
+ \qquad
+ (\dim\operatorname{Ext}^j(G,G))_{j=0}^2=(1,3,1).
+\]
+異なる $(K,[w])$ は異なる同型類を定める。
+\end{theorem}
+
+\subsection{純性を調べる有限複体}
+
+まず純性の検証を具体化する。
+右加群 $U,V$ の成分を $U_i,V_i$ とし、
+$r_j=\sum_{x,y}r_{xyj}x\otimes y$ を関係式の基底とする。
+$\operatorname{Ext}^\bullet(U,V)$ は複体
+\begin{equation}\label{fp:hom-complex}
+ \begin{split}
+ C^0(U,V)&=\bigoplus_i\operatorname{Hom}(U_i,V_i),\\
+ C^1(U,V)&=\operatorname{Hom}(U_0\otimes X,V_1)
+       \oplus\operatorname{Hom}(U_1\otimes Y,V_2),\\
+ C^2(U,V)&=\operatorname{Hom}(U_0\otimes R,V_2)
+ \end{split}
+\end{equation}
+のコホモロジーであり、微分は
+\[
+ d^0(f)_x=V_xf_0-f_1U_x,\quad
+ d^0(f)_y=V_yf_1-f_2U_y,\quad
+ d^1(a,b)_{r_j}=\sum_{x,y}r_{xyj}(V_ya_x+b_yU_x)
+\]
+である。
+実際、その元となる射影分解は
+\[
+ 0\to U_0\otimes R\otimes P_2
+ \to(U_0\otimes X\otimes P_1)\oplus(U_1\otimes Y\otimes P_2)
+ \to\bigoplus_iU_i\otimes P_i\to U\to0.
+\]
+頂点零では自明、頂点一では $a\mapsto(a,-U_Xa)$ の単射を使う。
+頂点二では第一微分が
+\[
+ (a,b)\longmapsto
+ (\overline a,-(U_X\otimes1)a+b,-U_Yb)
+\]
+であり、その核は $a\in U_0\otimes R$、$b=(U_X\otimes1)a$ と正確に記述される。
+これが分解の完全性を証明する。
+
+$I_i=\nu P_i$ とすると、Serre 双対性により
+\begin{equation}\label{fp:purity-test}
+ H^{j-2}(F(V))e_i\simeq\operatorname{Ext}^j(I_i,V),\qquad
+ \dim H^{2-j}(F^{-1}(V))e_i=\dim\operatorname{Ext}^j(V,P_i).
+\end{equation}
+従って前進純性は、各 $i$ で Hom と $\operatorname{Ext}^1$ が消えるという有限条件である。
+
+\subsection{非空性の有理数証明書}
+
+$K=\langle y_0,y_1\rangle$ として
+$r_1=x_0y_0+x_1y_1$、$r_2=x_1y_0+x_2y_1$ を選ぶ。
+残る関係式は
+\begin{equation}\label{fp:relations}
+ \begin{pmatrix}r_3\\r_4\\r_5\\r_6\end{pmatrix}
+ =
+ \begin{pmatrix}x_0y_2\\x_0y_3\\x_1y_2\\x_1y_3\end{pmatrix}
+ +
+ \begin{pmatrix}
+ 0&1&2&2&0&-1\\
+ 1&-2&0&-2&-1&1\\
+ -1&1&-1&-1&-2&2\\
+ 2&-2&1&-1&0&1
+ \end{pmatrix}
+ \begin{pmatrix}x_0y_1\\x_1y_1\\x_2y_0\\x_2y_1\\x_2y_2\\x_2y_3\end{pmatrix}.
+\end{equation}
+$X\otimes(Y/K)$ の座標を $(x_0y_2,x_0y_3,x_1y_2,x_1y_3,x_2y_2,x_2y_3)$ とすると、
+$\operatorname{im}R$ の商写像は
+\[
+ \begin{pmatrix}0&1&2&0&1&0\\1&-1&-2&-1&0&1\end{pmatrix}
+\]
+である。
+接写像の行列と行列式は
+\[
+ J=\begin{pmatrix}
+ 0&-2&-1&0\\-2&-1&0&0\\-1&2&1&1\\2&0&1&-1
+ \end{pmatrix},\qquad\det J=5.
+\]
+従ってこの点は横断的である。
+
+上の関係式と $N=N_K$ を \eqref{fp:hom-complex} に代入すると次の有限行列を得る。
+\[
+ \begin{array}{c|c|c|c}
+ (U,V)&(\dim C^0,\dim C^1,\dim C^2)&
+ (\operatorname{rank}d^0,\operatorname{rank}d^1)&
+ (\dim\operatorname{Ext}^0,\dim\operatorname{Ext}^1,\dim\operatorname{Ext}^2)\\\hline
+ (I_0,N)&(2,12,30)&(2,10)&(0,0,20)\\
+ (I_1,N)&(10,56,90)&(10,46)&(0,0,44)\\
+ (I_2,N)&(33,152,180)&(33,119)&(0,0,61)\\
+ (N,P_0)&(44,114,72)&(44,70)&(0,0,2)\\
+ (N,P_1)&(24,70,48)&(24,46)&(0,0,2)\\
+ (N,P_2)&(5,16,12)&(5,11)&(0,0,1)\\
+ (N,N)&(45,104,60)&(44,60)&(1,0,0)
+ \end{array}
+\]
+さらに $w=y_2$ では $N_1\xrightarrow{w}N_2$ の階数は四であり、
+$a_0x_0y_0$ の像はその余核の非零元を与える。
+$Q=Q_{y_2}$ については
+\[
+ \begin{array}{c|c|c|c}
+ (U,V)&(\dim C^0,\dim C^1,\dim C^2)&
+ (\operatorname{rank}d^0,\operatorname{rank}d^1)&
+ (\dim\operatorname{Ext}^0,\dim\operatorname{Ext}^1,\dim\operatorname{Ext}^2)\\\hline
+ (I_0,Q)&(0,3,18)&(0,3)&(0,0,15)\\
+ (I_1,Q)&(1,21,54)&(1,20)&(0,0,34)\\
+ (I_2,Q)&(7,66,108)&(7,59)&(0,0,49)
+ \end{array}
+\]
+を得る。添付の \texttt{verify\_minimal\_auxiliaries\_346.py} は
+\eqref{fp:relations} から作用行列と上の微分を生成し、
+$d^1d^0=0$、全階数、射影分解および拡張の写像を有理数上で検証する。
+これは一つのテンソルの有限証明書であり、一般性への移行は次の幾何学的な議論による。
+
+$\mathcal B=\operatorname{Gr}(6,X\otimes Y)$ とし、
+\[
+ \mathcal J=\{(K,A_0,R):K\in\operatorname{Gr}(2,Y),\
+ A_0\in\operatorname{Gr}(2,X\otimes K),\ A_0\subset R\}
+\]
+を考える。
+これは Grassmann 束を二度取った滑らかな既約射影多様体であり、
+$\dim\mathcal J=4+8+24=36=\dim\mathcal B$ である。
+一般の $R$ について $A_0=R\cap(X\otimes K)$ は一意なので、
+$\mathcal J\to\mathcal B$ は非空開集合上で次数二十一の有限 étale 射になる。
+上の純性・階数条件は $\mathcal J$ の開条件であり、証明書により非空である。
+その補集合の閉包は次元高々三十五なので、その射影像を除けば全二十一点で同時に成立する。
+$w$ に関する条件も $\mathcal J\times\mathbb P(Y)$ 上の同じ議論で扱える。
+従って一般の $R$ を固定した後、全 $K$ に共通の一般の $w$ を選べる。
+
+\subsection{拡張と自己拡張の計算}
+
+\begin{proof}[定理 \ref{fp:extension-main} の証明]
+前節の有限複体と開条件の議論で $F(N)$ と $F(Q_w)$ の純性を得た。
+$N$ は頂点零から生成され、$Q_we_0=0$ なので
+$\operatorname{Hom}(N,Q_w)=0$ である。
+$Q_w$ の分解から
+\[
+ 0\to\operatorname{Hom}(Q_w,N)\to N_1\xrightarrow{w}N_2
+ \to\operatorname{Ext}^1(Q_w,N)\to0
+\]
+を得る。中央の階数は四なので Hom は零、Ext は一次元である。
+
+$N_2/N_1w$ の非零元 $v$ を選び、
+\[
+ G=\operatorname{coker}\bigl(P_2\to N\oplus P_1,\quad1\mapsto(v,-w)\bigr)
+\]
+とする。$w\ne0$ より $N\to G$ は単射、商は $Q_w$ である。
+非零の拡張類はスカラー倍で移り合うので、中項は同型を除いて一意である。
+$N=(Ge_0)\Lambda$ は内在的に回復できる。
+$\operatorname{Hom}(Q_w,N)=0$ により
+$\operatorname{End}(G)\hookrightarrow\operatorname{End}(N)\oplus\operatorname{End}(Q_w)=k^2$
+であり、非零拡張と可換な二スカラーは等しいから $\operatorname{End}(G)=k$ である。
+$N$ の極小分解から $K$ を、$Q_w$ の分解から $kw$ を回復できる。
+
+$v$ を $P_0^2e_2$ の元 $\widetilde v$ に持ち上げると極小分解は
+\[
+ 0\to P_2\xrightarrow{(d_2,0)^t}P_1^2\oplus P_2
+ \xrightarrow{\left(\begin{smallmatrix}d_1&\widetilde v\\0&-w\end{smallmatrix}\right)}
+ P_0^2\oplus P_1\to G\to0.
+\]
+ここで $d_1,d_2$ は $N$ の分解の写像である。
+完全性は余核の構成から、極小性は全ての成分が正の道長を持つことから従う。
+
+$F$ を拡張の三角に作用させれば、両端の純性から
+$0\to F(N)\to F(G)\to F(Q_w)\to0$ を得る。
+従って $F(G)$ は加群で、次元は両端の和である。
+
+一般の $R$ が分解可能テンソルを含まないことから
+$X\to(X\otimes Y)/R,\ x\mapsto xw$ は単射である。
+$Q_w$ の分解を使うと
+$\operatorname{Hom}(Q_w,P_i)=0$、
+$(\dim\operatorname{Ext}^1(Q_w,P_i))=(3,3,1)$ となる。
+定理 \ref{fp:exceptionals} と拡張の長完全列を合わせれば、$G$ の $P_i$ への二段の Ext の表を得る。
+
+極小分解から $\operatorname{Ext}^2(G,G)=G_2/(G_1K)$ である。
+$\operatorname{Ext}^2(N,N)=0$ より $N_1K=N_2$ である。
+商 $G_2/N_2=Y/kw$ における $G_1K$ の像は $(K+kw)/kw$ で、
+一般の $w$ は $K$ に属さないので次元二である。
+従って $\dim\operatorname{Ext}^2(G,G)=8-5-2=1$ である。
+Euler 行列
+\[
+ E=\begin{pmatrix}1&-3&6\\0&1&-4\\0&0&1\end{pmatrix}
+\]
+に対して $(2,5,8)E(2,5,8)^t=-1$ であるから、
+$\operatorname{End}(G)=k$ と合わせて $\dim\operatorname{Ext}^1(G,G)=3$ となる。
+\end{proof}
+
+\begin{lemma}\label{fp:first-purity-open}
+一般の $R$ では $T_1=F\Lambda$ は加群である。
+\end{lemma}
+\begin{proof}
+関係式 \eqref{fp:relations} に対して、複体 \eqref{fp:hom-complex} に
+$U=I_i,V=P_j$ を入れた計算は全 $i,j$ で
+$\operatorname{Ext}^{0,1}(I_i,P_j)=0$ を与える。
+具体的に、行を $i$、列を $j$ として、複体の次元と二つの階数は
+\[
+\begin{array}{c|ccc}
+ &j=0&j=1&j=2\\\hline
+ i=0&(1,9,36;1,8)&(0,3,24;0,3)&(0,0,6;0,0)\\
+ i=1&(6,51,108;6,45)&(1,25,72;1,24)&(0,4,18;0,4)\\
+ i=2&(24,150,216;24,126)&(8,82,144;8,74)&(1,16,36;1,15)
+\end{array}
+\]
+である。全てのセルで第一の階数は $\dim C^0$、
+二階数の和は $\dim C^1$ である。
+添付の補助スクリプト \texttt{verify\_first\_purity\_346.py} が同じ有理数入力からこの表を検証する。
+式 \eqref{fp:purity-test} と開性によって非空開集合上の純性が従う。
+\end{proof}
+
+\begin{corollary}\label{fp:outside}
+上の一般性の条件と補題 \ref{fp:first-purity-open} の開条件を同時に課すと
+\[
+ \dim\operatorname{Hom}(T_1,G_{K,w})=5,\qquad
+ \dim\operatorname{Ext}^1(T_1,G_{K,w})=7.
+\]
+もし $\Lambda$ が $2$-representation infinite なら、
+$G_{K,w}$ は $\mathcal C^0=\mathcal P\vee\mathcal R\vee\mathcal I$ の外にある。
+\end{corollary}
+\begin{proof}
+$\nu T_1=\Lambda[2]$ により
+$\operatorname{Hom}(T_1,G)=D\operatorname{Ext}^2(G,\Lambda)$、
+$\operatorname{Ext}^1(T_1,G)=D\operatorname{Ext}^1(G,\Lambda)$ である。
+前定理の表の行和が五と七を与える。
+$2$-representation infinite の仮定下で
+\cite[Theorem 4.17]{HIO2014} の $\mathcal C^0$ は
+$\operatorname{Ext}^1(\mathcal P\vee\mathcal I,-)=0$ によって特徴づけられ、
+$T_1\in\mathcal P$ だから最後の主張が従う。
+\end{proof}
+
+$T_1$ の純性も有限の有理数証明書と開性によって保証された。
+ただし全 $T_r$ の純性は別問題である。
+二十一個の例外加群と $G$ の構成に、全冪純性を仮定する必要はない。
+
+\section{有限 filtration が実際に閉じる例}
+\label{fp:beilinson}
+
+補助加群への障害が、有限 filtration 法そのものの不可能性を意味しないことを例示する。
+$\mathbb P^2$ の Beilinson 代数を
+$\mathcal T=\mathcal O(2)\oplus\mathcal O(1)\oplus\mathcal O$ と
+$\Phi=\mathbf R\operatorname{Hom}(\mathcal T,-)$ によって表す。
+このとき $F$ は $\mathcal O(3)$ の tensor に対応する
+\cite[Example 2.15]{HIO2014}。
+直線 $L$ と点 $p\in L$ を固定し、
+\[
+ G_0=\Phi\mathcal O,\qquad
+ G_1=\Phi\mathcal O_L(1),\qquad G_2=\Phi k(p)
+\]
+とする。これらは全て加群である。
+
+\begin{proposition}\label{fp:beilinson-certificate}
+この三加群は定理 \ref{fp:finite-certificate} の証明を与える。
+$\Lambda$ の filtration の因子多重度は $(3,3,1)$ であり、
+$F(G_i)$ の因子多重度は列順に
+\[
+ B=\begin{pmatrix}1&0&0\\3&1&0\\3&3&1\end{pmatrix}
+\]
+である。
+\end{proposition}
+\begin{proof}
+$n\geq0$ の $\mathcal O(n)$、$m\geq1$ の $\mathcal O_L(m)$、
+および $k(p)$ は $\mathcal T$ に対し高次コホモロジーを持たない。
+$n\geq1,m\geq2$ に対する
+\[
+ 0\to\mathcal O(n-1)\to\mathcal O(n)\to\mathcal O_L(n)\to0,
+ \qquad
+ 0\to\mathcal O_L(m-1)\to\mathcal O_L(m)\to k(p)\to0
+\]
+は従って $\Phi$ の下で短完全列を与える。
+$\Lambda=\Phi(\mathcal O\oplus\mathcal O(1)\oplus\mathcal O(2))$ に適用すれば
+$3G_0,3G_1,G_2$ の filtration を得る。
+同じ列を $\mathcal O(3),\mathcal O_L(4),k(p)$ に適用すれば上の係数行列を得る。
+$F(G_i)$ の純性は正の twist のコホモロジー消滅から従い、
+これは $\operatorname{Tor}_{1,2}(G_i,M)=0$ と同値である。
+\end{proof}
+
+点加群 $G_2$ の次元は $(1,1,1)$、射影次元は二であり、
+$0\to P_2\to P_1^2\to P_0\to G_2\to0$ を持つ。
+また $F(G_2)\simeq G_2$、$\dim\operatorname{Hom}(T_r,G_2)=3$ が全 $r$ で成立する。
+この例は必要な射影次元二の補助加群と実際の filtration 閉性を同時に備える。
+一般の三・四・六型については、これに対応する閉性の写像の構成が次の問題となる。

@@ -1,0 +1,990 @@
+a,b,c,C,status,PBW,elliptic,reason
+3,3,3,0,YES,True,True,Markov equality
+3,3,4,-2,NO,False,False,"universal (3,3,4) obstruction"
+3,4,4,-7,YES,True,False,PBW
+3,4,5,-10,YES,False,True,elliptic helix
+3,4,6,-11,OPEN,False,False,outside the proved construction regions
+3,5,5,-16,YES,True,False,PBW
+3,5,6,-20,OPEN,False,False,outside the proved construction regions
+3,5,7,-22,YES,False,True,elliptic helix
+3,6,6,-27,YES,True,False,PBW
+3,6,7,-32,OPEN,False,False,outside the proved construction regions
+3,6,8,-35,OPEN,False,False,outside the proved construction regions
+3,6,9,-36,YES,False,True,elliptic helix
+3,7,7,-40,YES,True,False,PBW
+3,7,8,-46,YES,False,True,elliptic helix
+3,7,9,-50,OPEN,False,False,outside the proved construction regions
+3,7,10,-52,YES,False,True,elliptic helix
+3,8,8,-55,YES,True,False,PBW
+3,8,9,-62,OPEN,False,False,outside the proved construction regions
+3,8,10,-67,OPEN,False,False,outside the proved construction regions
+3,8,11,-70,YES,False,True,elliptic helix
+3,8,12,-71,OPEN,False,False,outside the proved construction regions
+3,9,9,-72,YES,True,False,PBW
+3,9,10,-80,OPEN,False,False,outside the proved construction regions
+3,9,11,-86,OPEN,False,False,outside the proved construction regions
+3,9,12,-90,YES,False,True,elliptic helix
+3,9,13,-92,OPEN,False,False,outside the proved construction regions
+3,10,10,-91,YES,True,False,PBW
+3,10,11,-100,YES,False,True,elliptic helix
+3,10,12,-107,OPEN,False,False,outside the proved construction regions
+3,10,13,-112,YES,False,True,elliptic helix
+3,10,14,-115,OPEN,False,False,outside the proved construction regions
+3,10,15,-116,OPEN,False,False,outside the proved construction regions
+3,11,11,-112,YES,True,False,PBW
+3,11,12,-122,OPEN,False,False,outside the proved construction regions
+3,11,13,-130,YES,False,True,elliptic helix
+3,11,14,-136,YES,False,True,elliptic helix
+3,11,15,-140,OPEN,False,False,outside the proved construction regions
+3,11,16,-142,YES,False,True,elliptic helix
+3,12,12,-135,YES,True,False,PBW
+3,12,13,-146,OPEN,False,False,outside the proved construction regions
+3,12,14,-155,OPEN,False,False,outside the proved construction regions
+3,12,15,-162,YES,False,True,elliptic helix
+3,12,16,-167,OPEN,False,False,outside the proved construction regions
+3,12,17,-170,OPEN,False,False,outside the proved construction regions
+3,12,18,-171,OPEN,False,False,outside the proved construction regions
+3,13,13,-160,YES,True,False,PBW
+3,13,14,-172,YES,False,True,elliptic helix
+3,13,15,-182,OPEN,False,False,outside the proved construction regions
+3,13,16,-190,YES,False,True,elliptic helix
+3,13,17,-196,YES,False,True,elliptic helix
+3,13,18,-200,OPEN,False,False,outside the proved construction regions
+3,13,19,-202,YES,False,True,elliptic helix
+3,14,14,-187,YES,True,False,PBW
+3,14,15,-200,OPEN,False,False,outside the proved construction regions
+3,14,16,-211,OPEN,False,False,outside the proved construction regions
+3,14,17,-220,YES,False,True,elliptic helix
+3,14,18,-227,OPEN,False,False,outside the proved construction regions
+3,14,19,-232,YES,False,True,elliptic helix
+3,14,20,-235,OPEN,False,False,outside the proved construction regions
+3,15,15,-216,YES,True,False,PBW
+3,15,16,-230,OPEN,False,False,outside the proved construction regions
+3,15,17,-242,OPEN,False,False,outside the proved construction regions
+3,15,18,-252,YES,False,True,elliptic helix
+3,15,19,-260,OPEN,False,False,outside the proved construction regions
+3,15,20,-266,OPEN,False,False,outside the proved construction regions
+3,16,16,-247,YES,True,False,PBW
+3,16,17,-262,YES,False,True,elliptic helix
+3,16,18,-275,OPEN,False,False,outside the proved construction regions
+3,16,19,-286,YES,False,True,elliptic helix
+3,16,20,-295,OPEN,False,False,outside the proved construction regions
+3,17,17,-280,YES,True,False,PBW
+3,17,18,-296,OPEN,False,False,outside the proved construction regions
+3,17,19,-310,YES,False,True,elliptic helix
+3,17,20,-322,YES,False,True,elliptic helix
+3,18,18,-315,YES,True,False,PBW
+3,18,19,-332,OPEN,False,False,outside the proved construction regions
+3,18,20,-347,OPEN,False,False,outside the proved construction regions
+3,19,19,-352,YES,True,False,PBW
+3,19,20,-370,YES,False,True,elliptic helix
+3,20,20,-391,YES,True,False,PBW
+4,4,4,-16,YES,True,False,PBW
+4,4,5,-23,YES,True,False,PBW
+4,4,6,-28,YES,True,False,PBW
+4,4,7,-31,OPEN,False,False,outside the proved construction regions
+4,4,8,-32,YES,False,True,elliptic helix
+4,5,5,-34,YES,True,False,PBW
+4,5,6,-43,YES,True,False,PBW
+4,5,7,-50,YES,True,True,PBW and elliptic helix
+4,5,8,-55,YES,True,False,PBW
+4,5,9,-58,YES,False,True,elliptic helix
+4,5,10,-59,OPEN,False,False,outside the proved construction regions
+4,6,6,-56,YES,True,False,PBW
+4,6,7,-67,YES,True,False,PBW
+4,6,8,-76,YES,True,False,PBW
+4,6,9,-83,YES,True,False,PBW
+4,6,10,-88,YES,True,True,PBW and elliptic helix
+4,6,11,-91,OPEN,False,False,outside the proved construction regions
+4,6,12,-92,OPEN,False,False,outside the proved construction regions
+4,7,7,-82,YES,True,False,PBW
+4,7,8,-95,YES,True,False,PBW
+4,7,9,-106,YES,True,True,PBW and elliptic helix
+4,7,10,-115,YES,True,False,PBW
+4,7,11,-122,YES,True,True,PBW and elliptic helix
+4,7,12,-127,YES,True,False,PBW
+4,7,13,-130,YES,False,True,elliptic helix
+4,7,14,-131,OPEN,False,False,outside the proved construction regions
+4,8,8,-112,YES,True,False,PBW
+4,8,9,-127,YES,True,False,PBW
+4,8,10,-140,YES,True,False,PBW
+4,8,11,-151,YES,True,False,PBW
+4,8,12,-160,YES,True,True,PBW and elliptic helix
+4,8,13,-167,YES,True,False,PBW
+4,8,14,-172,YES,True,False,PBW
+4,8,15,-175,OPEN,False,False,outside the proved construction regions
+4,8,16,-176,OPEN,False,False,outside the proved construction regions
+4,9,9,-146,YES,True,False,PBW
+4,9,10,-163,YES,True,False,PBW
+4,9,11,-178,YES,True,True,PBW and elliptic helix
+4,9,12,-191,YES,True,False,PBW
+4,9,13,-202,YES,True,True,PBW and elliptic helix
+4,9,14,-211,YES,True,False,PBW
+4,9,15,-218,YES,True,False,PBW
+4,9,16,-223,YES,True,False,PBW
+4,9,17,-226,YES,False,True,elliptic helix
+4,9,18,-227,OPEN,False,False,outside the proved construction regions
+4,10,10,-184,YES,True,False,PBW
+4,10,11,-203,YES,True,False,PBW
+4,10,12,-220,YES,True,False,PBW
+4,10,13,-235,YES,True,False,PBW
+4,10,14,-248,YES,True,True,PBW and elliptic helix
+4,10,15,-259,YES,True,False,PBW
+4,10,16,-268,YES,True,False,PBW
+4,10,17,-275,YES,True,False,PBW
+4,10,18,-280,YES,True,True,PBW and elliptic helix
+4,10,19,-283,OPEN,False,False,outside the proved construction regions
+4,10,20,-284,OPEN,False,False,outside the proved construction regions
+4,11,11,-226,YES,True,False,PBW
+4,11,12,-247,YES,True,False,PBW
+4,11,13,-266,YES,True,True,PBW and elliptic helix
+4,11,14,-283,YES,True,False,PBW
+4,11,15,-298,YES,True,True,PBW and elliptic helix
+4,11,16,-311,YES,True,False,PBW
+4,11,17,-322,YES,True,True,PBW and elliptic helix
+4,11,18,-331,YES,True,False,PBW
+4,11,19,-338,YES,True,True,PBW and elliptic helix
+4,11,20,-343,YES,True,False,PBW
+4,12,12,-272,YES,True,False,PBW
+4,12,13,-295,YES,True,False,PBW
+4,12,14,-316,YES,True,False,PBW
+4,12,15,-335,YES,True,False,PBW
+4,12,16,-352,YES,True,True,PBW and elliptic helix
+4,12,17,-367,YES,True,False,PBW
+4,12,18,-380,YES,True,False,PBW
+4,12,19,-391,YES,True,False,PBW
+4,12,20,-400,YES,True,False,PBW
+4,13,13,-322,YES,True,False,PBW
+4,13,14,-347,YES,True,False,PBW
+4,13,15,-370,YES,True,True,PBW and elliptic helix
+4,13,16,-391,YES,True,False,PBW
+4,13,17,-410,YES,True,True,PBW and elliptic helix
+4,13,18,-427,YES,True,False,PBW
+4,13,19,-442,YES,True,True,PBW and elliptic helix
+4,13,20,-455,YES,True,False,PBW
+4,14,14,-376,YES,True,False,PBW
+4,14,15,-403,YES,True,False,PBW
+4,14,16,-428,YES,True,False,PBW
+4,14,17,-451,YES,True,False,PBW
+4,14,18,-472,YES,True,True,PBW and elliptic helix
+4,14,19,-491,YES,True,False,PBW
+4,14,20,-508,YES,True,False,PBW
+4,15,15,-434,YES,True,False,PBW
+4,15,16,-463,YES,True,False,PBW
+4,15,17,-490,YES,True,True,PBW and elliptic helix
+4,15,18,-515,YES,True,False,PBW
+4,15,19,-538,YES,True,True,PBW and elliptic helix
+4,15,20,-559,YES,True,False,PBW
+4,16,16,-496,YES,True,False,PBW
+4,16,17,-527,YES,True,False,PBW
+4,16,18,-556,YES,True,False,PBW
+4,16,19,-583,YES,True,False,PBW
+4,16,20,-608,YES,True,True,PBW and elliptic helix
+4,17,17,-562,YES,True,False,PBW
+4,17,18,-595,YES,True,False,PBW
+4,17,19,-626,YES,True,True,PBW and elliptic helix
+4,17,20,-655,YES,True,False,PBW
+4,18,18,-632,YES,True,False,PBW
+4,18,19,-667,YES,True,False,PBW
+4,18,20,-700,YES,True,False,PBW
+4,19,19,-706,YES,True,False,PBW
+4,19,20,-743,YES,True,False,PBW
+4,20,20,-784,YES,True,False,PBW
+5,5,5,-50,YES,True,True,PBW and elliptic helix
+5,5,6,-64,YES,True,False,PBW
+5,5,7,-76,YES,True,False,PBW
+5,5,8,-86,YES,True,False,PBW
+5,5,9,-94,YES,True,False,PBW
+5,5,10,-100,YES,True,True,PBW and elliptic helix
+5,5,11,-104,YES,True,False,PBW
+5,5,12,-106,OPEN,False,False,outside the proved construction regions
+5,6,6,-83,YES,True,False,PBW
+5,6,7,-100,YES,True,True,PBW and elliptic helix
+5,6,8,-115,YES,True,False,PBW
+5,6,9,-128,YES,True,False,PBW
+5,6,10,-139,YES,True,False,PBW
+5,6,11,-148,YES,True,True,PBW and elliptic helix
+5,6,12,-155,YES,True,False,PBW
+5,6,13,-160,YES,True,True,PBW and elliptic helix
+5,6,14,-163,YES,True,False,PBW
+5,6,15,-164,OPEN,False,False,outside the proved construction regions
+5,7,7,-122,YES,True,False,PBW
+5,7,8,-142,YES,True,True,PBW and elliptic helix
+5,7,9,-160,YES,True,True,PBW and elliptic helix
+5,7,10,-176,YES,True,False,PBW
+5,7,11,-190,YES,True,True,PBW and elliptic helix
+5,7,12,-202,YES,True,True,PBW and elliptic helix
+5,7,13,-212,YES,True,True,PBW and elliptic helix
+5,7,14,-220,YES,True,False,PBW
+5,7,15,-226,YES,True,False,PBW
+5,7,16,-230,YES,True,True,PBW and elliptic helix
+5,7,17,-232,YES,True,True,PBW and elliptic helix
+5,8,8,-167,YES,True,False,PBW
+5,8,9,-190,YES,True,True,PBW and elliptic helix
+5,8,10,-211,YES,True,False,PBW
+5,8,11,-230,YES,True,True,PBW and elliptic helix
+5,8,12,-247,YES,True,False,PBW
+5,8,13,-262,YES,True,True,PBW and elliptic helix
+5,8,14,-275,YES,True,False,PBW
+5,8,15,-286,YES,True,False,PBW
+5,8,16,-295,YES,True,False,PBW
+5,8,17,-302,YES,True,True,PBW and elliptic helix
+5,8,18,-307,YES,True,False,PBW
+5,8,19,-310,YES,True,True,PBW and elliptic helix
+5,8,20,-311,YES,True,False,PBW
+5,9,9,-218,YES,True,False,PBW
+5,9,10,-244,YES,True,False,PBW
+5,9,11,-268,YES,True,True,PBW and elliptic helix
+5,9,12,-290,YES,True,False,PBW
+5,9,13,-310,YES,True,True,PBW and elliptic helix
+5,9,14,-328,YES,True,True,PBW and elliptic helix
+5,9,15,-344,YES,True,False,PBW
+5,9,16,-358,YES,True,True,PBW and elliptic helix
+5,9,17,-370,YES,True,True,PBW and elliptic helix
+5,9,18,-380,YES,True,False,PBW
+5,9,19,-388,YES,True,True,PBW and elliptic helix
+5,9,20,-394,YES,True,False,PBW
+5,10,10,-275,YES,True,False,PBW
+5,10,11,-304,YES,True,False,PBW
+5,10,12,-331,YES,True,False,PBW
+5,10,13,-356,YES,True,False,PBW
+5,10,14,-379,YES,True,False,PBW
+5,10,15,-400,YES,True,True,PBW and elliptic helix
+5,10,16,-419,YES,True,False,PBW
+5,10,17,-436,YES,True,False,PBW
+5,10,18,-451,YES,True,False,PBW
+5,10,19,-464,YES,True,False,PBW
+5,10,20,-475,YES,True,False,PBW
+5,11,11,-338,YES,True,False,PBW
+5,11,12,-370,YES,True,True,PBW and elliptic helix
+5,11,13,-400,YES,True,True,PBW and elliptic helix
+5,11,14,-428,YES,True,True,PBW and elliptic helix
+5,11,15,-454,YES,True,False,PBW
+5,11,16,-478,YES,True,True,PBW and elliptic helix
+5,11,17,-500,YES,True,True,PBW and elliptic helix
+5,11,18,-520,YES,True,True,PBW and elliptic helix
+5,11,19,-538,YES,True,True,PBW and elliptic helix
+5,11,20,-554,YES,True,False,PBW
+5,12,12,-407,YES,True,False,PBW
+5,12,13,-442,YES,True,True,PBW and elliptic helix
+5,12,14,-475,YES,True,False,PBW
+5,12,15,-506,YES,True,False,PBW
+5,12,16,-535,YES,True,False,PBW
+5,12,17,-562,YES,True,True,PBW and elliptic helix
+5,12,18,-587,YES,True,False,PBW
+5,12,19,-610,YES,True,True,PBW and elliptic helix
+5,12,20,-631,YES,True,False,PBW
+5,13,13,-482,YES,True,False,PBW
+5,13,14,-520,YES,True,True,PBW and elliptic helix
+5,13,15,-556,YES,True,False,PBW
+5,13,16,-590,YES,True,True,PBW and elliptic helix
+5,13,17,-622,YES,True,True,PBW and elliptic helix
+5,13,18,-652,YES,True,True,PBW and elliptic helix
+5,13,19,-680,YES,True,True,PBW and elliptic helix
+5,13,20,-706,YES,True,False,PBW
+5,14,14,-563,YES,True,False,PBW
+5,14,15,-604,YES,True,False,PBW
+5,14,16,-643,YES,True,False,PBW
+5,14,17,-680,YES,True,True,PBW and elliptic helix
+5,14,18,-715,YES,True,False,PBW
+5,14,19,-748,YES,True,True,PBW and elliptic helix
+5,14,20,-779,YES,True,False,PBW
+5,15,15,-650,YES,True,False,PBW
+5,15,16,-694,YES,True,False,PBW
+5,15,17,-736,YES,True,False,PBW
+5,15,18,-776,YES,True,False,PBW
+5,15,19,-814,YES,True,False,PBW
+5,15,20,-850,YES,True,True,PBW and elliptic helix
+5,16,16,-743,YES,True,False,PBW
+5,16,17,-790,YES,True,True,PBW and elliptic helix
+5,16,18,-835,YES,True,False,PBW
+5,16,19,-878,YES,True,True,PBW and elliptic helix
+5,16,20,-919,YES,True,False,PBW
+5,17,17,-842,YES,True,False,PBW
+5,17,18,-892,YES,True,True,PBW and elliptic helix
+5,17,19,-940,YES,True,True,PBW and elliptic helix
+5,17,20,-986,YES,True,False,PBW
+5,18,18,-947,YES,True,False,PBW
+5,18,19,-1000,YES,True,True,PBW and elliptic helix
+5,18,20,-1051,YES,True,False,PBW
+5,19,19,-1058,YES,True,False,PBW
+5,19,20,-1114,YES,True,False,PBW
+5,20,20,-1175,YES,True,False,PBW
+6,6,6,-108,YES,True,False,PBW
+6,6,7,-131,YES,True,False,PBW
+6,6,8,-152,YES,True,False,PBW
+6,6,9,-171,YES,True,False,PBW
+6,6,10,-188,YES,True,False,PBW
+6,6,11,-203,YES,True,False,PBW
+6,6,12,-216,YES,True,True,PBW and elliptic helix
+6,6,13,-227,YES,True,False,PBW
+6,6,14,-236,YES,True,False,PBW
+6,6,15,-243,YES,True,False,PBW
+6,6,16,-248,YES,True,False,PBW
+6,6,17,-251,YES,True,False,PBW
+6,6,18,-252,YES,True,False,PBW
+6,7,7,-160,YES,True,False,PBW
+6,7,8,-187,YES,True,False,PBW
+6,7,9,-212,YES,True,False,PBW
+6,7,10,-235,YES,True,False,PBW
+6,7,11,-256,YES,True,True,PBW and elliptic helix
+6,7,12,-275,YES,True,False,PBW
+6,7,13,-292,YES,True,True,PBW and elliptic helix
+6,7,14,-307,YES,True,False,PBW
+6,7,15,-320,YES,True,False,PBW
+6,7,16,-331,YES,True,False,PBW
+6,7,17,-340,YES,True,True,PBW and elliptic helix
+6,7,18,-347,YES,True,False,PBW
+6,7,19,-352,YES,True,True,PBW and elliptic helix
+6,7,20,-355,YES,True,False,PBW
+6,8,8,-220,YES,True,False,PBW
+6,8,9,-251,YES,True,False,PBW
+6,8,10,-280,YES,True,True,PBW and elliptic helix
+6,8,11,-307,YES,True,False,PBW
+6,8,12,-332,YES,True,False,PBW
+6,8,13,-355,YES,True,False,PBW
+6,8,14,-376,YES,True,True,PBW and elliptic helix
+6,8,15,-395,YES,True,False,PBW
+6,8,16,-412,YES,True,False,PBW
+6,8,17,-427,YES,True,False,PBW
+6,8,18,-440,YES,True,False,PBW
+6,8,19,-451,YES,True,False,PBW
+6,8,20,-460,YES,True,False,PBW
+6,9,9,-288,YES,True,False,PBW
+6,9,10,-323,YES,True,False,PBW
+6,9,11,-356,YES,True,False,PBW
+6,9,12,-387,YES,True,False,PBW
+6,9,13,-416,YES,True,False,PBW
+6,9,14,-443,YES,True,False,PBW
+6,9,15,-468,YES,True,True,PBW and elliptic helix
+6,9,16,-491,YES,True,False,PBW
+6,9,17,-512,YES,True,False,PBW
+6,9,18,-531,YES,True,False,PBW
+6,9,19,-548,YES,True,False,PBW
+6,9,20,-563,YES,True,False,PBW
+6,10,10,-364,YES,True,False,PBW
+6,10,11,-403,YES,True,False,PBW
+6,10,12,-440,YES,True,False,PBW
+6,10,13,-475,YES,True,False,PBW
+6,10,14,-508,YES,True,False,PBW
+6,10,15,-539,YES,True,False,PBW
+6,10,16,-568,YES,True,True,PBW and elliptic helix
+6,10,17,-595,YES,True,False,PBW
+6,10,18,-620,YES,True,False,PBW
+6,10,19,-643,YES,True,False,PBW
+6,10,20,-664,YES,True,False,PBW
+6,11,11,-448,YES,True,False,PBW
+6,11,12,-491,YES,True,False,PBW
+6,11,13,-532,YES,True,True,PBW and elliptic helix
+6,11,14,-571,YES,True,False,PBW
+6,11,15,-608,YES,True,False,PBW
+6,11,16,-643,YES,True,False,PBW
+6,11,17,-676,YES,True,True,PBW and elliptic helix
+6,11,18,-707,YES,True,False,PBW
+6,11,19,-736,YES,True,True,PBW and elliptic helix
+6,11,20,-763,YES,True,False,PBW
+6,12,12,-540,YES,True,False,PBW
+6,12,13,-587,YES,True,False,PBW
+6,12,14,-632,YES,True,False,PBW
+6,12,15,-675,YES,True,False,PBW
+6,12,16,-716,YES,True,False,PBW
+6,12,17,-755,YES,True,False,PBW
+6,12,18,-792,YES,True,True,PBW and elliptic helix
+6,12,19,-827,YES,True,False,PBW
+6,12,20,-860,YES,True,False,PBW
+6,13,13,-640,YES,True,False,PBW
+6,13,14,-691,YES,True,False,PBW
+6,13,15,-740,YES,True,False,PBW
+6,13,16,-787,YES,True,False,PBW
+6,13,17,-832,YES,True,True,PBW and elliptic helix
+6,13,18,-875,YES,True,False,PBW
+6,13,19,-916,YES,True,True,PBW and elliptic helix
+6,13,20,-955,YES,True,False,PBW
+6,14,14,-748,YES,True,False,PBW
+6,14,15,-803,YES,True,False,PBW
+6,14,16,-856,YES,True,True,PBW and elliptic helix
+6,14,17,-907,YES,True,False,PBW
+6,14,18,-956,YES,True,False,PBW
+6,14,19,-1003,YES,True,False,PBW
+6,14,20,-1048,YES,True,True,PBW and elliptic helix
+6,15,15,-864,YES,True,False,PBW
+6,15,16,-923,YES,True,False,PBW
+6,15,17,-980,YES,True,False,PBW
+6,15,18,-1035,YES,True,False,PBW
+6,15,19,-1088,YES,True,False,PBW
+6,15,20,-1139,YES,True,False,PBW
+6,16,16,-988,YES,True,False,PBW
+6,16,17,-1051,YES,True,False,PBW
+6,16,18,-1112,YES,True,False,PBW
+6,16,19,-1171,YES,True,False,PBW
+6,16,20,-1228,YES,True,False,PBW
+6,17,17,-1120,YES,True,False,PBW
+6,17,18,-1187,YES,True,False,PBW
+6,17,19,-1252,YES,True,True,PBW and elliptic helix
+6,17,20,-1315,YES,True,False,PBW
+6,18,18,-1260,YES,True,False,PBW
+6,18,19,-1331,YES,True,False,PBW
+6,18,20,-1400,YES,True,False,PBW
+6,19,19,-1408,YES,True,False,PBW
+6,19,20,-1483,YES,True,False,PBW
+6,20,20,-1564,YES,True,False,PBW
+7,7,7,-196,YES,True,True,PBW and elliptic helix
+7,7,8,-230,YES,True,False,PBW
+7,7,9,-262,YES,True,False,PBW
+7,7,10,-292,YES,True,False,PBW
+7,7,11,-320,YES,True,False,PBW
+7,7,12,-346,YES,True,False,PBW
+7,7,13,-370,YES,True,False,PBW
+7,7,14,-392,YES,True,True,PBW and elliptic helix
+7,7,15,-412,YES,True,False,PBW
+7,7,16,-430,YES,True,False,PBW
+7,7,17,-446,YES,True,False,PBW
+7,7,18,-460,YES,True,False,PBW
+7,7,19,-472,YES,True,False,PBW
+7,7,20,-482,YES,True,False,PBW
+7,8,8,-271,YES,True,False,PBW
+7,8,9,-310,YES,True,True,PBW and elliptic helix
+7,8,10,-347,YES,True,False,PBW
+7,8,11,-382,YES,True,True,PBW and elliptic helix
+7,8,12,-415,YES,True,False,PBW
+7,8,13,-446,YES,True,True,PBW and elliptic helix
+7,8,14,-475,YES,True,False,PBW
+7,8,15,-502,YES,True,True,PBW and elliptic helix
+7,8,16,-527,YES,True,False,PBW
+7,8,17,-550,YES,True,True,PBW and elliptic helix
+7,8,18,-571,YES,True,False,PBW
+7,8,19,-590,YES,True,True,PBW and elliptic helix
+7,8,20,-607,YES,True,False,PBW
+7,9,9,-356,YES,True,False,PBW
+7,9,10,-400,YES,True,True,PBW and elliptic helix
+7,9,11,-442,YES,True,True,PBW and elliptic helix
+7,9,12,-482,YES,True,False,PBW
+7,9,13,-520,YES,True,True,PBW and elliptic helix
+7,9,14,-556,YES,True,False,PBW
+7,9,15,-590,YES,True,False,PBW
+7,9,16,-622,YES,True,True,PBW and elliptic helix
+7,9,17,-652,YES,True,True,PBW and elliptic helix
+7,9,18,-680,YES,True,False,PBW
+7,9,19,-706,YES,True,True,PBW and elliptic helix
+7,9,20,-730,YES,True,True,PBW and elliptic helix
+7,10,10,-451,YES,True,False,PBW
+7,10,11,-500,YES,True,True,PBW and elliptic helix
+7,10,12,-547,YES,True,False,PBW
+7,10,13,-592,YES,True,True,PBW and elliptic helix
+7,10,14,-635,YES,True,False,PBW
+7,10,15,-676,YES,True,False,PBW
+7,10,16,-715,YES,True,False,PBW
+7,10,17,-752,YES,True,True,PBW and elliptic helix
+7,10,18,-787,YES,True,False,PBW
+7,10,19,-820,YES,True,True,PBW and elliptic helix
+7,10,20,-851,YES,True,False,PBW
+7,11,11,-556,YES,True,False,PBW
+7,11,12,-610,YES,True,True,PBW and elliptic helix
+7,11,13,-662,YES,True,True,PBW and elliptic helix
+7,11,14,-712,YES,True,False,PBW
+7,11,15,-760,YES,True,True,PBW and elliptic helix
+7,11,16,-806,YES,True,True,PBW and elliptic helix
+7,11,17,-850,YES,True,True,PBW and elliptic helix
+7,11,18,-892,YES,True,True,PBW and elliptic helix
+7,11,19,-932,YES,True,True,PBW and elliptic helix
+7,11,20,-970,YES,True,True,PBW and elliptic helix
+7,12,12,-671,YES,True,False,PBW
+7,12,13,-730,YES,True,True,PBW and elliptic helix
+7,12,14,-787,YES,True,False,PBW
+7,12,15,-842,YES,True,False,PBW
+7,12,16,-895,YES,True,False,PBW
+7,12,17,-946,YES,True,True,PBW and elliptic helix
+7,12,18,-995,YES,True,False,PBW
+7,12,19,-1042,YES,True,True,PBW and elliptic helix
+7,12,20,-1087,YES,True,False,PBW
+7,13,13,-796,YES,True,False,PBW
+7,13,14,-860,YES,True,False,PBW
+7,13,15,-922,YES,True,True,PBW and elliptic helix
+7,13,16,-982,YES,True,True,PBW and elliptic helix
+7,13,17,-1040,YES,True,True,PBW and elliptic helix
+7,13,18,-1096,YES,True,True,PBW and elliptic helix
+7,13,19,-1150,YES,True,True,PBW and elliptic helix
+7,13,20,-1202,YES,True,True,PBW and elliptic helix
+7,14,14,-931,YES,True,False,PBW
+7,14,15,-1000,YES,True,False,PBW
+7,14,16,-1067,YES,True,False,PBW
+7,14,17,-1132,YES,True,False,PBW
+7,14,18,-1195,YES,True,False,PBW
+7,14,19,-1256,YES,True,False,PBW
+7,14,20,-1315,YES,True,False,PBW
+7,15,15,-1076,YES,True,False,PBW
+7,15,16,-1150,YES,True,True,PBW and elliptic helix
+7,15,17,-1222,YES,True,True,PBW and elliptic helix
+7,15,18,-1292,YES,True,False,PBW
+7,15,19,-1360,YES,True,True,PBW and elliptic helix
+7,15,20,-1426,YES,True,False,PBW
+7,16,16,-1231,YES,True,False,PBW
+7,16,17,-1310,YES,True,True,PBW and elliptic helix
+7,16,18,-1387,YES,True,False,PBW
+7,16,19,-1462,YES,True,True,PBW and elliptic helix
+7,16,20,-1535,YES,True,False,PBW
+7,17,17,-1396,YES,True,False,PBW
+7,17,18,-1480,YES,True,True,PBW and elliptic helix
+7,17,19,-1562,YES,True,True,PBW and elliptic helix
+7,17,20,-1642,YES,True,True,PBW and elliptic helix
+7,18,18,-1571,YES,True,False,PBW
+7,18,19,-1660,YES,True,True,PBW and elliptic helix
+7,18,20,-1747,YES,True,False,PBW
+7,19,19,-1756,YES,True,False,PBW
+7,19,20,-1850,YES,True,True,PBW and elliptic helix
+7,20,20,-1951,YES,True,False,PBW
+8,8,8,-320,YES,True,False,PBW
+8,8,9,-367,YES,True,False,PBW
+8,8,10,-412,YES,True,False,PBW
+8,8,11,-455,YES,True,False,PBW
+8,8,12,-496,YES,True,False,PBW
+8,8,13,-535,YES,True,False,PBW
+8,8,14,-572,YES,True,False,PBW
+8,8,15,-607,YES,True,False,PBW
+8,8,16,-640,YES,True,True,PBW and elliptic helix
+8,8,17,-671,YES,True,False,PBW
+8,8,18,-700,YES,True,False,PBW
+8,8,19,-727,YES,True,False,PBW
+8,8,20,-752,YES,True,False,PBW
+8,9,9,-422,YES,True,False,PBW
+8,9,10,-475,YES,True,False,PBW
+8,9,11,-526,YES,True,True,PBW and elliptic helix
+8,9,12,-575,YES,True,False,PBW
+8,9,13,-622,YES,True,True,PBW and elliptic helix
+8,9,14,-667,YES,True,False,PBW
+8,9,15,-710,YES,True,False,PBW
+8,9,16,-751,YES,True,False,PBW
+8,9,17,-790,YES,True,True,PBW and elliptic helix
+8,9,18,-827,YES,True,False,PBW
+8,9,19,-862,YES,True,True,PBW and elliptic helix
+8,9,20,-895,YES,True,False,PBW
+8,10,10,-536,YES,True,False,PBW
+8,10,11,-595,YES,True,False,PBW
+8,10,12,-652,YES,True,False,PBW
+8,10,13,-707,YES,True,False,PBW
+8,10,14,-760,YES,True,True,PBW and elliptic helix
+8,10,15,-811,YES,True,False,PBW
+8,10,16,-860,YES,True,False,PBW
+8,10,17,-907,YES,True,False,PBW
+8,10,18,-952,YES,True,True,PBW and elliptic helix
+8,10,19,-995,YES,True,False,PBW
+8,10,20,-1036,YES,True,False,PBW
+8,11,11,-662,YES,True,False,PBW
+8,11,12,-727,YES,True,False,PBW
+8,11,13,-790,YES,True,True,PBW and elliptic helix
+8,11,14,-851,YES,True,False,PBW
+8,11,15,-910,YES,True,True,PBW and elliptic helix
+8,11,16,-967,YES,True,False,PBW
+8,11,17,-1022,YES,True,True,PBW and elliptic helix
+8,11,18,-1075,YES,True,False,PBW
+8,11,19,-1126,YES,True,True,PBW and elliptic helix
+8,11,20,-1175,YES,True,False,PBW
+8,12,12,-800,YES,True,False,PBW
+8,12,13,-871,YES,True,False,PBW
+8,12,14,-940,YES,True,False,PBW
+8,12,15,-1007,YES,True,False,PBW
+8,12,16,-1072,YES,True,False,PBW
+8,12,17,-1135,YES,True,False,PBW
+8,12,18,-1196,YES,True,False,PBW
+8,12,19,-1255,YES,True,False,PBW
+8,12,20,-1312,YES,True,True,PBW and elliptic helix
+8,13,13,-950,YES,True,False,PBW
+8,13,14,-1027,YES,True,False,PBW
+8,13,15,-1102,YES,True,True,PBW and elliptic helix
+8,13,16,-1175,YES,True,False,PBW
+8,13,17,-1246,YES,True,True,PBW and elliptic helix
+8,13,18,-1315,YES,True,False,PBW
+8,13,19,-1382,YES,True,True,PBW and elliptic helix
+8,13,20,-1447,YES,True,False,PBW
+8,14,14,-1112,YES,True,False,PBW
+8,14,15,-1195,YES,True,False,PBW
+8,14,16,-1276,YES,True,False,PBW
+8,14,17,-1355,YES,True,False,PBW
+8,14,18,-1432,YES,True,True,PBW and elliptic helix
+8,14,19,-1507,YES,True,False,PBW
+8,14,20,-1580,YES,True,False,PBW
+8,15,15,-1286,YES,True,False,PBW
+8,15,16,-1375,YES,True,False,PBW
+8,15,17,-1462,YES,True,True,PBW and elliptic helix
+8,15,18,-1547,YES,True,False,PBW
+8,15,19,-1630,YES,True,True,PBW and elliptic helix
+8,15,20,-1711,YES,True,False,PBW
+8,16,16,-1472,YES,True,False,PBW
+8,16,17,-1567,YES,True,False,PBW
+8,16,18,-1660,YES,True,False,PBW
+8,16,19,-1751,YES,True,False,PBW
+8,16,20,-1840,YES,True,False,PBW
+8,17,17,-1670,YES,True,False,PBW
+8,17,18,-1771,YES,True,False,PBW
+8,17,19,-1870,YES,True,True,PBW and elliptic helix
+8,17,20,-1967,YES,True,False,PBW
+8,18,18,-1880,YES,True,False,PBW
+8,18,19,-1987,YES,True,False,PBW
+8,18,20,-2092,YES,True,False,PBW
+8,19,19,-2102,YES,True,False,PBW
+8,19,20,-2215,YES,True,False,PBW
+8,20,20,-2336,YES,True,False,PBW
+9,9,9,-486,YES,True,True,PBW and elliptic helix
+9,9,10,-548,YES,True,False,PBW
+9,9,11,-608,YES,True,False,PBW
+9,9,12,-666,YES,True,False,PBW
+9,9,13,-722,YES,True,False,PBW
+9,9,14,-776,YES,True,False,PBW
+9,9,15,-828,YES,True,False,PBW
+9,9,16,-878,YES,True,False,PBW
+9,9,17,-926,YES,True,False,PBW
+9,9,18,-972,YES,True,True,PBW and elliptic helix
+9,9,19,-1016,YES,True,False,PBW
+9,9,20,-1058,YES,True,False,PBW
+9,10,10,-619,YES,True,False,PBW
+9,10,11,-688,YES,True,True,PBW and elliptic helix
+9,10,12,-755,YES,True,False,PBW
+9,10,13,-820,YES,True,True,PBW and elliptic helix
+9,10,14,-883,YES,True,False,PBW
+9,10,15,-944,YES,True,False,PBW
+9,10,16,-1003,YES,True,False,PBW
+9,10,17,-1060,YES,True,True,PBW and elliptic helix
+9,10,18,-1115,YES,True,False,PBW
+9,10,19,-1168,YES,True,True,PBW and elliptic helix
+9,10,20,-1219,YES,True,False,PBW
+9,11,11,-766,YES,True,False,PBW
+9,11,12,-842,YES,True,False,PBW
+9,11,13,-916,YES,True,True,PBW and elliptic helix
+9,11,14,-988,YES,True,True,PBW and elliptic helix
+9,11,15,-1058,YES,True,False,PBW
+9,11,16,-1126,YES,True,True,PBW and elliptic helix
+9,11,17,-1192,YES,True,True,PBW and elliptic helix
+9,11,18,-1256,YES,True,False,PBW
+9,11,19,-1318,YES,True,True,PBW and elliptic helix
+9,11,20,-1378,YES,True,True,PBW and elliptic helix
+9,12,12,-927,YES,True,False,PBW
+9,12,13,-1010,YES,True,False,PBW
+9,12,14,-1091,YES,True,False,PBW
+9,12,15,-1170,YES,True,True,PBW and elliptic helix
+9,12,16,-1247,YES,True,False,PBW
+9,12,17,-1322,YES,True,False,PBW
+9,12,18,-1395,YES,True,False,PBW
+9,12,19,-1466,YES,True,False,PBW
+9,12,20,-1535,YES,True,False,PBW
+9,13,13,-1102,YES,True,False,PBW
+9,13,14,-1192,YES,True,True,PBW and elliptic helix
+9,13,15,-1280,YES,True,False,PBW
+9,13,16,-1366,YES,True,True,PBW and elliptic helix
+9,13,17,-1450,YES,True,True,PBW and elliptic helix
+9,13,18,-1532,YES,True,False,PBW
+9,13,19,-1612,YES,True,True,PBW and elliptic helix
+9,13,20,-1690,YES,True,True,PBW and elliptic helix
+9,14,14,-1291,YES,True,False,PBW
+9,14,15,-1388,YES,True,False,PBW
+9,14,16,-1483,YES,True,False,PBW
+9,14,17,-1576,YES,True,True,PBW and elliptic helix
+9,14,18,-1667,YES,True,False,PBW
+9,14,19,-1756,YES,True,True,PBW and elliptic helix
+9,14,20,-1843,YES,True,False,PBW
+9,15,15,-1494,YES,True,False,PBW
+9,15,16,-1598,YES,True,False,PBW
+9,15,17,-1700,YES,True,False,PBW
+9,15,18,-1800,YES,True,False,PBW
+9,15,19,-1898,YES,True,False,PBW
+9,15,20,-1994,YES,True,False,PBW
+9,16,16,-1711,YES,True,False,PBW
+9,16,17,-1822,YES,True,True,PBW and elliptic helix
+9,16,18,-1931,YES,True,False,PBW
+9,16,19,-2038,YES,True,True,PBW and elliptic helix
+9,16,20,-2143,YES,True,False,PBW
+9,17,17,-1942,YES,True,False,PBW
+9,17,18,-2060,YES,True,False,PBW
+9,17,19,-2176,YES,True,True,PBW and elliptic helix
+9,17,20,-2290,YES,True,True,PBW and elliptic helix
+9,18,18,-2187,YES,True,False,PBW
+9,18,19,-2312,YES,True,False,PBW
+9,18,20,-2435,YES,True,False,PBW
+9,19,19,-2446,YES,True,False,PBW
+9,19,20,-2578,YES,True,True,PBW and elliptic helix
+9,20,20,-2719,YES,True,False,PBW
+10,10,10,-700,YES,True,False,PBW
+10,10,11,-779,YES,True,False,PBW
+10,10,12,-856,YES,True,False,PBW
+10,10,13,-931,YES,True,False,PBW
+10,10,14,-1004,YES,True,False,PBW
+10,10,15,-1075,YES,True,False,PBW
+10,10,16,-1144,YES,True,False,PBW
+10,10,17,-1211,YES,True,False,PBW
+10,10,18,-1276,YES,True,False,PBW
+10,10,19,-1339,YES,True,False,PBW
+10,10,20,-1400,YES,True,True,PBW and elliptic helix
+10,11,11,-868,YES,True,False,PBW
+10,11,12,-955,YES,True,False,PBW
+10,11,13,-1040,YES,True,True,PBW and elliptic helix
+10,11,14,-1123,YES,True,False,PBW
+10,11,15,-1204,YES,True,False,PBW
+10,11,16,-1283,YES,True,False,PBW
+10,11,17,-1360,YES,True,True,PBW and elliptic helix
+10,11,18,-1435,YES,True,False,PBW
+10,11,19,-1508,YES,True,True,PBW and elliptic helix
+10,11,20,-1579,YES,True,False,PBW
+10,12,12,-1052,YES,True,False,PBW
+10,12,13,-1147,YES,True,False,PBW
+10,12,14,-1240,YES,True,True,PBW and elliptic helix
+10,12,15,-1331,YES,True,False,PBW
+10,12,16,-1420,YES,True,False,PBW
+10,12,17,-1507,YES,True,False,PBW
+10,12,18,-1592,YES,True,False,PBW
+10,12,19,-1675,YES,True,False,PBW
+10,12,20,-1756,YES,True,False,PBW
+10,13,13,-1252,YES,True,False,PBW
+10,13,14,-1355,YES,True,False,PBW
+10,13,15,-1456,YES,True,False,PBW
+10,13,16,-1555,YES,True,False,PBW
+10,13,17,-1652,YES,True,True,PBW and elliptic helix
+10,13,18,-1747,YES,True,False,PBW
+10,13,19,-1840,YES,True,True,PBW and elliptic helix
+10,13,20,-1931,YES,True,False,PBW
+10,14,14,-1468,YES,True,False,PBW
+10,14,15,-1579,YES,True,False,PBW
+10,14,16,-1688,YES,True,True,PBW and elliptic helix
+10,14,17,-1795,YES,True,False,PBW
+10,14,18,-1900,YES,True,False,PBW
+10,14,19,-2003,YES,True,False,PBW
+10,14,20,-2104,YES,True,False,PBW
+10,15,15,-1700,YES,True,False,PBW
+10,15,16,-1819,YES,True,False,PBW
+10,15,17,-1936,YES,True,False,PBW
+10,15,18,-2051,YES,True,False,PBW
+10,15,19,-2164,YES,True,False,PBW
+10,15,20,-2275,YES,True,False,PBW
+10,16,16,-1948,YES,True,False,PBW
+10,16,17,-2075,YES,True,False,PBW
+10,16,18,-2200,YES,True,True,PBW and elliptic helix
+10,16,19,-2323,YES,True,False,PBW
+10,16,20,-2444,YES,True,False,PBW
+10,17,17,-2212,YES,True,False,PBW
+10,17,18,-2347,YES,True,False,PBW
+10,17,19,-2480,YES,True,True,PBW and elliptic helix
+10,17,20,-2611,YES,True,False,PBW
+10,18,18,-2492,YES,True,False,PBW
+10,18,19,-2635,YES,True,False,PBW
+10,18,20,-2776,YES,True,False,PBW
+10,19,19,-2788,YES,True,False,PBW
+10,19,20,-2939,YES,True,False,PBW
+10,20,20,-3100,YES,True,False,PBW
+11,11,11,-968,YES,True,True,PBW and elliptic helix
+11,11,12,-1066,YES,True,False,PBW
+11,11,13,-1162,YES,True,False,PBW
+11,11,14,-1256,YES,True,False,PBW
+11,11,15,-1348,YES,True,False,PBW
+11,11,16,-1438,YES,True,False,PBW
+11,11,17,-1526,YES,True,False,PBW
+11,11,18,-1612,YES,True,False,PBW
+11,11,19,-1696,YES,True,False,PBW
+11,11,20,-1778,YES,True,False,PBW
+11,12,12,-1175,YES,True,False,PBW
+11,12,13,-1282,YES,True,True,PBW and elliptic helix
+11,12,14,-1387,YES,True,False,PBW
+11,12,15,-1490,YES,True,False,PBW
+11,12,16,-1591,YES,True,False,PBW
+11,12,17,-1690,YES,True,True,PBW and elliptic helix
+11,12,18,-1787,YES,True,False,PBW
+11,12,19,-1882,YES,True,True,PBW and elliptic helix
+11,12,20,-1975,YES,True,False,PBW
+11,13,13,-1400,YES,True,False,PBW
+11,13,14,-1516,YES,True,True,PBW and elliptic helix
+11,13,15,-1630,YES,True,True,PBW and elliptic helix
+11,13,16,-1742,YES,True,True,PBW and elliptic helix
+11,13,17,-1852,YES,True,True,PBW and elliptic helix
+11,13,18,-1960,YES,True,True,PBW and elliptic helix
+11,13,19,-2066,YES,True,True,PBW and elliptic helix
+11,13,20,-2170,YES,True,True,PBW and elliptic helix
+11,14,14,-1643,YES,True,False,PBW
+11,14,15,-1768,YES,True,True,PBW and elliptic helix
+11,14,16,-1891,YES,True,False,PBW
+11,14,17,-2012,YES,True,True,PBW and elliptic helix
+11,14,18,-2131,YES,True,False,PBW
+11,14,19,-2248,YES,True,True,PBW and elliptic helix
+11,14,20,-2363,YES,True,False,PBW
+11,15,15,-1904,YES,True,False,PBW
+11,15,16,-2038,YES,True,True,PBW and elliptic helix
+11,15,17,-2170,YES,True,True,PBW and elliptic helix
+11,15,18,-2300,YES,True,False,PBW
+11,15,19,-2428,YES,True,True,PBW and elliptic helix
+11,15,20,-2554,YES,True,False,PBW
+11,16,16,-2183,YES,True,False,PBW
+11,16,17,-2326,YES,True,True,PBW and elliptic helix
+11,16,18,-2467,YES,True,False,PBW
+11,16,19,-2606,YES,True,True,PBW and elliptic helix
+11,16,20,-2743,YES,True,False,PBW
+11,17,17,-2480,YES,True,False,PBW
+11,17,18,-2632,YES,True,True,PBW and elliptic helix
+11,17,19,-2782,YES,True,True,PBW and elliptic helix
+11,17,20,-2930,YES,True,True,PBW and elliptic helix
+11,18,18,-2795,YES,True,False,PBW
+11,18,19,-2956,YES,True,True,PBW and elliptic helix
+11,18,20,-3115,YES,True,False,PBW
+11,19,19,-3128,YES,True,False,PBW
+11,19,20,-3298,YES,True,True,PBW and elliptic helix
+11,20,20,-3479,YES,True,False,PBW
+12,12,12,-1296,YES,True,False,PBW
+12,12,13,-1415,YES,True,False,PBW
+12,12,14,-1532,YES,True,False,PBW
+12,12,15,-1647,YES,True,False,PBW
+12,12,16,-1760,YES,True,False,PBW
+12,12,17,-1871,YES,True,False,PBW
+12,12,18,-1980,YES,True,False,PBW
+12,12,19,-2087,YES,True,False,PBW
+12,12,20,-2192,YES,True,False,PBW
+12,13,13,-1546,YES,True,False,PBW
+12,13,14,-1675,YES,True,False,PBW
+12,13,15,-1802,YES,True,False,PBW
+12,13,16,-1927,YES,True,False,PBW
+12,13,17,-2050,YES,True,True,PBW and elliptic helix
+12,13,18,-2171,YES,True,False,PBW
+12,13,19,-2290,YES,True,True,PBW and elliptic helix
+12,13,20,-2407,YES,True,False,PBW
+12,14,14,-1816,YES,True,False,PBW
+12,14,15,-1955,YES,True,False,PBW
+12,14,16,-2092,YES,True,False,PBW
+12,14,17,-2227,YES,True,False,PBW
+12,14,18,-2360,YES,True,False,PBW
+12,14,19,-2491,YES,True,False,PBW
+12,14,20,-2620,YES,True,False,PBW
+12,15,15,-2106,YES,True,False,PBW
+12,15,16,-2255,YES,True,False,PBW
+12,15,17,-2402,YES,True,False,PBW
+12,15,18,-2547,YES,True,False,PBW
+12,15,19,-2690,YES,True,False,PBW
+12,15,20,-2831,YES,True,False,PBW
+12,16,16,-2416,YES,True,False,PBW
+12,16,17,-2575,YES,True,False,PBW
+12,16,18,-2732,YES,True,False,PBW
+12,16,19,-2887,YES,True,False,PBW
+12,16,20,-3040,YES,True,True,PBW and elliptic helix
+12,17,17,-2746,YES,True,False,PBW
+12,17,18,-2915,YES,True,False,PBW
+12,17,19,-3082,YES,True,True,PBW and elliptic helix
+12,17,20,-3247,YES,True,False,PBW
+12,18,18,-3096,YES,True,False,PBW
+12,18,19,-3275,YES,True,False,PBW
+12,18,20,-3452,YES,True,False,PBW
+12,19,19,-3466,YES,True,False,PBW
+12,19,20,-3655,YES,True,False,PBW
+12,20,20,-3856,YES,True,False,PBW
+13,13,13,-1690,YES,True,True,PBW and elliptic helix
+13,13,14,-1832,YES,True,False,PBW
+13,13,15,-1972,YES,True,False,PBW
+13,13,16,-2110,YES,True,False,PBW
+13,13,17,-2246,YES,True,False,PBW
+13,13,18,-2380,YES,True,False,PBW
+13,13,19,-2512,YES,True,False,PBW
+13,13,20,-2642,YES,True,False,PBW
+13,14,14,-1987,YES,True,False,PBW
+13,14,15,-2140,YES,True,True,PBW and elliptic helix
+13,14,16,-2291,YES,True,False,PBW
+13,14,17,-2440,YES,True,True,PBW and elliptic helix
+13,14,18,-2587,YES,True,False,PBW
+13,14,19,-2732,YES,True,True,PBW and elliptic helix
+13,14,20,-2875,YES,True,False,PBW
+13,15,15,-2306,YES,True,False,PBW
+13,15,16,-2470,YES,True,True,PBW and elliptic helix
+13,15,17,-2632,YES,True,True,PBW and elliptic helix
+13,15,18,-2792,YES,True,False,PBW
+13,15,19,-2950,YES,True,True,PBW and elliptic helix
+13,15,20,-3106,YES,True,False,PBW
+13,16,16,-2647,YES,True,False,PBW
+13,16,17,-2822,YES,True,True,PBW and elliptic helix
+13,16,18,-2995,YES,True,False,PBW
+13,16,19,-3166,YES,True,True,PBW and elliptic helix
+13,16,20,-3335,YES,True,False,PBW
+13,17,17,-3010,YES,True,False,PBW
+13,17,18,-3196,YES,True,True,PBW and elliptic helix
+13,17,19,-3380,YES,True,True,PBW and elliptic helix
+13,17,20,-3562,YES,True,True,PBW and elliptic helix
+13,18,18,-3395,YES,True,False,PBW
+13,18,19,-3592,YES,True,True,PBW and elliptic helix
+13,18,20,-3787,YES,True,False,PBW
+13,19,19,-3802,YES,True,False,PBW
+13,19,20,-4010,YES,True,True,PBW and elliptic helix
+13,20,20,-4231,YES,True,False,PBW
+14,14,14,-2156,YES,True,False,PBW
+14,14,15,-2323,YES,True,False,PBW
+14,14,16,-2488,YES,True,False,PBW
+14,14,17,-2651,YES,True,False,PBW
+14,14,18,-2812,YES,True,False,PBW
+14,14,19,-2971,YES,True,False,PBW
+14,14,20,-3128,YES,True,False,PBW
+14,15,15,-2504,YES,True,False,PBW
+14,15,16,-2683,YES,True,False,PBW
+14,15,17,-2860,YES,True,True,PBW and elliptic helix
+14,15,18,-3035,YES,True,False,PBW
+14,15,19,-3208,YES,True,True,PBW and elliptic helix
+14,15,20,-3379,YES,True,False,PBW
+14,16,16,-2876,YES,True,False,PBW
+14,16,17,-3067,YES,True,False,PBW
+14,16,18,-3256,YES,True,True,PBW and elliptic helix
+14,16,19,-3443,YES,True,False,PBW
+14,16,20,-3628,YES,True,False,PBW
+14,17,17,-3272,YES,True,False,PBW
+14,17,18,-3475,YES,True,False,PBW
+14,17,19,-3676,YES,True,True,PBW and elliptic helix
+14,17,20,-3875,YES,True,False,PBW
+14,18,18,-3692,YES,True,False,PBW
+14,18,19,-3907,YES,True,False,PBW
+14,18,20,-4120,YES,True,True,PBW and elliptic helix
+14,19,19,-4136,YES,True,False,PBW
+14,19,20,-4363,YES,True,False,PBW
+14,20,20,-4604,YES,True,False,PBW
+15,15,15,-2700,YES,True,True,PBW and elliptic helix
+15,15,16,-2894,YES,True,False,PBW
+15,15,17,-3086,YES,True,False,PBW
+15,15,18,-3276,YES,True,False,PBW
+15,15,19,-3464,YES,True,False,PBW
+15,15,20,-3650,YES,True,False,PBW
+15,16,16,-3103,YES,True,False,PBW
+15,16,17,-3310,YES,True,True,PBW and elliptic helix
+15,16,18,-3515,YES,True,False,PBW
+15,16,19,-3718,YES,True,True,PBW and elliptic helix
+15,16,20,-3919,YES,True,False,PBW
+15,17,17,-3532,YES,True,False,PBW
+15,17,18,-3752,YES,True,False,PBW
+15,17,19,-3970,YES,True,True,PBW and elliptic helix
+15,17,20,-4186,YES,True,False,PBW
+15,18,18,-3987,YES,True,False,PBW
+15,18,19,-4220,YES,True,False,PBW
+15,18,20,-4451,YES,True,False,PBW
+15,19,19,-4468,YES,True,False,PBW
+15,19,20,-4714,YES,True,False,PBW
+15,20,20,-4975,YES,True,False,PBW
+16,16,16,-3328,YES,True,False,PBW
+16,16,17,-3551,YES,True,False,PBW
+16,16,18,-3772,YES,True,False,PBW
+16,16,19,-3991,YES,True,False,PBW
+16,16,20,-4208,YES,True,False,PBW
+16,17,17,-3790,YES,True,False,PBW
+16,17,18,-4027,YES,True,False,PBW
+16,17,19,-4262,YES,True,True,PBW and elliptic helix
+16,17,20,-4495,YES,True,False,PBW
+16,18,18,-4280,YES,True,False,PBW
+16,18,19,-4531,YES,True,False,PBW
+16,18,20,-4780,YES,True,False,PBW
+16,19,19,-4798,YES,True,False,PBW
+16,19,20,-5063,YES,True,False,PBW
+16,20,20,-5344,YES,True,False,PBW
+17,17,17,-4046,YES,True,True,PBW and elliptic helix
+17,17,18,-4300,YES,True,False,PBW
+17,17,19,-4552,YES,True,False,PBW
+17,17,20,-4802,YES,True,False,PBW
+17,18,18,-4571,YES,True,False,PBW
+17,18,19,-4840,YES,True,True,PBW and elliptic helix
+17,18,20,-5107,YES,True,False,PBW
+17,19,19,-5126,YES,True,False,PBW
+17,19,20,-5410,YES,True,True,PBW and elliptic helix
+17,20,20,-5711,YES,True,False,PBW
+18,18,18,-4860,YES,True,False,PBW
+18,18,19,-5147,YES,True,False,PBW
+18,18,20,-5432,YES,True,False,PBW
+18,19,19,-5452,YES,True,False,PBW
+18,19,20,-5755,YES,True,False,PBW
+18,20,20,-6076,YES,True,False,PBW
+19,19,19,-5776,YES,True,True,PBW and elliptic helix
+19,19,20,-6098,YES,True,False,PBW
+19,20,20,-6439,YES,True,False,PBW
+20,20,20,-6800,YES,True,False,PBW

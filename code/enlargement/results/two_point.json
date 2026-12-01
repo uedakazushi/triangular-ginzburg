@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "coefficient_ring": "Z[s,t,p,q,q00,q01,q02,q11,q12,q22]",
+  "cases": [
+    {
+      "name": "quantum: both selectors on the same coordinate line",
+      "status": "PASS",
+      "hypotheses_checked": [
+        "m(mu)=a tensor v",
+        "m(lambda)=u tensor b",
+        "P annihilates R",
+        "P(-,b)=0",
+        "rho(a)=rho(w)=0",
+        "eta=P(w,-)",
+        "rho(u)*eta(v) is nonzero"
+      ],
+      "rho_on_u": "1*t*p + 1*s*q",
+      "eta_on_v": "1*t*p + 1*s*q",
+      "alpha": "-1*q^2*q11 + 1*p*q*q01 + 1*p^2*q00",
+      "beta": "-1*t^2*q11 + -1*s*t*q01 + 1*s^2*q00",
+      "nonzero_pairing": "-alpha*beta*rho(u)*eta(v)",
+      "expanded_cycle_word_count": 858,
+      "functional_word_count": 108,
+      "all_boundary_candidates": 51639,
+      "boundary_candidates_touched": 150,
+      "cycle_and_all_boundary_identities_over_polynomial_ring": true
+    },
+    {
+      "name": "quantum: selectors on different coordinate lines",
+      "status": "PASS",
+      "hypotheses_checked": [
+        "m(mu)=a tensor v",
+        "m(lambda)=u tensor b",
+        "P annihilates R",
+        "P(-,b)=0",
+        "rho(a)=rho(w)=0",
+        "eta=P(w,-)",
+        "rho(u)*eta(v) is nonzero"
+      ],
+      "rho_on_u": "-1*q",
+      "eta_on_v": "1*s*q",
+      "alpha": "-1*q^2*q22 + 1*p*q*q02 + 1*p^2*q00",
+      "beta": "-1*t^2*q11 + -1*s*t*q01 + 1*s^2*q00",
+      "nonzero_pairing": "-alpha*beta*rho(u)*eta(v)",
+      "expanded_cycle_word_count": 858,
+      "functional_word_count": 54,
+      "all_boundary_candidates": 51639,
+      "boundary_candidates_touched": 48,
+      "cycle_and_all_boundary_identities_over_polynomial_ring": true
+    },
+    {
+      "name": "dense tensor satisfying the abstract hypotheses",
+      "status": "PASS",
+      "hypotheses_checked": [
+        "m(mu)=a tensor v",
+        "m(lambda)=u tensor b",
+        "P annihilates R",
+        "P(-,b)=0",
+        "rho(a)=rho(w)=0",
+        "eta=P(w,-)",
+        "rho(u)*eta(v) is nonzero"
+      ],
+      "rho_on_u": "1",
+      "eta_on_v": "1",
+      "alpha": "1*q01",
+      "beta": "1*q00",
+      "nonzero_pairing": "-alpha*beta*rho(u)*eta(v)",
+      "expanded_cycle_word_count": 210,
+      "functional_word_count": 7,
+      "all_boundary_candidates": 51639,
+      "boundary_candidates_touched": 6,
+      "cycle_and_all_boundary_identities_over_polynomial_ring": true
+    }
+  ],
+  "sklyanin_geometry": {
+    "status": "PASS",
+    "determinant_identity": "(p^3+q^3+r^3)*y0*y1*y2-p*q*r*(y0^3+y1^3+y2^3)",
+    "all_18_relation_annihilator_pairings_zero": true,
+    "pqr_235_smoothness_discriminant": 3367000,
+    "example_first_selector_cubic_value": 12,
+    "example_second_selector_cubic_value": 0,
+    "scope": "Polynomial determinant and annihilator identities; the rank-two and graph arguments are proved in the text."
+  },
+  "interpretation": "Exact polynomial non-boundary certificates. The proof uses upper semicontinuity for parameter specializations; it makes no assertion of regularity from bounded-degree checks."
+}

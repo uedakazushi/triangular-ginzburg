@@ -1,0 +1,725 @@
+% !TeX root = ../enlargement-obstructions.tex
+\section{序論}
+\label{en:introduction}
+
+三角箙の各辺に一本ずつ矢印を加え、三つの新しい三次単項式をポテンシャルへ
+加える操作は、正則ポテンシャルを構成する自然な候補である。
+本稿の目的は、この操作が失敗する理由を、明示的な負コホモロジーと
+導来テンソル積の二つの方法で記述することである。
+
+基礎体を標数零の代数閉体 $k$ とし、旧矢印空間を
+$\mathsf X:0\to1$、$\mathsf Y:1\to2$、$\mathsf Z:2\to0$ とする。
+$W\in\mathsf X\otimes\mathsf Y\otimes\mathsf Z$ と非零の選択ベクトル
+$x\in\mathsf X,y\in\mathsf Y,z\in\mathsf Z$ から、各辺に新矢印 $X,Y,Z$ を加え
+\begin{equation}\label{en:enlargement}
+ W^+=W+xYZ+XyZ+XYz
+\end{equation}
+を作る。道は左から右に掛ける。Ginzburg dga の通常矢印、逆矢印、頂点ループの
+次数は $0,-1,-2$、内部重みは $1,2,3$ である。
+Ginzburg 正則性とは負コホモロジーがすべて消えることであり、増大条件は課さない。
+
+結果は次の三つのまとまりからなる。第一に、旧関係空間に選択対 $xy$ が入るなら
+重み四の障害が生じる。さらに別々の二つの rank-one 関係 $xv,uy$ を用いると、
+一つの関係上の入射だけからは見えない重み七の障害が得られる。
+一般の $(3,3,6)$ 型では、禁止される選択対は二つの平面三次曲線の直積全体を含む。
+対称型からの拡大では、すべての選択が非正則になる。
+
+第二に、有限 Frobenius 模型の偶奇分解から平方零退化を作り、その cobar を
+二項自由両側加群複体 $\mathcal P$ の tensor algebra として記述する。
+二つの乗法核から
+\[
+ \ker(-\cdot y)\otimes_k\ker(x\cdot-)
+ \hookrightarrow H^{-1}(\mathcal P\otimes_A\mathcal P)
+\]
+という単射を構成する。これは特定のテンソルに依存しない障害の機構である。
+
+第三に、Sklyanin パラメータ $(2,3,5)$ に対応する旧 $(3,3,6)$ テンソルについて、
+corner と中間頂点の加群を全次数で決定する。その結果、任意の非零選択に対して
+平方零退化は非 Koszul であり、$xy\ne0$ の場合には一因子複体は完全であるにも
+かかわらず、二因子に少なくとも二十五次元の負コホモロジーがあることが分かる。
+平方零退化の非 Koszul 性は元の拡大の非正則性を含意しない。
+この区別のもとで、本稿は構成法の有効範囲とその障害を特定する。
+
+\subsection*{先行研究との関係}
+
+斉次 potential algebra のホモロジー的性質と、その potential 複体による判定は
+Bocklandt\cite{Bocklandt}の研究に基づく。箙の変異と Ginzburg dga の関係は
+Keller--Yang\cite{KY}、relation potential と Calabi--Yau completion の関係は
+Keller\cite{KellerCompletion}の枠組みで理解される。
+式\eqref{en:enlargement}は変異そのものではなく、矢印と三次項を加える別の操作である。
+従ってこれらの同値性定理から正則性の保存を結論することはできない。
+
+本稿の有限模型は高次 zigzag 代数\cite{GrantZigzag}の特殊形であり、
+自明拡大と dg Koszul 双対の関係は\cite{GrantIyama,HanLiuWang}に属する。
+本稿ではその一般的機構を用いて、平方零退化の cobar を具体的な二項複体に落とす。
+新しい矢印の個数による分解が、片側の線形性と両側の導来テンソル冪を区別する。
+Sklyanin 代数について用いる整域性、Hilbert 級数、Koszul 性は既知である
+\cite{SmithTate1994,IyuduShkarin2017}。ここで必要なのは、その性質を旧三角代数の
+二頂点 corner と残る頂点の加群へ移す具体的な表示である。
+論文の寄与は、上の一般論自体ではなく、明示的な非境界サイクル、
+入射集合の射影像の直積という禁止領域、および二因子 Tor の核単射にある。
+
+\section{分解可能関係が与える最初の障害}
+\label{en:incidence}
+
+$m_W:\mathsf Z^\vee\to\mathsf X\otimes\mathsf Y$ を flattening とし、
+$R=\operatorname{im}m_W$ とおく。
+
+\begin{proposition}\label{en:weight4}
+$x\otimes y\in R$ なら、任意の $z\ne0$ に対して
+$H^{-1}(\Gamma_{W^+})_{4,20}\ne0$ である。旧 $W$ の正則性は仮定しない。
+\end{proposition}
+\begin{proof}
+$m_W(\lambda)=xy$ を満たす $\lambda\in\mathsf Z^\vee$ を取り、
+$\alpha=\lambda(z)$、$r^*=\sum_j\lambda(z_j)z_j^*$ とおく。
+拡大後の微分は
+\[
+ dr^*=xy+\alpha XY,\quad dZ^*=xY+Xy,\quad
+ dX^*=yZ+Yz,\quad dY^*=zX+Zx
+\]
+を満たす。従って
+\begin{align*}
+ \theta={}&zZ^*z+Zr^*z+zr^*Z+\alpha ZZ^*Z\\
+ &-Y^*yz-\alpha Y^*YZ-zxX^*-\alpha ZXX^*
+\end{align*}
+は次数 $-1$、重み四、始終点 $2\to0$ のサイクルである。
+実際、正の四項の微分は
+$(zX+Zx)(yz+\alpha YZ)+(zx+\alpha ZX)(yZ+Yz)$ で、負の四項の微分と一致する。
+
+旧基底に $z$ を含め、語 $zZ^*z$ の係数を見る。この係数は $\theta$ では一である。
+次数 $-2$、重み四の道は逆矢印二本、または頂点ループと通常矢印一本からなる。
+始終点 $2\to0$ の前者は $Y^*X^*$ 型なので、その微分に $Z^*$ は現れない。
+後者の微分に現れる $Z^*$ は必ず新矢印 $Z$ と隣接する。
+従ってすべての境界で $zZ^*z$ 係数は零であり、$\theta$ は非境界である。
+\end{proof}
+
+巡回置換により、正則な同時拡大には三方向すべての入射回避が必要となる。
+一方、この回避だけでは十分でないことを後で示す。
+
+\subsection{入射集合の幾何}
+
+\[
+ \mathcal B=\mathbb P(R)\cap
+ \operatorname{Segre}(\mathbb P\mathsf X\times\mathbb P\mathsf Y),
+ \qquad E_X=\pi_X(\mathcal B),\quad E_Y=\pi_Y(\mathcal B)
+\]
+とおく。命題\ref{en:weight4}は $\mathcal B\times\mathbb P\mathsf Z$ を禁止する。
+$\dim\mathsf X=a,\dim\mathsf Y=b,\dim R=c$ で $R$ が一般なら、その期待次元は
+$a+b+c-ab-2$ である。負なら空、非負なら一般線形切断であり、次数は
+$\binom{a+b-2}{a-1}$ である。
+
+一般の $(3,3,6)$ 型では、$\mathcal B$ は $\mathbb P^2\times\mathbb P^2$ における
+三本の $(1,1)$ 因子の完全交叉である。Koszul 解像から連結、随伴公式から標準束は
+自明なので、滑らかな種数一曲線となる。二つの射影超平面束はともに次数三で、
+Koszul 解像により各三本の座標切断が全切断を与える。
+従って両射影は平面三次曲線への埋め込みであり、$\mathcal B$ はその同型のグラフになる。
+
+対称空間 $R=\operatorname{Sym}^2(k^3)$ の場合は
+$\mathcal B$ は対角 $\mathbb P^2$ で、Segre 埋め込みでは Veronese 曲面である。
+量子的な空間
+$R=\langle x_i y_i,x_i y_j-x_jy_i\ (i<j)\rangle$ の場合は
+\[
+ ([s e_i+t e_j],[s e_i-t e_j]),\qquad i<j,
+\]
+という三本の有理曲線の合併になる。
+例えば $x_0=y_0=1$ のチャートでは
+$y_1=-x_1,y_2=-x_2,x_1x_2=0$ である。
+従って合併は被約で、三つの通常二重点を持ち、次数六、算術種数一となる。
+
+\section{二つの入射点から射影像の直積へ}
+\label{en:two-points}
+
+\begin{theorem}\label{en:two-point-theorem}
+$\dim\mathsf X\ge3$ とする。非零の $x,u\in\mathsf X$、$y,v\in\mathsf Y$、
+$\mu,\lambda\in\mathsf Z^\vee$、$P\in R^\perp$ が
+\[
+ m_W(\mu)=xv,\quad m_W(\lambda)=uy,\quad
+ x,u\text{ は独立},\quad P(-,y)=0,\quad P(-,v)\ne0
+\]
+を満たすなら、任意の $z\ne0$ に対し
+$H^{-1}(\Gamma_{W^+})_{7,20}\ne0$ である。
+\end{theorem}
+
+\begin{proof}
+$w\notin\langle x,u\rangle$ かつ $P(w,v)\ne0$ を選び、
+$P(w,v)=1$ となるよう $P$ を規格化する。
+$\rho(x)=\rho(w)=0,\rho(u)=1$ となる $\rho\in\mathsf X^\vee$ を選び、
+$\eta=P(w,-)$ とおくと $\eta(v)=1,\eta(y)=0$ である。
+$\lambda,\mu$ に対応する旧逆矢印を $r^*,s^*$、
+$\alpha=\lambda(z),\beta=\mu(z)$ とし、
+\begin{align*}
+ C&=zu+\alpha ZX,& A&=vz+\beta YZ,\\
+ B&=zr^*+\alpha ZZ^*-\alpha Y^*Y,&
+ D&=X^*X-YY^*,\\
+ S'&=s^*z+\beta Z^*Z-\beta XX^*.
+\end{align*}
+微分を代入すると $dB=Cy,dS'=xA,dD=yZX-YZx$。
+従って
+\begin{equation}\label{en:omega}
+ \Omega=-BZXA+CDA+CYZS'
+\end{equation}
+は次数 $-1$、重み七のサイクルである。
+
+非境界性を示す汎関数 $L$ を、次の二種類の語に対してのみ非零と定める：
+\begin{align*}
+ L(\zeta_0cYY^*d\zeta_1)
+  &=\mu(\zeta_0)\rho(c)\eta(d)\lambda(\zeta_1),\\
+ L(\zeta_0c\xi e d\zeta_1)
+  &=\mu(\zeta_0)\rho(c)\xi(w)P(e,d)\lambda(\zeta_1).
+\end{align*}
+ここで $c,e\in\mathsf X$、$d\in\mathsf Y$、$\zeta_i\in\mathsf Z$、
+$\xi\in\mathsf X^\vee$ は旧逆矢印である。
+境界の台と交わり得る生成元の微分を逆照合する。
+先頭の $\zeta_0c$ に対する寄与は $\rho(x)=0$、末尾の $d\zeta_1$ に対する
+寄与は $\eta(y)=P(-,y)=0$、中央の $ed$ は $P(R)=0$ により消える。
+$c\xi$ の頂点ループからの寄与は $\rho(w)=0$ で消える。
+頂点一のループからの $YY^*$ と旧逆矢印・通常矢印の trace は
+$P(w,-)=\eta$ により相殺する。新しい関係 $xY+Xy$ が寄与し得る項も
+$\rho(x)=0$ で消える。残る新矢印を含む語は上の二種類の型に一致しない。
+次数 $-2$、重み七の語は逆矢印二つと通常矢印三つ、またはループ一つと
+通常矢印四つで尽くされるので、これで $Ld=0$ が示された。
+
+$\Omega$ には旧 $\mathsf X$ 方向の逆矢印がなく、$L$ に寄与するのは
+$-zuYY^*vz$ のみであるから $L(\Omega)=-\mu(z)\lambda(z)$。
+これは $z$ の非空開集合で非零である。
+固定重みの有限複体のコホモロジー次元は上半連続なので、
+非消滅はすべての $z$ へ延長される。
+\end{proof}
+
+\begin{corollary}\label{en:product}
+$\dim\mathsf X=\dim\mathsf Y=3$、$\dim R\le6$ とし、
+$R^\perp$ は非零の rank-one 形式を含まないとする。
+任意の $([x],[y])\in E_X\times E_Y$ と任意の $z\ne0$ に対し、同時拡大は非正則である。
+$xy\notin R$ の場合には重み七で負コホモロジーが非零である。
+\end{corollary}
+\begin{proof}
+$xv,uy\in R$ を取る。$xy\in R$ なら命題\ref{en:weight4}が適用できる。
+そうでなければ $x,u$ および $y,v$ は独立である。
+$R^\perp\to\mathsf X^*$、$P\mapsto P(-,y)$ の像は $u^\perp$ に入り、
+始域次元は少なくとも三なので核に非零 $P$ がある。
+$P$ の rank は仮定と $P(-,y)=0$ から二であり、右核は $ky$。
+従って $P(-,v)\ne0$ で、定理\ref{en:two-point-theorem}を適用できる。
+\end{proof}
+
+一般の $(3,3,6)$ 型で得られる楕円入射グラフにこの系を適用できる。
+実際、$R^\perp$ に rank-one 形式 $\ell\otimes m$ があれば、
+グラフ上で $\ell(x)m(y)=0$ となる。既約性によりどちらかが平面三次曲線上で
+恒等的に零となり、非退化性に反する。
+グラフ外の選択は直積で稠密なので、重み七の非消滅はグラフ上にも延長される。
+禁止集合 $E_X\times E_Y\times\mathbb P\mathsf Z$ は次元七であり、
+九次元の選択空間で余次元二を持つ。
+
+量子型では両射影像は座標三角形であり、$R^\perp$ は対角が零の対称行列の空間なので
+非零 rank-one 形式を含まない。従って
+$x_0x_1x_2=y_0y_1y_2=0$ ならすべての $z$ に対して拡大は非正則である。
+各二直線の直積における稠密開部分からの特殊化により、ここでも重み七で検出できる。
+
+\subsection{Sklyanin 型の入射三次曲線}
+
+$pqr\ne0$ とし、関係空間を、巡回対 $(i,j,d)=(1,2,0),(2,0,1),(0,1,2)$ に対する
+$r x_i y_j-px_dy_d$ と、逆順対に対する $r x_j y_i-qx_dy_d$ の六本で定める。
+関係一つに旧 $z$ 矢印一本を付けた relation potential を $W_{pqr}$ と書く。
+$R^\perp$ は
+\[
+ P_0=r x_0^*y_0^*+p x_1^*y_2^*+q x_2^*y_1^*,
+ \qquad P_1,P_2\text{ は巡回置換}
+\]
+で張られる。$P_i(-,y)$ の行列は
+\[
+ \begin{pmatrix}ry_0&py_2&qy_1\\qy_2&ry_1&py_0\\py_1&qy_0&ry_2\end{pmatrix}.
+\]
+その行列式は
+\[
+ (p^3+q^3+r^3)y_0y_1y_2-pqr(y_0^3+y_1^3+y_2^3).
+\]
+$(p^3+q^3+r^3)^3\ne27p^3q^3r^3$ ならこの曲線 $E$ は滑らかである。
+曲線上で行列の rank は二でなければならない。rank 一以下なら余因子がすべて零となり、
+行列式の偏微分が消えて滑らかさに反するためである。
+一意な核が射影の逆射を与え、左右を交換した核の射と互いに逆になる。
+従って入射は $E$ の自己同型のグラフであり、$[x],[y]\in E$ なら任意の $z$ で
+拡大の重み七の負コホモロジーが非零となる。
+
+\section{対称型からの拡大はすべて非正則である}
+\label{en:symmetric}
+
+対称ポテンシャルを
+\[
+ W_{\rm sym}=\sum_{i=0}^2x_i y_i z_{ii}
+ +\sum_{0\le i<j\le2}(x_i y_j+x_j y_i)z_{ij}
+\]
+とする。これは三変数多項式環の三周期被覆を与える交代型 $(3,3,3)$ の変異であり、
+関係空間 $\bigwedge^2 k^3$ の annihilator が $\operatorname{Sym}^2 k^3$ になることから
+得られる正則ポテンシャルである\cite{KY}。
+
+\begin{theorem}\label{en:symmetric-all}
+任意の非零選択 $x,y,z$ について
+\[
+ \dim H^{-1}(\Gamma_{W_{\rm sym}+xYZ+XyZ+XYz})_{7,20}\ge1.
+\]
+\end{theorem}
+\begin{proof}
+初めの二つの旧矢印空間を $V=k^3$、第三を $(\operatorname{Sym}^2V)^*$ と見る。
+$\mathrm{GL}(V)$ の同時作用により、$x,y$ が独立な稠密開集合では
+$x=x_0,y=y_1$ としてよい。$z=\sum q_{ij}z_{ij}$、
+$\alpha=q_{11},\beta=q_{00}$ とする。定理\ref{en:two-point-theorem}の
+サイクルの式で $u=x_1,v=y_0,r^*=z_{11}^*,s^*=z_{00}^*$ と取ると
+同じ $\Omega$ がサイクルになる。
+語の係数を $[w]$ と書き、
+\[
+ \lambda=[z_{00}x_1YY^*y_0z_{11}]
+ -[z_{00}x_1x_2^*x_0y_2z_{11}]
+ +[z_{00}x_1x_2^*x_2y_0z_{11}]
+\]
+と定める。境界のうちこの台に寄与し得るものは
+\[
+ z_{00}x_1t_1y_0z_{11},\qquad
+ z_{00}x_1x_2^*z_{02}^*z_{11}
+\]
+だけである。第一の微分では $YY^*$ と $-x_2^*x_2$、第二では
+$-x_2^*(x_0y_2+x_2y_0)$ の二項が相殺する。
+他の隣接語は生成元の微分に現れず、追加の $q_{ij}XY$ も台に入らないので、
+$\lambda d=0$ である。一方 $\Omega$ に $x_2^*$ は現れず、
+第一の語は $-zx_1YY^*y_0z$ のみから来るため
+$\lambda(\Omega)=-q_{00}q_{11}$。
+これは選択空間の稠密開集合で非零である。
+固定重みのコホモロジー次元の上半連続性と選択空間の既約性により、
+線形従属な $x,y$ を含むすべての選択へ非消滅が延長される。
+\end{proof}
+
+同じ三語の証明は $\dim V=n\ge3$、旧矢印数
+$(n,n,\binom{n+1}{2})$ の対称テンソルにも適用できる。
+追加の旧矢印は検出汎関数の台に寄与しないためである。
+この一般化では旧テンソルの正則性を仮定しない。
+
+\subsection{入射回避後の重み五の障害}
+
+重み七の一様な障害に加え、より早い障害が生じる族を記述できる。
+これは三方向の入射回避条件の不足を直接示す。
+
+\begin{proposition}\label{en:weight5}
+$x=x_0,y=y_1$ とし、$0\ne z\in\langle z_{01},z_{02},z_{12},z_{22}\rangle$ とする。
+三方向の入射回避は成立するが、$H^{-1}(\Gamma_{W^+})_{5,02}\ne0$ である。
+\end{proposition}
+\begin{proof}
+$x_0y_1$ は対称空間に入らない。残る二方向の関係は、双対化すると
+非零一次式による $V\to\operatorname{Sym}^2V$ の乗法になるので rank は三であり、
+分解可能テンソルを含まない。
+仮定から $dz_{11}^*=x_1y_1,dz_{00}^*=x_0y_0$ であるため
+\[
+ \eta=z_{11}^*ZXy_0-x_1X^*Xy_0+x_1YY^*y_0-x_1YZz_{00}^*
+\]
+はサイクルである。四項を微分すれば隣接項が順に相殺する。
+検出汎関数を
+\begin{align*}
+ \ell={}&[x_0y_1z_{11}z_{11}^*]+[x_0y_1y_0^*y_0]+[x_0x_1^*x_1y_1]\\
+ &+[x_0x_2^*x_1y_2]-[x_0x_2^*x_2y_1]-[x_1y_0z_{11}z_{11}^*]\\
+ &-[x_1y_0y_0^*y_0]+[x_1y_1y_1^*y_0]+[z_{11}^*ZXy_0]
+\end{align*}
+とする。$\ell(\eta)=1$ である。その台と微分が交わり得る次数 $-2$ の語は
+\[
+ \begin{array}{lll}
+ x_0x_1^*z_{11}^*,&x_0x_2^*z_{12}^*,&x_0y_1t_2,\\
+ x_0t_1y_1,&x_1y_0t_2,&x_1t_1y_0,\\
+ z_{01}^*y_0^*y_0,&z_{01}^*z_{11}z_{11}^*,&z_{11}^*y_1^*y_0
+ \end{array}
+\]
+の九つのみである。各微分の二項は $\ell$ の下で逆符号になり相殺する。
+追加される $XY$ 項は台に入らず、他の隣接語はどの生成元の微分にも一致しない。
+従って $\ell d=0$ で非境界性が従う。
+\end{proof}
+
+座標によらない条件は、独立な $x,y\in V$ に対して
+$q_z(x)=q_z(y)=0$ となることである。選択空間の $[x]\ne[y]$ の開部分において
+これは余次元二の族である。
+
+\section{平方零退化と相対的な二項複体}
+\label{en:square-zero}
+
+正則性を調べる第二の方法として、有限 Frobenius 模型を用いる。
+任意の三角ポテンシャル $U$ に対し、
+\[
+ (E_U)_0=k^3,\quad(E_U)_1=(\text{矢印空間})^\vee,
+ \quad(E_U)_2=(\text{矢印空間}),\quad(E_U)_3=k^3
+\]
+とし、次数一の積を $U$ の縮約、次数一と二の積を評価 pairing で定める。
+結合律はテンソルの巡回性から従う。socle を一に送る trace は完全な対称 pairing
+を与える。この積の双対に bar の desuspension を施せば、通常矢印・逆矢印・ループの
+重みと次数がそれぞれ $(1,0),(2,-1),(3,-2)$ となり、微分は Ginzburg 微分になる。
+従って
+\begin{equation}\label{en:bar}
+ H^{p-q}(\Gamma_U)_q\simeq\operatorname{Ext}^{p,q}_{E_U}(k^3,k^3),
+ \qquad U\text{ 正則}\Longleftrightarrow E_U\text{ Koszul}.
+\end{equation}
+
+$E=E_W$、$E'=E_{W^+}$ とし、新矢印の双対三本と新通常矢印三本の空間を $F$ とする。
+\begin{proposition}\label{en:parity}
+$E'=E\oplus F$ は偶奇次数付き代数であり、$F$ は $E$ 両側加群である。
+$\mathcal F_0E'=E,\mathcal F_1E'=E'$ という filtration の随伴次数は
+$B=E\ltimes F$、$F^2=0$ となる。
+$B$ が Koszul なら $W^+$ は正則である。
+二次双対は、$A=\operatorname{Jac}(Q,W)$ として
+\begin{equation}\label{en:dual-pushout}
+ B^!=A\langle X,Y,Z\rangle/(xY+Xy, yZ+Yz, zX+Zx)
+\end{equation}
+と表示される。ただし $B$ 自身が二次であるとはここでは仮定しない。
+\end{proposition}
+\begin{proof}
+$W^+$ の単項式が新矢印を零本または二本含むため、
+$EE\subset E,EF+FE\subset F,FF\subset E$。
+随伴次数では最後の積だけが消える。
+bar 複体を filtration 次数の総和でフィルターすると随伴次数は $B$ の bar 複体である。
+内部重みを固定すれば filtration は有限なので、$B$ の Tor が対角に集中すれば
+スペクトル系列から $E'$ も同様である。式\eqref{en:bar}から正則性を得る。
+旧二次積の双対は旧関係、新旧混合積の双対は表示した三関係であり、
+新次数一元同士の積は零なので他の双対関係は生じない。
+\end{proof}
+
+形式矢印 $t_0,t_1,t_2$ 一本ずつからなる三角道代数を $C$、二本ずつの矢印
+$t_i,U_i$ と関係 $t_iU_{i+1}+U_it_{i+1}=0$ を持つ代数を $D_-$ とすると、
+$t_i\mapsto x,y,z$ により $B^!=A*_CD_-$ である。
+$D_-$ は二生成元量子平面の三頂点被覆であり、書換え $t_iU_{i+1}\mapsto-U_it_{i+1}$
+には overlap がない。従って PBW で、左右とも $C$ 上自由である。
+この表示に $C\to A$ の単射性は不要であり、$D_-$ の自由性だけから
+融合積の Koszul 性を導くこともできない。
+
+\subsection{平方零 cobar の分解}
+
+以下、旧 $W$ は正則とし $A=\operatorname{Jac}(Q,W)$ とする。
+$S_0=k^3$ 上で、矢印 $g:i\to j$ に対応する自由 $A$ 両側加群を
+$Ae_i\otimes_k e_jA$ と書く。二項複体 $\mathcal P$ を
+\[
+ \mathcal P^0=A\{X,Y,Z\}A,\qquad
+ \mathcal P^{-1}=A\{\rho_X,\rho_Y,\rho_Z\}A
+\]
+とし、$\rho_U$ は $U$ の逆向き、重み二、$U$ は重み一として
+\begin{equation}\label{en:p-differential}
+ d\rho_X=yZ+Yz,\qquad d\rho_Y=zX+Zx,
+ \qquad d\rho_Z=xY+Xy
+\end{equation}
+と定める。
+
+\begin{proposition}\label{en:relative-cobar}
+$B$ の Koszul 性を計算する cobar は $T_A(\mathcal P)$ と擬同型である。
+従って $B$ が Koszul であることは、すべての
+$\mathcal P^{\otimes_A m}$ が次数零に集中することと同値である。
+$d$ が単射で $M=\operatorname{coker}d$ なら、これは $M$ のすべての
+導来テンソル冪の純性と同値である。
+\end{proposition}
+\begin{proof}
+$B$ の旧部分に双対な生成元は $\Gamma_W$ を与え、$F$ の双対は
+$X,Y,Z,\rho_X,\rho_Y,\rho_Z$ を与える。平方零性により旧逆矢の微分には
+新矢同士の積がなく、旧ループにも新矢の交換子がない。
+従って新生成元数を保つ $\Gamma_W$ 上の tensor 拡大となる。
+
+各旧語を $\Gamma_W\to A$ で置換する。新生成元数と重みを固定し、
+新しい逆生成元の個数でフィルターすれば、随伴次数の比較写像は
+$S_0$ 上の擬同型のテンソル積である。$S_0$ は半単純であり、
+重みごとの filtration は有限なので、比較写像は擬同型である。
+新生成元数による直和分解から最初の同値を得る。
+$\mathcal P$ の各項は左右とも射影であるから、$d$ が単射なら
+$\mathcal P$ は $M$ の平坦両側分解になり、その tensor 冪は導来 tensor 冪を計算する。
+\end{proof}
+
+\subsection{一因子の単射性のための恒等式}
+
+$c_0=xyz,c_1=yzx,c_2=zxy$ とし、重みを三増す写像
+$q:\mathcal P^0\to\mathcal P^{-1}$ を
+\begin{align*}
+ q(X)&=xy\rho_Y+\rho_Zzx-x\rho_Xx,\\
+ q(Y)&=yz\rho_Z+\rho_Xxy-y\rho_Yy,\\
+ q(Z)&=zx\rho_X+\rho_Yyz-z\rho_Zz
+\end{align*}
+で定める。自由語の相殺により
+\begin{align}
+ qd(\rho_X)&=c_1\rho_X+\rho_Xc_0,&dq(X)&=c_0X+Xc_1,\notag\\
+ qd(\rho_Y)&=c_2\rho_Y+\rho_Yc_1,&dq(Y)&=c_1Y+Yc_2,\label{en:adjugate}\\
+ qd(\rho_Z)&=c_0\rho_Z+\rho_Zc_2,&dq(Z)&=c_2Z+Zc_0.\notag
+\end{align}
+巡回路が中心元であることは主張していない。
+
+\begin{lemma}\label{en:cycle-injectivity}
+$c_0,c_2$ の左右乗法が合成可能なすべての旧道空間で単射なら、
+$d:\mathcal P^{-1}\to\mathcal P^0$ は単射である。
+\end{lemma}
+\begin{proof}
+$\rho_X$ 成分上の $qd$ は左係数への $c_1$ の右乗法と、右係数への $c_0$ の
+左乗法の和である。非零元の左係数次数の最小成分では後者のみが寄与し、単射なので
+零にならない。$\rho_Y$ 成分では左係数次数の最大成分を取り $c_2$ の右乗法を使う。
+$\rho_Z$ にはどちらの議論も使える。台は有限なので極端次数を取ることができ、
+式\eqref{en:adjugate}から $d$ の単射性が従う。
+\end{proof}
+
+\section{二つの乗法核から生じる二因子 Tor}
+\label{en:annihilator-injection}
+
+次の結果は Sklyanin 代数の特殊性を仮定しない。
+\[
+ K_y=\{a\in Ae_1:ay=0\},\qquad
+ L_x=\{b\in e_1A:xb=0\}
+\]
+とおく。前者は左加群、後者は右加群である。
+
+\begin{theorem}\label{en:kernel-injection}
+$L_x\cap yA=0$ とする。このとき
+\[
+ K_y\otimes_kL_x\longrightarrow H^{-1}(\mathcal P\otimes_A\mathcal P),
+ \quad a\otimes b\longmapsto[a(\rho_X X-Y\rho_Y)b]
+\]
+は単射な両側加群写像であり、内部重みを三だけ増す。
+$d$ が単射なら右辺は $\operatorname{Tor}_1^A(M,M)$ である。
+\end{theorem}
+\begin{proof}
+直接微分すると
+\[
+ d\{a(\rho_X X-Y\rho_Y)b\}=(ay)ZXb-aYZ(xb)=0.
+\]
+次数 $-1$ の項から $Ae_1\otimes_k(e_1A/yA)$ への写像 $\Pi$ を作る。
+新生成元の順序が $(\rho_X,X)$ である直和成分
+$Ae_1\otimes_k(e_0Ae_0)\otimes_ke_1A$ だけを残し、
+中間因子を次数零 $ke_0$、右因子を $e_1A/yA$ に射影する。
+
+次数 $-2$ の語には逆生成元が二つある。最初の逆生成元を微分した項は
+「通常、逆」の順序になるため $\Pi$ の台に入らない。
+第二の逆生成元を微分して新 $X$ を得るのは
+$d\rho_Y$ の $zX$、または $d\rho_Z$ の $Xy$ のみである。
+前者は中間係数の次数が正となるため消え、後者は右係数が $yA$ に入るため消える。
+従って $\Pi d=0$ である。一方、上のサイクルは $a\otimes[b]$ に写る。
+$L_x\to e_1A/yA$ は仮定により単射で、体上の tensor 積は単射を保つので、
+有限和を含めて核は零となる。左右の $A$ 作用との可換性も構成から明らかである。
+$d$ が単射の場合の Tor の同定は命題\ref{en:relative-cobar}による。
+\end{proof}
+
+\begin{corollary}\label{en:abstract-squarezero}
+旧 $W$ は正則、$xy\ne0$ とし、$xyz,zxy$ の左右作用は合成可能な旧道空間で
+単射とする。ある $u,v$ に対し $e_i(K_y)_u\ne0$、$(L_x)_ve_j\ne0$ なら
+$B$ は非 Koszul であり、
+\[
+ \dim e_iH^{-1}(\mathcal P^{\otimes_A2})_{u+v+3}e_j
+ \ge\dim e_i(K_y)_u\,\dim(L_x)_ve_j.
+\]
+\end{corollary}
+\begin{proof}
+$b=yc\in L_x$ なら $zxb=zxyc=0$。単射性から $c=0$ なので
+$L_x\cap yA=0$。定理\ref{en:kernel-injection}を適用する。
+命題\ref{en:relative-cobar}では異なる新生成元数の成分は直和であり、
+得られた負コホモロジーは別の成分の境界ではない。
+\end{proof}
+
+これは、線形な一因子分解を得ただけでは平方零拡大の Koszul 性を示せないことを、
+二因子 Tor の具体的な部分空間によって説明する。
+
+\section{Sklyanin 型における全次数の corner 計算}
+\label{en:sklyanin-corner}
+
+ここから旧パラメータを $(p,q,r)=(2,3,5)$ に固定する。
+旧矢印の本数は $(3,3,6)$ であり、この二つの三つ組を区別する。
+旧 $Z$ の六本は $i\ne j$ の順序対で添字付け、旧関係を
+\[
+ 5x_i y_j-\epsilon_{ij}x_dy_d,
+ \qquad d=3-i-j,
+ \qquad
+ \epsilon_{ij}=\begin{cases}2&(i,j)=(1,2),(2,0),(0,1),\\
+ 3&(i,j)=(2,1),(0,2),(1,0)
+ \end{cases}
+\]
+とする。$A$ はこの relation potential の Jacobian 代数である。
+
+通常の Sklyanin 代数 $\mathcal S$ を
+\[
+ \mathcal S=k\langle s_0,s_1,s_2\rangle/
+ (5s_i^2+3s_{i+1}s_{i+2}+2s_{i+2}s_{i+1})_{i\bmod3}
+\]
+とする。その楕円曲線は非退化であり、$\mathcal S$ は整域、Koszul で、
+$\dim\mathcal S_d=h_d=\binom{d+2}{2}$ を満たす
+\cite{SmithTate1994,IyuduShkarin2017}。
+これは $A$ の正則性を先取りする仮定ではない。
+$s=(s_0,s_1,s_2)^T$、
+\[
+ L=\begin{pmatrix}5s_0&2s_2&3s_1\\3s_2&5s_1&2s_0\\2s_1&3s_0&5s_2\end{pmatrix}
+\]
+とおく。左右の Koszul 複体の完全性から
+\begin{equation}\label{en:sklyanin-kernels}
+ Ls=0,\quad s^TL=0,\quad\ker L=s\mathcal S,
+ \quad\ker s^T=\operatorname{im}L
+\end{equation}
+および左右反転した公式を得る。次数シフトは省略した。
+
+\begin{proposition}\label{en:corner-description}
+$e=e_0+e_2$ とすると、$eAe$ は
+\[
+ e_0Ae_0=e_2Ae_2=\bigoplus_{n\ge0}\mathcal S_{3n},\quad
+ e_0Ae_2=\bigoplus_{n\ge0}\mathcal S_{3n+1},\quad
+ e_2Ae_0=\bigoplus_{n\ge0}\mathcal S_{3n+2}
+\]
+という二対象圏に同型である。積は $\mathcal S$ の積で、写像は
+$D_i=x_i y_i/5\mapsto s_i$、$z_{ij}\mapsto s_j s_i/5$。
+元の道長は各成分について $3n,3n,3n+2,3n+1$ である。
+\end{proposition}
+\begin{proof}
+corner の語の各 $XY$ 対を旧関係で $D_i$ の線形結合に置換する。
+$\partial_{x_h}W$ は corner 内では直前に旧 $X$ を持ち、
+$\partial_{y_h}W$ は直後に旧 $Y$ を持つので、誘導される関係は $DZ$ と $ZD$
+の関係で尽くされる。六つの非対角単項式は $\mathcal S_2$ の基底である。
+三つの Sklyanin 関係を代入すると、これらの二つの誘導関係空間は
+$\mathcal S_1\otimes\mathcal S_2\to\mathcal S_3$ と
+$\mathcal S_2\otimes\mathcal S_1\to\mathcal S_3$ の八次元の核に一致する。
+この一致は各二次関係へ左右から $s_i$ を掛けて比較すれば確認できる。
+
+任意の高次語を長さ一・二のブロックに交互分割する。
+Sklyanin の二次関係は、長さ二ブロックの内部か、一つのブロック境界を横切る。
+前者は $\mathcal S_2$ への移行で課され、後者は上の二つの乗法核に含まれる。
+$\mathcal S$ は二次代数なので他の生成関係はなく、表示は全次数で同型となる。
+\end{proof}
+
+\subsection{中間頂点の加群と Hilbert 行列}
+
+頂点一から corner へ向かう語は三本の $y_j$ で生成される。
+corner の同定後、始点側の $YZ$ 関係は $ss^T$ の列になる。
+許される $d>0$ では $\mathcal S_{d-1}$ は次数一元で左から生成されるので、
+これらの道空間は正確に
+\begin{equation}\label{en:off-corner}
+ \mathcal S_d^3/s\mathcal S_{d-1},\qquad d\equiv0,2\pmod3
+\end{equation}
+である。$d=0$ の分母は零と読む。
+すべての $x_i$ の同時左乗法は $L$ により誘導され、
+式\eqref{en:sklyanin-kernels}により単射である。
+反対側の道は行加群 $\mathcal S_d^{1\times3}/\mathcal S_{d-1}s^T$ であり、
+すべての $y_j$ による同時右乗法は単射である。
+
+頂点一から自身への長さ $3n$ ($n\ge1$) の道は
+$C\in\operatorname{Mat}_3(\mathcal S_{3n-1})$ による $y_iC_{ij}x_j$ で表され、
+関係空間は
+\begin{equation}\label{en:middle-relations}
+ s\mathcal S_{3n-2}^{1\times3}+\mathcal S_{3n-2}^{3\times1}s^T.
+\end{equation}
+両側からすべての $x_i,y_j$ を掛ける写像は $C\mapsto LCL$ であり、
+その核は\eqref{en:middle-relations}に一致する。
+実際、$LCL=0$ なら Koszul 核の公式で $LC=bs^T$。
+左から $s^T$ を掛け整域性を使うと $s^Tb=0$、従って $b=Lc$。
+次に $L(C-cs^T)=0$ より $C-cs^T=sa$ を得る。逆の包含は明らかである。
+
+この単射と corner の整域性から、$A$ の左右の graded socle は零となる。
+さらに、式\eqref{en:middle-relations}の二項の交わりは
+$s\mathcal S_{3n-3}s^T$ である。$sa=bs^T$ に左から $L$ を掛けて核公式を用いれば分かる。
+従って中間頂点の成分次元は
+$9h_{3n-1}-6h_{3n-2}+h_{3n-3}=18n^2+18n+1$。
+他の成分を\eqref{en:off-corner}と corner の公式で計算すると、$u=t^3$ として
+\begin{equation}\label{en:hilbert}
+ H_A(t)=\frac1{(1-u)^3}
+ \begin{pmatrix}
+ 1+7u+u^2&3t(1+5u)&3t^2(1+2u)\\
+ 3t^2(5+u)&1+34u+u^2&3t(1+5u)\\
+ 3t(2+u)&3t^2(5+u)&1+7u+u^2
+ \end{pmatrix}.
+\end{equation}
+
+\begin{corollary}\label{en:old-regular}
+この旧 Sklyanin relation potential は Ginzburg 正則である。
+\end{corollary}
+\begin{proof}
+各頂点単純加群の potential 複体は、augmentation と矢印の箇所で完全である。
+二次関係が定義イデアルを生成するからである。
+最後の項からの写像は graded socle が零なので単射である。
+式\eqref{en:hilbert}は、隣接行列 $M$ に対する
+$(I-Mt+M^Tt^2-It^3)^{-1}$ に一致し、potential 複体の Euler 等式を与える。
+唯一残る homology の Hilbert 級数が零となるため複体は完全である。
+単純加群は長さ三の線形分解を持ち、$A$ は Koszul となる。
+conciseness により $A^!\to E_W$ は全射で、Hilbert 級数の一致から同型である。
+従って $E_W$ も Koszul で、式\eqref{en:bar}から結論を得る。
+\end{proof}
+
+\subsection{巡回路の単射性}
+
+$xy\ne0$ とする。corner では $xy\in\mathcal S_1\setminus0$、
+$z\in\mathcal S_2\setminus0$ であり、整域性により
+$c_0=xyz,c_2=zxy$ は非零で左右単射に作用する。
+始点が中間頂点の場合は、先にすべての $x_i$ を掛けて
+\eqref{en:off-corner}の単射を使う。終点が中間頂点の場合も $y_j$ で同様に処理する。
+これにより合成可能なすべての道空間で単射性が得られる。
+補題\ref{en:cycle-injectivity}から、$xy\ne0$ なら $\mathcal P$ は全重みで
+次数零に集中する。
+
+\section{すべての選択に対する平方零障害}
+\label{en:uniform-obstruction}
+
+\begin{theorem}\label{en:uniform}
+旧パラメータ $(2,3,5)$ の $(3,3,6)$ テンソルを固定する。
+任意の非零選択 $x,y,z$ に対し $B=E_W\ltimes F$ は非 Koszul である。
+\begin{enumerate}
+\item $xy\ne0$ の場合、$\mathcal P$ 自体は次数零に集中するが
+\[
+ \dim e_2H^{-1}(\mathcal P^{\otimes_A2})_7e_0
+ =\dim e_2\operatorname{Tor}_1^A(M,M)_7e_0\ge25.
+\]
+\item $xy=0$ の場合、新生成元数一、重み四、始終点 $2\to0$ に非零の
+次数 $-1$ コホモロジーがある。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$xy\ne0$ のとき、直前の巡回路単射性が系\ref{en:abstract-squarezero}の仮定を与える。
+Hilbert 行列から
+\[
+ e_2A_2e_1\xrightarrow{-\cdot y}e_2A_3e_2,
+ \qquad e_1A_2e_0\xrightarrow{x\cdot-}e_0A_3e_0
+\]
+はともに次元 $15\to10$ の線形写像である。
+二つの核は各五次元以上なので、定理\ref{en:kernel-injection}から
+重み $2+2+3=7$ に少なくとも $25$ 個の独立なクラスを得る。
+
+$xy=0$ のときは
+$q(Z)=zx\rho_X+\rho_Yyz-z\rho_Zz$ を取る。
+式\eqref{en:adjugate}より $dq(Z)=(zxy)Z+Z(xyz)=0$。
+$\rho_Z$ 成分の係数は $-z\otimes z\ne0$ なので元自身が非零である。
+$\mathcal P^{-2}=0$ であり、これは非境界である。
+
+旧正則性は系\ref{en:old-regular}で示したので、命題\ref{en:relative-cobar}を適用できる。
+いずれの場合も tensor algebra の負コホモロジーが非零となり、$B$ は非 Koszul である。
+\end{proof}
+
+\subsection{片側の線形性と融合積の平坦性}
+
+上の二因子障害とは別に、より単純な十分条件が使えない理由も正確に記述できる。
+旧関係空間の次元が六である任意の $(3,3,6)$ 型を考え、
+$t_y=\dim(R\cap(\mathsf X\otimes ky))$ とする。
+新しい $Z^\vee$ が生成する $F$ の右直和因子を次数零へ移したものを $M_y$ と書く。
+
+\begin{proposition}\label{en:one-sided}
+$t_y>0$ なら $M_y$ の第一 syzygy は次数二の最小生成元を $t_y$ 個持つ。
+$t_y=0$ なら第一 syzygy は次数一で生成されるが、第二 syzygy は次数三の
+最小生成元を五個持つ。従って $F$ は右にも左にも線形分解を持たない。
+\end{proposition}
+\begin{proof}
+$M_y$ は $e_2E$ の商で、次数零・一に各一次元の成分を持ち、
+次数一の作用は $y$ での評価、次数二以上の作用は零である。
+第一 syzygy $K$ の成分は $K_1=y^\perp$、$K_2=\mathsf Z$、$K_3=k\tau_2$。
+$K_1$ から次数二への積の双対は
+$R\to\mathsf X\otimes(\mathsf Y/ky)$ であるから rank は $6-t_y$。
+従って $t_y>0$ では不足する $t_y$ 個が次数二の最小生成元になる。
+$t_y=0$ なら積は同型で、第一 syzygy は線形生成される。
+その射影被覆の次数二の核は零であり、次数三の写像は次元六から一への
+全射評価なので五次元の新しい核を持つ。これが第二 syzygy の非線形生成元である。
+左右を反転すれば左加群にも同じ結論を得る。
+\end{proof}
+
+また旧 $A$ が正則なら、任意の $x$ に対する
+$x:e_1A_2e_0\to e_0A_3e_0$ の次元は $15\to10$ なので単射ではない。
+従って $A$ は選択矢印の三角道代数 $C$ 上で左平坦ではない。
+$[x]\notin E_X$ なら $m_x:\mathsf Y\to(\mathsf X\otimes\mathsf Y)/R$ は同型であり、
+この乗法は全射、核はちょうど五次元となる。
+したがって $D_-$ の $C$ 上の自由性だけでは、式\eqref{en:dual-pushout}の
+融合積へ平坦な接着の結果を適用できない。
+
+\section{障害の適用範囲}
+\label{en:scope}
+
+重み四・五・七のサイクルを元の $\Gamma_{W^+}$ 内で構成した場合、その非境界性は
+元の拡大の非正則性を直接証明する。一方、定理\ref{en:uniform}のクラスは
+平方零退化の cobar 内にある。元の拡大では、旧逆矢印の微分に新通常矢印二本の積、
+旧ループの微分に新矢印と新逆矢印の交換子が加わる。
+従って新生成元数を二だけ増す追加微分があり、退化のコホモロジーが
+スペクトル系列の後続微分で消える可能性がある。
+
+定理\ref{en:uniform}が否定するのは、この固定した旧テンソルに対する
+平方零 Koszul 退化による十分条件である。一般の $(4,4,7)$ ポテンシャルの存在、
+および上の入射禁止領域外にある元の拡大の正則性は、本稿の結果からは決まらない。
+次に調べるべき具体的対象は、二因子クラスから四因子への最初の追加微分である。

@@ -1,0 +1,907 @@
+% !TeX root = ../white-surface-syzygies.tex
+\section{序論：White 曲面が記述する線形分解}
+\label{sg:introduction}
+
+三つの有限次元ベクトル空間のテンソルは、決定式多様体と有限次元代数を同時に定める。
+本稿ではその二つの構成を結び付け、代数の極小射影分解の初期部分を曲面上で一様に記述する。
+具体的には、標数零の代数閉体 $k$ 上で
+\[
+ \dim A=3,\qquad \dim B=b,\qquad \dim C=b+1,\qquad
+ \mu:B\otimes A\longrightarrow C
+\]
+を一般の線形写像とし、これから得られる長さ三の対称 Frobenius 代数 $E_\mu$ を考える。
+この代数は三角箙の三次ポテンシャルに付随する有限模型である。
+Ginzburg 正則性の問題はその Koszul 性に帰着されるが、本稿の主題は、特定の一次元および低次元部分空間が生成する右イデアルの分解そのものである。
+
+$N=\binom{b+1}{2}$ とおく。
+$\mu(y,x)=0$ を満たす射影的な対は一般に $N$ 個あり、その $A$ 座標を $p_i$ とする。
+もう一方の縮約 $M_z:B\to A^*$ の階数二の場所は
+\[
+ \mathcal S=\operatorname{Bl}_{p_1,\ldots,p_N}\mathbb P(A)
+ \ \subset\ \mathbb P(C^*),\qquad
+ \mathcal O_{\mathcal S}(1)=
+ \mathcal O_{\mathcal S}\Bigl(bH-\sum_iE_i\Bigr)
+\]
+である。この曲面は古典的な White 曲面であり、$b=3$ は三次曲面、$b=4$ は Bordiga 曲面、$b=5$ は $\mathbb P^5$ 内の次数十の White 曲面に当たる。
+この幾何学的構成そのものを新しい結果とはしない。
+一般の族については Fatighenti--Meazzini--Mongardi--Ricolfi \cite[Example 6.2]{sg-FMMR} が同じ決定式表示と吹き上げを扱い、
+Bordiga 曲面のテンソルによる構成は Bertolini--Notari--Turrini \cite{sg-BNT} にも現れる。
+White 曲面の古典的な研究と三重割線については White \cite{sg-White} および Bertin \cite{sg-Bertin} を参照されたい。
+
+本稿の中心となるのは、この曲面の点と特別な曲線が、零化イデアルおよび線形表示を表すという事実である。
+各入射点に対応する次数 $b-1$ の平面曲線 $C_i$ は、他の $N-1$ 点を通る唯一の曲線である。
+$C_i$ からその $N-1$ 点を除くと、指定された一次元イデアルを含む二生成元イデアルの線形表示を分類する。
+また $b\geq4$ では、曲面の全点で
+\[
+ \operatorname{Ann}(x)=z(x)E_\mu,\qquad
+ \operatorname{Ann}(z)=K_zE_\mu,\qquad K_z=\ker M_z
+\]
+という連鎖を得る。$b\geq5$ では $K_zE_\mu$ が曲面上のすべての点で線形表示を持つ。
+この一様性には、平面上の一般点配置の補間と階数二の捩れのない層を用いる。
+二重点補間の入力は Alexander--Hirschowitz の定理であり、
+Brambilla--Ottaviani \cite[Theorem 2.4]{BrambillaOttaviani2008} の平面版を使用する。
+
+有限 Frobenius 代数を用いる視点は higher zigzag 代数の枠組みに属する
+\cite{GrantZigzag,GrantIyama}。
+一方、曲面上のイデアルを線形表示した後のシジジーには、さらに別の条件が現れる。
+本稿ではこれを三本矢 Kronecker 表現の評価写像として表し、三回のシジジーを取る操作を同じ表現の直和への埋め込みに戻す。
+この記述は、ある有限段階の線形性と全段階の線形性の差を、具体的な写像の条件として明示する。
+
+主要な結論をまとめる。
+\begin{theorem}\label{sg:main}
+一般の $\mu:B\otimes A\to C$ について、以下が成り立つ。
+\begin{enumerate}
+\item $b\geq4$ なら、非例外方向 $x\in\mathbb P(A)\setminus\{p_i\}$ に対し
+$\Omega^2(xE_\mu)\simeq K_{z(x)}E_\mu(-2)$ である。
+この同型は全斉次成分と積を含む。
+\item $b\geq5$ なら、全非例外方向の $xE_\mu$ の極小分解は最初の四項が線形であり、その多重度は
+\[
+ (1,1,b-2,2b-6)
+\]
+である。例外方向 $p_i$ では、$b\geq3$ のすべてについて最初の三項が線形であり、多重度は $(1,2,2b-2)$ である。
+\item $b=5$ では、非例外方向の稠密開集合上で最初の五項が線形となり、多重度は $(1,1,3,4,10)$ である。
+\item それ以後の全線形分解は、定理 \ref{sg:cycle} に述べる Kronecker 表現の三段階の反復において、生成・Hom・評価の四条件が毎回成立することと同値である。
+\end{enumerate}
+\end{theorem}
+
+ここで「線形表示」は生成元とその最初の関係の次数に関する条件であり、「線形分解」はすべてのシジジーに関する条件である。
+本稿は $(3,5,6)$ 型のポテンシャルの Ginzburg 正則性を結論しない。
+それでも、すべての曲面点と例外方向を一様に扱う結果は、有限個の標本についての階数計算とは異なる構造定理を与える。
+
+\section{テンソル代数と表示核}
+\label{sg:algebra}
+
+道は左から右に合成する。$E=E_\mu$ の次数零部分を
+$S=ke_0\oplus ke_1\oplus ke_2$ とし、次数一の空間を
+\[
+ A:e_1\longrightarrow e_0,\qquad
+ C^*:e_0\longrightarrow e_2,\qquad
+ B:e_2\longrightarrow e_1
+\]
+に置く。次数二の空間は
+\[
+ B^*:e_1\longrightarrow e_2,\qquad
+ A^*:e_0\longrightarrow e_1,\qquad
+ C:e_2\longrightarrow e_0
+\]
+であり、次数三は各頂点の一次元空間 $k\tau_i$、次数四以上は零とする。
+次数一同士の積は
+\[
+ yx=\mu(y,x),\qquad
+ (xz)(y)=z(\mu(y,x)),\qquad
+ (zy)(x)=z(\mu(y,x))
+\]
+で定める。次数一と二の相補的な積は評価対、他の正次数の積は零とする。
+三つの次数一の積の両括弧付けが同じ数 $z(\mu(y,x))$ を与えるので結合則が成立する。
+$\tau_0+\tau_1+\tau_2$ の係数を取る汎関数により、非退化で対称な Frobenius 対を得る。
+
+$x\in A$, $y\in B$, $z\in C^*$ に対し
+\[
+ T_x:C^*\to B^*,\quad M_z:B\to A^*,\qquad
+ z(\mu(y,x))=T_x(z)(y)=M_z(y)(x)
+\]
+と書く。また $A_x=\mu(B,x)$、$B_y=\mu(y,A)$ とする。
+非零部分空間 $U\subset B$ が生成するイデアル $UE$ の射影被覆は
+$U\otimes e_1E(-1)\to UE$ である。
+その核 $K$ の非零となり得る成分は
+\begin{equation}\label{sg:presentation-kernel}
+ \begin{split}
+ K_2&=\ker(U\otimes A\to C),\\
+ K_3&=\ker(U\otimes B^*\xrightarrow{\mathrm{ev}}k),\\
+ K_4&=U\otimes k\tau_1.
+ \end{split}
+\end{equation}
+$K_3E_1=K_4$ が常に成立する。実際、$0\ne u\in U$ に対し
+$0\ne\beta\in\ker u\subset B^*$ と $\beta(y)=1$ を満たす $y\in B$ を選べば
+$(u\otimes\beta)y=u\otimes\tau_1$ である。
+したがって
+\begin{equation}\label{sg:linear-presentation}
+ UE\text{ が線形表示を持つ}
+ \quad\Longleftrightarrow\quad K_2C^*=K_3.
+\end{equation}
+同じ議論は三方向を巡回置換しても成り立つ。
+
+$\mu$ を三本矢 Kronecker 表現 $M=(B,C,\mu)$ とみなす。
+$H=\mu(U,A)$ および $N_U=(U,H)$ とおく。
+\begin{lemma}\label{sg:hom-test}
+$UE$ の極小三次関係の個数は
+\[
+ \dim\operatorname{Hom}_{3\text{-Kr}}(N_U,M)-1
+\]
+である。特に $UE$ が線形表示を持つことは、この Hom 空間が包含写像で生成されることと同値である。
+\end{lemma}
+\begin{proof}
+$R_U=\ker(U\otimes A\to H)$ とする。
+$U\otimes B^*$ の双対を $\operatorname{Hom}(U,B)$ と同一視すると、
+$f:U\to B$ が $R_UC^*$ を零化する条件は
+$\mu(f\otimes1)|_{R_U}=0$ である。
+これは一意な $g:H\to C$ が存在して $(f,g)$ が Kronecker 準同型となる条件に等しい。
+一方、$K_3$ の零化空間は包含 $U\hookrightarrow B$ の張る一次元空間である。
+従って $K_3/R_UC^*$ の次元が表示された数に等しい。
+次数四の追加条件が不要であることは \eqref{sg:presentation-kernel} から従う。
+\end{proof}
+
+\section{White 曲面とその上の特別な曲線}
+\label{sg:white}
+
+\subsection{入射点、吹き上げ、決定式表示}
+
+\begin{proposition}\label{sg:white-geometry}
+一般の $\mu$ と $b\geq3$ に対し、以下が成立する。
+\begin{enumerate}
+\item $\Sigma=\{([x],[y]):\mu(y,x)=0\}\subset\mathbb P(A)\times\mathbb P(B)$
+は $N=\binom{b+1}{2}$ 個の被約点 $(p_i,q_i)$ である。
+両射影は単射で、
+\[
+ \dim A_{p_i}=b-1,\qquad \dim B_{q_i}=2,\qquad
+ C=A_{p_i}\oplus B_{q_i}.
+\]
+\item どの $0\ne z\in C^*$ に対しても $\operatorname{rank}M_z\geq2$ である。
+$\mathcal S=\{[z]:\operatorname{rank}M_z=2\}$ は滑らかな曲面で、
+\[
+ \mathcal S\simeq\operatorname{Bl}_{p_1,\ldots,p_N}\mathbb P(A),
+ \qquad D:=\mathcal O_{\mathcal S}(1)=bH-\sum_iE_i.
+\]
+従って $\deg\mathcal S=b(b-1)/2$、$D\cdot E_i=1$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Segre 多様体 $\mathbb P^2\times\mathbb P^{b-1}$ を一般の $b+1$ 個の双一次形式で切る。
+横断性と
+$\int(h_A+h_B)^{b+1}=\binom{b+1}{2}$ から点数と被約性を得る。
+一つの座標を共有する二点があれば、同じファイバーに射影直線全体が含まれ、零次元性に反する。
+各点の接写像
+\[
+ (A/kp_i)\oplus(B/kq_i)\longrightarrow C,\quad
+ (\bar x,\bar y)\longmapsto\mu(q_i,x)+\mu(y,p_i)
+\]
+は同型である。これが直和と各階数の主張を与える。
+
+$C^*\to\operatorname{Hom}(B,A^*)$ の像は一般の $(b+1)$ 次元部分空間である。
+階数一以下の行列の射影的な場所の余次元は $2(b-1)>b$ なので、この像の射影化はそこを避ける。
+
+入射多様体
+\[
+ \mathcal I=\{([x],[z]):T_xz=0\}\subset\mathbb P(A)\times\mathbb P(C^*)
+\]
+を考える。階数二の行列 $M_z$ の左核は一意なので
+$\mathcal I\to\mathcal S$ は同型である。
+スキームとしても、可逆な二次小行列式を持つ開集合で左核を消去すれば、残る式は三次小行列式の式そのものになる。
+$\mathcal I\to\mathbb P(A)$ は $p_i$ の外では同型、$p_i$ の上では $\mathbb P^1$ をファイバーに持つ。
+横断性により、その近傍で
+\[
+ T_x\sim\begin{pmatrix}I_{b-1}&0&0\\0&u&v\end{pmatrix}
+\]
+とでき、$u,v$ は正則パラメータである。
+残る方程式 $u\alpha+v\beta=0$ は点の吹き上げである。
+従って全体は主張した滑らかな吹き上げとなる。
+射影的な写像は $T_x$ の次数 $b$ の極大小行列式で与えられ、各基点で局所イデアル $(u,v)$ を生成する。
+ゆえに超平面類は $D$ であり、交点数も従う。
+\end{proof}
+
+\begin{lemma}\label{sg:general-points}
+上の点配置 $(p_1,\ldots,p_N)$ は、平面の一般の $N$ 点に課せる任意の開条件を満たすように選べる。
+\end{lemma}
+\begin{proof}
+一般の $N$ 点のイデアル層 $\mathcal I_\Sigma$ には
+\[
+ H^0(\mathcal I_\Sigma(b-1))=H^1(\mathcal I_\Sigma(b-1))=0
+\]
+が成立する。$b$-regularity より次数 $b$ の $b+1$ 個の形式で生成される。
+Hilbert--Burch の定理と Hilbert 級数から
+\[
+ 0\to\mathcal O(-b-1)^b\to\mathcal O(-b)^{b+1}
+ \to\mathcal I_\Sigma\to0
+\]
+を得る。この線形形式行列の転置が $T_x$ である。
+したがってテンソルから点配置への写像は dominant である。
+\end{proof}
+
+\subsection{補間曲線とその核写像}
+
+\begin{proposition}\label{sg:curves}
+各入射点 $(p_i,q_i)$ に対し
+\[
+ \Psi_i(x):B/kq_i\longrightarrow C/B_{q_i},\quad
+ \bar y\longmapsto\mu(y,x)\bmod B_{q_i}
+\]
+とおく。一般の $\mu$ について、次が全 $i$ で同時に成立する。
+\begin{enumerate}
+\item $f_i=\det\Psi_i$ は滑らかな次数 $b-1$ の曲線 $C_i$ を定める。
+$C_i$ は $p_i$ を通らず、他の $N-1$ 点を通る。
+$f_i$ は $H^0(\mathbb P^2,\mathcal O(b-1))$ の基底をなす。
+\item $C_i$ 上で $\Psi_i$ の核は一次元であり、核写像
+\[
+ \kappa_i:C_i\longrightarrow\mathbb P(B/kq_i)
+\]
+は像への同型である。その像は、$kq_i\subset U\subset B$、
+$\dim U=2$、$\dim\mu(U,A)=4$ である部分空間を分類する。
+それ以外の $U$ では積の次元は五である。
+\item 狭義変換 $\widetilde C_i$ は、スキームとして
+\[
+ \{z\in\mathcal S:q_i\in\ker M_z\}
+   =\mathcal S\cap\mathbb P(B_{q_i}^{\perp})
+\]
+に等しく、
+$[\widetilde C_i]=(b-1)H-\sum_{j\ne i}E_j$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$p_i=(1,0,0)$ とし横断性の同型を使うと、
+\[
+ \Psi_i(x)=x_0I_{b-1}+x_1U+x_2V
+\]
+とでき、$U,V$ は任意に選べる。
+$m=b-1$、$U=\operatorname{diag}(0,1,\ldots,m-1)$ とし、
+$V$ を適切な巡回シフトにすると、行列式は
+$\prod_{\ell=0}^{m-1}(x_0+\ell x_1)-x_2^m$ となる。
+この曲線は滑らかである。特異点では $x_2=0$ だが、その直線上の零点はすべて単根だからである。
+従って滑らかさは非空開条件である。
+
+これをすべての入射点で同時に要求できる。
+普遍入射空間 $\{(\mu,[x],[y]):\mu(y,x)=0\}$ は積射影空間上の既約ベクトル束であり、テンソル空間と同次元である。
+一般のファイバーは有限で、上の悪い条件はその既約空間の真の閉部分を与える。
+その像の閉包を除けば全入射点で条件が成立する。
+
+$U/kq_i=kv$ とすると
+\[
+ \dim\mu(U,A)=2+\dim\langle v,Uv,Vv\rangle.
+\]
+後者が一次元なら $U,V$ は共通固有ベクトルを持ち、行列式は一次因子を持つ。
+次数二以上の滑らかな平面曲線にはそのような因子はない。
+従って積の次元は四または五であり、四の場合に唯一の関係
+$x_0v+x_1Uv+x_2Vv=0$ が $C_i$ の点を定める。
+逆に $C_i$ 上で核が二次元以上ならすべての余因子が零となり、曲線が特異になる。
+一定階数の核および関係を取る操作は正則なので、核写像は像への同型である。
+
+$\Psi_i(p_i)$ は可逆であり、$j\ne i$ では $q_j\bmod kq_i$ が $\Psi_i(p_j)$ の核に属する。
+したがって $f_i(p_j)$ の評価行列は対角かつ可逆である。
+切断空間の次元が $N$ なので基底と一意性を得る。
+
+最後に、$B_{q_i}$ に双対な二つの極大小行列式座標は、共通の符号を除き
+$x_2f_i,-x_1f_i$ である。
+吹き上げ上でこの二つの切断の固定因子は
+$D-(H-E_i)=(b-1)H-\sum_{j\ne i}E_j$ である。
+残る鉛筆 $|H-E_i|$ は基点自由なので、余分な零次元成分もない。
+これがスキームとしての等式を証明する。
+\end{proof}
+
+随伴公式から $g(C_i)=(b-2)(b-3)/2$ である。
+また転置行列の余核の表示
+\[
+ 0\to\mathcal O(-1)^{b-1}\xrightarrow{\Psi_i^t}
+ \mathcal O^{b-1}\to\iota_*L_i\to0
+\]
+を取ると、$L_i=\kappa_i^*\mathcal O(1)$ であり、
+$\chi(L_i(t))=(b-1)(t+1)$ から
+$\deg L_i=\binom{b-1}{2}$ を得る。
+従って $b=3,4,5$ における核写像の像は、それぞれ射影直線、平面三次曲線、空間六次曲線である。
+
+\section{主イデアルと二生成元イデアルの表示}
+\label{sg:presentations}
+
+\begin{theorem}\label{sg:two-generators}
+一般の $\mu$ と $b\geq3$ に対して、$B$ の非零方向が生成する主イデアルのうち線形表示を持つものは、ちょうど $q_iE$ である。
+$kq_i\subset U\subset B$、$\dim U=2$ に対しては、次の表が極小表示の全ての関係数を与える。
+\[
+\begin{array}{c|c|c|c}
+ U&\dim\mu(U,A)&\text{二次関係数}&\text{三次関係数}\\ \hline
+ U\notin\kappa_i(C_i)&5&1&b\\
+ U=\langle q_i,q_j\rangle,\ j\ne i&4&2&1\\
+ U=\kappa_i(x),\ x\in C_i\setminus\{p_j:j\ne i\}&4&2&0
+\end{array}
+\]
+ここで $\kappa_i(x)$ は $B/kq_i$ の直線の逆像を意味する。
+$b=3$ では第一行に該当する部分空間はない。
+また
+\[
+ \operatorname{Ann}_{e_1E}(q_i)=p_iE.
+\]
+第三行の $U=\langle q_i,v\rangle$ に対しては
+\[
+ (q_iE:v)=xE,\qquad
+ 0\to q_iE\to UE\to(e_1E/xE)(-1)\to0.
+\]
+\end{theorem}
+\begin{proof}
+主イデアルについて、$y\ne q_i$ なら $A\to C,\ x\mapsto\mu(y,x)$ は単射である。
+従って二次関係はなく、三次関係が $b-1$ 個残る。
+$y=q_i$ のとき唯一の二次関係は $q_i\otimes p_i$ であり、
+その $C^*$ による積は $q_i\otimes\operatorname{im}T_{p_i}
+=q_i\otimes\ker q_i$ 全体を生成する。
+これで主イデアルの主張を得る。
+
+$U\notin\kappa_i(C_i)$ のとき二次関係は同じ一つだけで、
+三次の核の次元 $2b-1$ に対し生成される次元は $b-1$ である。
+$U=\kappa_i(x)$ では二次関係は
+\[
+ q_i\otimes p_i,\qquad q_i\otimes a+v\otimes x
+\]
+の二つになる。
+$x$ が入射方向でなければ、第二の関係の積を $v$ 座標に射影すると
+$\operatorname{im}T_x=B^*$ である。
+第一の関係が生成する $b-1$ 次元と合わせて $2b-1$ 次元全体を得る。
+$x=p_j$ なら純粋な二関係 $q_i\otimes p_i,q_j\otimes p_j$ を選べ、
+積の次元は $2b-2$ である。
+次数四については \eqref{sg:presentation-kernel} により追加の関係がない。
+
+$\operatorname{Ann}(q_i)$ の次数一、二、三はそれぞれ
+$kp_i,\ker q_i,k\tau_1$ であり、これは $p_iE$ の成分である。
+colon の次数一は $kx$、次数二は $B^*$ 全体、次数三は $k\tau_1$ となる。
+$T_x$ が全射なので $xE$ と一致する。
+商を生成する $v$ の像を取れば表示された完全列が従う。
+\end{proof}
+
+この完全列から、$q_iE$ が線形分解を持つことと $p_iE$ が線形分解を持つことは同値である。
+さらに $q_iE$ の線形分解を仮定すれば、$UE$ と $xE$ の線形分解も同値になる。
+実際、次数一で生成される加群の $\operatorname{Tor}_j$ は内部次数 $j+1$ 未満では消えるので、Tor 長完全列の対角外部分が同型になる。
+
+\begin{proposition}\label{sg:flags}
+$3\leq b\leq5$ とする。定理 \ref{sg:two-generators} の線形表示を持つ $U_2E$ は、
+\[
+ 0\subset q_iE\subset U_2E\subset U_3E\subset\cdots\subset U_bE=BE
+\]
+へ延長でき、全ての項が線形表示を持つ。ここで $\dim U_d=d$ である。
+\end{proposition}
+\begin{proof}
+$b=5$ の場合を詳しく示す。
+$F=\mu(U_2,A)$ は四次元であり、$Q=C/F$ は二次元である。
+$w\in B/U_2$ が与える $Q_w:A\to Q$ の一般の階数は二である。
+もし全て階数一以下なら、行列空間は共通の像の直線または共通の核の平面を持つ。
+この初等的事実は、二つの階数一行列の和の階数を調べれば従う。
+共通像は $\mu(B,A)\to Q$ の全射性に反する。
+共通核平面 $L$ は全 $x\in L$ について $A_x\subset F$ を与え、入射方向が有限であることに反する。
+
+さらに各入射方向 $p_j$ について、$w\mapsto Q_w(p_j)$ は零写像ではない。
+零なら $A_{p_j}\subset F$ であり、両者は四次元なので等しい。
+$j=i$ では $B_{q_i}\subset F=A_{p_i}$ が横断性に反する。
+$j\ne i$ では
+$\dim(A_{p_j}+B_{q_i})=2+\operatorname{rank}\Psi_i(p_j)=5$
+に反する。
+従って一般の $w$ を取れば $Q_w$ の核方向 $x'$ は全入射方向を避ける。
+$U_3=U_2+kw$ とすると、その新しい二次関係は $w$ 座標に $x'$ を持ち、
+$T_{x'}$ の全射性によって三次の核の新しい五座標全てを生成する。
+ゆえに $U_3E$ は線形表示を持つ。
+
+その積の像はすでに $C$ 全体なので、それ以後に一生成元を加える際は
+$A$ 全体を新しい座標に持つ三つの二次関係が得られる。
+テンソルの conciseness により、それらの積は新しい $B^*$ 座標を全て生成する。
+$b=3$ では $U_2$ の時点で像が全 $C$ である。
+$b=4$ では $C/F$ が一次元で、一般の $Q_w$ の二次元の核に入射方向でない点が含まれるため同じ議論が成り立つ。
+\end{proof}
+
+この旗は線形表示の旗である。
+各 colon が同じ旗の項になることまでは述べていないので、Koszul filtration の存在を意味しない。
+
+\section{零化イデアルの曲面上の連鎖}
+\label{sg:annihilators}
+
+\begin{theorem}\label{sg:annihilators-theorem}
+一般の $\mu$ について以下が成り立つ。
+\begin{enumerate}
+\item $b\geq3$ とし、$L_x=\ker T_x$ とおくと、全 $0\ne x\in A$ に対し
+$\operatorname{Ann}_{e_0E}(x)=L_xE$ である。
+$\dim L_x=1$ であるのは $[x]\ne p_i$ のとき、$\dim L_{p_i}=2$ である。
+\item $b\geq4$ なら、全 $[z]\in\mathcal S$ について
+\[
+ K_z=\ker M_z,\quad \dim K_z=b-2,\quad
+ \mu(K_z,A)=\ker z,\quad
+ \operatorname{Ann}_{e_2E}(z)=K_zE
+\]
+である。非例外 $x$ について $L_x=kz(x)$ と書けば
+\[
+ 0\to z(x)E(-1)\to e_0E(-1)\to xE\to0,\qquad
+ 0\to K_zE(-1)\to e_2E(-1)\to zE\to0
+\]
+は極小完全列である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\operatorname{Ann}(x)$ の成分は
+$0,L_x,\ker(x:A^*\to k),k\tau_0$ である。
+任意の $0\ne z\in L_x$ に対し $\operatorname{im}M_z\subset\ker x$ であり、
+階数一を避けることから両者は二次元で等しい。
+評価対により socle も生成されるので第一項が従う。
+
+第二項では $\mu(K_z,A)\subset\ker z$ は明らかである。
+これが真部分空間なら独立な $z,w\in C^*$ がその空間を零化し、
+二つの行列 $M_z,M_w$ は共通の $(b-2)$ 次元核 $K_z$ を持つ。
+このような行列束を一般のテンソルが含まないことを示す。
+$\operatorname{Hom}(B,A^*)$ 内で、ある $(b-2)$ 次元空間を共通核に持つ二次元行列空間の族の次元は高々
+\[
+ \dim\operatorname{Gr}(b-2,b)+\dim\operatorname{Gr}(2,6)=2b+4.
+\]
+一つの二次元空間を一般の $(b+1)$ 次元部分空間が含む条件の余次元は
+$2(3b-b-1)=4b-2$ である。
+差 $2b-6$ は $b\geq4$ で正なので、全ての悪い行列束の像は真の閉集合である。
+これにより $\mu(K_z,A)=\ker z$ が曲面の全点で従う。
+$\operatorname{Ann}(z)$ の成分は $0,K_z,\ker z,k\tau_2$ なので、
+次数二の生成と評価対から最後の等式を得る。
+完全列は射影被覆の核の記述である。
+\end{proof}
+
+\begin{proposition}\label{sg:cubic-boundary}
+$b=3$ の場合、$\mathcal S$ は滑らかな三次曲面であり、
+$\ell_i=\mathbb P(B_{q_i}^{\perp})$ は互いに交わらない六本の直線である。
+全ての非零 $z\in C^*$ について $zE$ は線形分解を持たず、次の対角外 Tor が存在する。
+\[
+\begin{array}{c|c}
+ [z]\text{ の場所}&\text{非零の Tor}\\\hline
+ \mathbb P(C^*)\setminus\mathcal S&
+ \dim\operatorname{Tor}_1^E(zE,S)_3=3\\
+ \bigcup_i\ell_i&
+ \dim\operatorname{Tor}_1^E(zE,S)_3=1\\
+ \mathcal S\setminus\bigcup_i\ell_i&
+ \dim\operatorname{Tor}_2^E(zE,S)_4=2
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+曲面の外では $\ker M_z=0$ で、零化イデアルの次数二部分が三次元である。
+$\ell_i$ 上では $\ker M_z=kq_i$ だが、$\mu(q_i,A)$ は二次元であり、
+三次元の $\ker z$ を生成するためにもう一生成元が必要である。
+二本の $\ell_i$ が交われば、その行列は独立な二つの $q_i$ を消して階数一以下になるので、直線は互いに交わらない。
+それ以外の曲面点では $\ker M_z=ky$ で $y$ は非入射方向であり、
+$\operatorname{Ann}(z)=yE$ である。
+しかし $\operatorname{Ann}(y)$ の次数一は零、次数二は二次元なので
+$yE$ に二つの三次関係が生じ、$zE$ の第二 Tor の次数四に移る。
+\end{proof}
+
+この命題は特定のイデアルの分解を完全に記述する。
+任意のイデアルの非線形性から環全体の非 Koszul 性を推論するものではない。
+
+\subsection{例外ファイバーの二生成元イデアル}
+
+\begin{lemma}\label{sg:rigidity-two}
+$m$ 本矢 Kronecker 表現 $M=(B_0,C_0;\alpha_j)$ に、両頂点で二次元の部分表現 $N=(U,H)$ があるとする。
+ある矢の線形結合 $\alpha$ が $B_0$ を $H$ に写し、$U\to H$ を同型にすること、
+商表現の全矢写像 $B_0/U\to(C_0/H)^m$ が単射であること、
+および各 $0\ne u\in U$ の矢像が $H$ 全体を張ることを仮定する。
+このとき $\operatorname{Hom}(N,M)=k\iota$ である。
+\end{lemma}
+\begin{proof}
+準同型 $(f,g)$ に対し $\alpha$ の可換条件から $g(H)\subset H$、
+商表現の単射性から $f(U)\subset U$ となる。
+従ってこれは $N$ の自己準同型である。
+$\alpha$ で $U,H$ を同一視すると $f,g$ は共役である。
+非スカラーな二次元自己準同型には一次元の固有空間がある。
+$f$ の対応する固有ベクトルの全矢像がその固有空間に入るのは最後の仮定に反する。
+\end{proof}
+
+\begin{theorem}\label{sg:exceptional}
+$b\geq3$ の一般の $\mu$ に対し $L_i=\ker T_{p_i}$ とおくと、
+$L_iE$ は線形表示を持ち、生成元数は二、二次関係数は $2b-2$ である。
+従って $p_iE$ の極小分解は
+\[
+ (e_1E(-3))^{2b-2}\to(e_2E(-2))^2\to e_0E(-1)
+ \to p_iE\to0
+\]
+で始まる。
+\end{theorem}
+\begin{proof}
+$b$ 本矢表現を $B_0=C^*$、$C_0=A^*$、
+$\alpha_y(z)=M_zy$ で定める。部分表現を
+$U=L_i$、$H=\ker p_i$ とする。
+$\mu(q_i,p_i)=0$ より $\alpha_{q_i}(B_0)\subset H$ である。
+入射横断性の同型 $A/kp_i\to C/A_{p_i}$ を双対化すると
+$\alpha_{q_i}|_{L_i}:L_i\to H$ は同型となる。
+商表現の核は定義から正確に $L_i$ である。
+また任意の $0\ne z\in L_i$ について $M_z$ の像は階数一回避により $H$ 全体である。
+補題 \ref{sg:rigidity-two} が適用できる。
+
+射影被覆の二次核は $R_i=\ker(L_i\otimes B\to H)$ であり、次元は $2b-2$ である。
+補題 \ref{sg:hom-test} の巡回版により $R_iA$ は三次核
+$\ker(L_i\otimes C\to k)$ 全体を生成する。
+四次核は評価対から三次核で生成される。
+よって線形表示を得る。
+定理 \ref{sg:annihilators-theorem} の $\operatorname{Ann}(p_i)=L_iE$ と合わせれば分解の主張が従う。
+\end{proof}
+
+\section{曲面の全点で成り立つ線形表示}
+\label{sg:uniform}
+
+\begin{lemma}\label{sg:interpolation}
+$b\geq5$、$N=\binom{b+1}{2}$ とする。
+平面の一般の $N$ 点には、全ての指定された部分集合について同時に次が成立する。
+\begin{enumerate}
+\item 任意の $N-3$ 点のイデアル層は、次数 $b-1$ の三つの切断で生成される。
+\item 任意の $N-2$ 点で二重に消える次数 $b+2$ の形式は零である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+第一項の非空性には、最初の三行が二次形式、残りの $b-5$ 行が一次形式である一般の $(b-2)\times(b-3)$ 行列を用いる。
+その Hilbert--Burch 分解は
+\[
+ 0\to\mathcal O(-b-1)^{b-3}\to
+ \mathcal O(-b+1)^3\oplus\mathcal O(-b)^{b-5}
+ \to\mathcal I_D\to0
+\]
+である。一般の階数低下は余次元二で横断的であり、次の階数層の余次元は六なので現れない。
+この退化集合は被約で、分解から長さ $N-3$ と計算される。
+下部 $(b-5)\times(b-3)$ 行列の階数低下の期待余次元は三であるため、平面上では最大階数を保つ。
+局所的にこれを消去すると、三つの次数 $b-1$ の小行列式だけでイデアル層を生成する。
+切断による生成は proper な平面上の評価余核の台を射影して判定できる開条件である。
+被約点配置空間の既約性により一般配置でも成立する。
+
+第二項には平面版 Alexander--Hirschowitz 定理
+\cite[Theorem 2.4]{BrambillaOttaviani2008} を適用する。
+次数 $b+2\geq7$ は例外次数二、四に当たらず、
+\[
+ 3(N-2)-h^0(\mathcal O(b+2))=b^2-2b-12>0
+\]
+なので空間は零である。
+部分集合の選択は有限個だから、その非空開条件を全て交差できる。
+\end{proof}
+
+\begin{theorem}\label{sg:uniform-theorem}
+一般の $\mu$ と $b\geq5$ に対し、全 $z\in\mathcal S$ について $K_zE$ は線形表示を持つ。
+従って全非例外 $x$ の $xE$ の最初の四つの射影項は次数 $1,2,3,4$ に生成され、多重度は $(1,1,b-2,2b-6)$ である。
+\end{theorem}
+\begin{proof}
+補題 \ref{sg:general-points} により補題 \ref{sg:interpolation} の条件をテンソルに課せる。
+任意の $z\in\mathcal S$ を固定し、$U=K_z$、$H=\ker z$ とする。
+$\dim(U,H)=(b-2,b)$ である。
+Kronecker 部分表現 $N_z=(U,H)$ の行列は平面上の表示
+\[
+ 0\to U\otimes\mathcal O(-1)\to H\otimes\mathcal O
+ \to\mathcal F_z\to0
+\]
+を与える。行列は $\Sigma$ の外で単射なので、$\mathcal F_z$ は階数二の捩れのない層である。
+実際、有限集合の外で局所自由であり、閉点では長さ一の局所自由分解によって depth が一以上である。
+行列式は $\det\mathcal F_z=\mathcal O(b-2)$ である。
+
+$p_i$ での局所自由性が失われるのは $q_i\in K_z$、すなわち
+$z\in\widetilde C_i$ の場合だけである。
+三つの $\widetilde C_i$ は共通点を持たない。
+対応する三つの $f_i$ は残りの $N-3$ 点を通る次数 $b-1$ の切断の基底であり、
+補題 \ref{sg:interpolation} によりそのイデアル層を生成する。
+従って基点の外に共通零点はなく、各基点での一次部分が極大イデアルを生成するので、吹き上げ後にも共通点はない。
+よって $\mathcal F_z$ は少なくとも $N-2$ 個の入射点で局所自由である。
+
+包含 $N_z\subset M$ は非零の層写像
+$q_z:\mathcal F_z\to\mathcal I_\Sigma(b)$ を与える。
+商表現の次元は $(2,1)$ であり、その層写像は階数二の縮約から得られる独立な二つの一次形式
+$\mathcal O(-1)^2\to\mathcal O$ である。
+余核の台は一点なので、$q_z$ は余次元一で全射である。
+
+任意の $\phi:\mathcal F_z\to\mathcal I_\Sigma(b)$ は、表示の間の写像に一意に持ち上がる。
+持ち上げの存在は $H^1(\mathcal O(-1))=0$、一意性は $H^0(\mathcal O(-1))=0$ による。
+従って
+\[
+ \operatorname{Hom}_{3\text{-Kr}}(N_z,M)
+ \simeq\operatorname{Hom}(\mathcal F_z,\mathcal I_\Sigma(b)).
+\]
+二つの写像 $q_z,\phi$ の行列式は次数 $b+2$ の形式であり、
+$\mathcal F_z$ が局所自由な少なくとも $N-2$ 点で二重に消える。
+補題 \ref{sg:interpolation} によってこれは零である。
+従って $\phi$ と $q_z$ は関数体上で比例する。
+$q_z$ が余次元一で全射なので、比例係数は因子的な極を持たない。
+平面の正規性と射影性からそれは定数である。
+これで Hom 空間が $kq_z$ と分かり、補題 \ref{sg:hom-test} から線形表示が従う。
+
+二つの零化イデアルの完全列より
+$\Omega^2(xE)=K_{z(x)}E(-2)$ である。
+$K_zE$ の生成元数は $b-2$、
+二次関係数は $3(b-2)-b=2b-6$ なので最後の主張を得る。
+\end{proof}
+
+\section{Kronecker 表現による三段階のシジジー}
+\label{sg:kronecker}
+
+\subsection{埋め込みから得られる加群}
+
+この節の前半では $\dim A=3$ のみを仮定し、$B,C$ の次元は任意とする。
+$M=(B,C,\mu)$、始点と終点の射影表現を
+$\mathsf P=(k,A)$、$\mathsf Q=(0,k)$ と書く。
+部分表現という条件を拡張して、埋め込み
+\[
+ f:N=(U,H,\mu_N)\hookrightarrow V\otimes M
+\]
+を取る。三つの成分
+\[
+ \mathcal F(f)_1=U,\qquad
+ \mathcal F(f)_2=H,\qquad
+ \mathcal F(f)_3=V
+\]
+をそれぞれ右頂点 $1,0,2$ に置き、積を
+\[
+ ua=\mu_N(u,a),\qquad
+ hz=(1_V\otimes z)f_H(h),\qquad
+ u\beta=(1_V\otimes\beta)f_U(u)
+\]
+で定める。埋め込みの可換性が結合則を保証する。
+$\mu_N$ が全射で、成分射影が定める
+\[
+ \Phi_f:V^*\longrightarrow\operatorname{Hom}(N,M)
+\]
+が単射なら、$\mathcal F(f)$ は次数一で生成される。
+実際、$\mu_N$ の全射性により
+$\operatorname{Hom}(N,M)\to\operatorname{Hom}(U,B)$ は単射であり、その双対から $U\otimes B^*\to V$ の全射性を得る。
+
+\begin{proposition}\label{sg:first-test}
+上の二仮定の下で $\mathcal F(f)$ が線形表示を持つことは
+\[
+ \Phi_f\text{ が同型},\qquad \operatorname{Hom}(N,\mathsf P)=0
+\]
+と同値である。
+$R=\ker(U\otimes A\to H)$、
+$Q=\ker(U\otimes B^*\to V)$ とおくと、
+$L=\Omega\mathcal F(f)(1)$ の成分は $(R,Q,U)$ である。
+\end{proposition}
+\begin{proof}
+射影被覆の核の次数 $2,3,4$ の成分がそれぞれ $R,Q,U$ である。
+次数三への積を
+$\alpha:R\otimes C^*\to U\otimes B^*$ と書く。
+その像の零化空間は、補題 \ref{sg:hom-test} と同じ因子化により
+$\operatorname{Hom}(N,M)$ であり、$Q$ の零化空間は $\operatorname{im}\Phi_f$ である。
+従って三次核が二次核から生成される条件は第一条件である。
+三次の極小関係数は $\dim\operatorname{Hom}(N,M)-\dim V$ となる。
+
+次数四への積は収縮
+\[
+ \nu:R\otimes A^*\to U,\quad
+ \Bigl(\sum u_i\otimes a_i\Bigr)\otimes\xi\mapsto\sum\xi(a_i)u_i
+\]
+である。
+その双対の核は $\lambda\in U^*$ で
+$(\lambda\otimes1_A)|_R=0$ を満たすものだから、
+一意の $H\to A$ と合わせて $\operatorname{Hom}(N,\mathsf P)$ に等しい。
+従って次数四の条件が第二条件である。
+\end{proof}
+
+\subsection{次の表示と評価写像}
+
+命題 \ref{sg:first-test} の二条件を仮定する。
+$S_N=\ker\nu$ とし、収縮を矢写像とする表現
+\[
+ T_N=(S_N,R),\qquad S_N\subset R\otimes A^*
+\]
+を定める。これは Auslander--Reiten 移動 $\tau N$ の明示的な模型である。
+実際、$N$ の分解
+$0\to R\otimes\mathsf Q\to U\otimes\mathsf P\to N\to0$
+へ Nakayama 関手を作用させた二項複体の核がこの表現であり、
+$\operatorname{Hom}(N,\mathsf P)=\operatorname{Hom}(N,\mathsf Q)=0$
+が余核を消す。
+以下の証明では、この名称を用いず表示式を定義としてもよい。
+
+\begin{theorem}\label{sg:trace}
+$P=\ker\alpha$ とすると自然な同型
+\[
+ P\simeq\operatorname{Ext}^1(N,M)^*
+   \simeq\operatorname{Hom}(M,T_N)
+\]
+がある。$L=\Omega\mathcal F(f)(1)$ が線形表示を持つことは、
+\[
+ \varepsilon_N:\operatorname{Hom}(M,T_N)\otimes M\longrightarrow T_N
+\]
+が両頂点で全射であることと同値である。
+\end{theorem}
+\begin{proof}
+上の射影分解に $\operatorname{Hom}(-,M)$ を作用させて双対を取ると
+$\ker\alpha\simeq\operatorname{Ext}^1(N,M)^*$ を得る。
+第二の同型を積とともに具体化する。
+$p=\sum r_j\otimes z_j\in R\otimes C^*$ に対し
+\[
+ g_p:C\to R,\quad c\mapsto\sum z_j(c)r_j,
+ \qquad
+ \widetilde f_p:B\to R\otimes A^*,\quad
+ \widetilde f_p(y)(a)=g_p\mu(y,a)
+\]
+とする。$\nu\widetilde f_p$ は $\alpha(p)$ を $B\to U$ とみなした写像である。
+従って $p\in P$ であることは $\widetilde f_p(B)\subset S_N$ と同値であり、
+このとき $(f_p,g_p)$ は $M\to T_N$ の準同型となる。
+逆に準同型はその終点成分から一意に復元される。
+
+$L$ の被覆 $R\otimes e_0E(-1)\to L$ の核の成分は $(P,S_N,R)$ である。
+積 $P\otimes B\to S_N$ と $P\otimes C\to R$ は上の対応でそれぞれ
+$p\,y=f_p(y)$ と $p\,c=g_p(c)$ となる。
+従って二つの積が全射であることが正確に線形表示の条件である。
+\end{proof}
+
+評価の像を $\operatorname{Tr}_M(T_N)$ と書く。
+全射性の失敗は、非零商 $q:T_N\twoheadrightarrow D$ が存在して
+$\operatorname{Hom}(M,q)=0$ となることと同値である。
+ここで $\operatorname{Hom}(M,D)=0$ を要求するのはより強い条件である。
+商への写像が持ち上がらない場合もあるので、この二条件は区別する必要がある。
+
+\begin{theorem}\label{sg:cycle}
+命題 \ref{sg:first-test} の条件と $\varepsilon_N$ の全射性を仮定する。
+$P=\operatorname{Hom}(M,T_N)$、
+$N'=\ker(P\otimes M\to T_N)$、$f':N'\hookrightarrow P\otimes M$ とおくと
+\[
+ \Omega^3\mathcal F(f)(3)\simeq\mathcal F(f')
+\]
+が全斉次成分と積を含めて成立する。
+従って $\mathcal F(f)$ が全線形分解を持つことは、この操作の全反復において
+\begin{enumerate}
+\item $N_j$ が始点で生成される、
+\item $V_j^*\to\operatorname{Hom}(N_j,M)$ が同型、
+\item $\operatorname{Hom}(N_j,\mathsf P)=0$、
+\item $\operatorname{Hom}(M,T_{N_j})\otimes M\to T_{N_j}$ が両頂点で全射、
+\end{enumerate}
+の四条件が成立することと同値である。
+\end{theorem}
+\begin{proof}
+第二の移したシジジーの成分は $(P,S_N,R)$ であり、仮定により次数一で生成される。
+その射影被覆の核の成分は
+\[
+ \ker(P\otimes B\to S_N),\qquad
+ \ker(P\otimes C\to R),\qquad P
+\]
+である。前二つは $N'$ の成分であり、$A$ の積は $P\otimes M$ 内の制限、
+残りの積は包含 $f'$ の評価である。従って加群同型を得る。
+各反復での四条件は、次数一生成、最初の線形表示、次の線形表示を順に保証する。
+逆に全線形分解があれば各帰還先が次数一生成となり、
+命題 \ref{sg:first-test} と定理 \ref{sg:trace} により四条件は必要である。
+\end{proof}
+
+$\dim N=(u,h)$、$\dim V=v$、$\dim(B,C)=(b,c)$ とすると、
+条件成立下の数値的な帰還は
+\[
+ r=3u-h,\quad s=8u-3h,\quad
+ p=v+(3c-b)u-ch,\qquad
+ (u',h',v')=(bp-s,cp-r,p)
+\]
+である。これは射影分解の Euler 等式と評価の核から直ちに得られる。
+$(b,c)=(5,6)$ では
+\[
+ \begin{pmatrix}u'\\h'\\v'\end{pmatrix}
+ =
+ \begin{pmatrix}57&-27&5\\75&-35&6\\13&-6&1\end{pmatrix}
+ \begin{pmatrix}u\\h\\v\end{pmatrix},
+ \qquad (3,5,1)\longmapsto(41,56,10).
+\]
+数値が正であることだけでは、四条件の全反復を証明できない。
+
+\subsection{曲面族における評価条件の簡約}
+
+\begin{lemma}\label{sg:stability}
+一般の三本矢表現 $M$、$\dim M=(b,b+1)$ は
+\[
+ (b+1)\dim U-b\dim H<0
+\]
+を全非零真部分表現 $(U,H)$ について満たす。
+\end{lemma}
+\begin{proof}
+$\dim(U,H)=(u,h)$ の部分表現の存在を強制する入射条件の余次元は少なくとも
+\[
+ \delta=3u(b+1-h)-u(b-u)-h(b+1-h)
+       =(b+1-h)(3u-h)-u(b-u)
+\]
+である。不安定条件 $(b+1)u-bh\geq0$ と $0<u<b$ から $h\leq u$ を得る。
+従って $\delta\geq u(b+2-u)>0$ である。
+$u=b$ の真部分表現では $h\leq b$ であり、
+$\delta=(b+1-h)(3b-h)>0$ となる。
+$u=0$ の非零部分表現は不安定条件を満たさない。
+有限個の次元ベクトルに対応する真閉集合を除けばよい。
+\end{proof}
+
+\begin{lemma}\label{sg:top-generation}
+$b\geq5$ とし $M$ が補題 \ref{sg:stability} の不等式を満たすとする。
+始点生成の $N\subset M$、$\dim N=(b-2,b)$ について
+$\operatorname{Hom}(N,\mathsf P)=0$ であり、$T_N$ も始点で生成される。
+\end{lemma}
+\begin{proof}
+$N\to\mathsf P$ が非零なら始点写像 $U\to k$ は非零で、終点写像 $H\to A$ は全射である。
+両核は次元 $(b-3,b-3)$ の部分表現をなし、重み $b-3>0$ が安定性に反する。
+
+次に $T_N$ が始点生成でないとする。
+全ての $S_N$ の収縮を殺す $\lambda\in R^*\setminus0$ を取る。
+$\nu$ は全射なので $h:U\to A^*$ が存在して
+\[
+ (h\otimes1_A)(r)=\lambda(r)\operatorname{Id}_A\qquad(r\in R)
+\]
+となる。$\lambda(r)\ne0$ を満たす $r$ を取れば $h$ は全射である。
+$U_0=\ker h$ とすると
+\[
+ \dim U_0=b-5,\quad
+ R\cap(U_0\otimes A)=\ker\lambda,\quad
+ \dim\mu(U_0,A)=b-8.
+\]
+$5\leq b\leq7$ では次元が負となり矛盾する。
+$b\geq8$ ではこの部分表現の重みは
+$(b+1)(b-5)-b(b-8)=4b-5>0$ となり、やはり矛盾する。
+\end{proof}
+
+\begin{corollary}\label{sg:surface-trace}
+一般の $\mu$ と $b\geq5$ に対し、全 $z\in\mathcal S$ について
+$N_z=(K_z,\ker z)\subset M$ とおく。
+$L_z=\Omega(K_zE)(1)$ の成分次元は
+$(2b-6,b^2-2b-1,b-2)$、
+\[
+ \dim T_{N_z}=(5b-16,2b-6),\qquad
+ \dim\operatorname{Hom}(M,T_{N_z})=b^2-2b-5.
+\]
+$L_z$ の線形表示は、始点評価
+\[
+ \operatorname{Hom}(M,T_{N_z})\otimes B\to(T_{N_z})_{\rm source}
+\]
+の全射性だけで判定される。
+\end{corollary}
+\begin{proof}
+定理 \ref{sg:uniform-theorem} によって $\operatorname{Hom}(N_z,M)=k$ である。
+補題 \ref{sg:top-generation} により最高次数の生成条件は自動的に成立し、
+始点評価の全射性から終点評価の全射性も従う。
+次元は $r=3(b-2)-b$、$s=3r-(b-2)$、
+$p=(b+1)r-\{b(b-2)-1\}$ から得られる。
+\end{proof}
+
+\section{一般の \texorpdfstring{$(3,5,6)$}{(3,5,6)} における第五の線形項}
+\label{sg:fifth}
+
+\begin{proposition}\label{sg:fifth-theorem}
+一般の $(3,5,6)$ テンソルについて、稠密開集合
+$\mathcal S^\circ\subset\mathcal S$ 上で $L_z$ は線形表示を持つ。
+失敗集合は閉集合で次元高々一である。
+従って一般の非例外 $x$ に対する $xE$ の最初の五項の多重度は
+$(1,1,3,4,10)$ である。
+\end{proposition}
+\begin{proof}
+普遍的な階数二の入射
+$\mathfrak I=\{(\mu,[z]):\operatorname{rank}M_z=2\}$
+は既約で、テンソル空間の次元を $d$ とすれば次元 $d+2$ を持つ。
+固定 $[z]\in\mathbb P^5$ での評価は $3\times5$ 行列空間へ全射であり、
+階数二の層が既約、余次元三であることによる。
+必要な空間の階数が一定の開集合上では、評価の全射性も開条件である。
+以下の整数行列がその開集合の非空性を証明する。
+
+$A$ の基底に対応する $B\to C$ の三行列を
+\[
+ M_0=\begin{pmatrix}
+ -2&2&0&0&-1\\-1&-1&1&-1&-2\\0&2&1&-1&-2\\
+ 0&1&1&1&2\\2&1&-2&0&1\\0&0&0&0&0
+ \end{pmatrix},\quad
+ M_1=\begin{pmatrix}
+ -2&-2&-1&-2&0\\2&-1&0&1&0\\0&1&1&0&-1\\
+ -2&2&-2&-1&2\\0&-1&1&1&2\\1&0&0&0&0
+ \end{pmatrix},
+\]
+\[
+ M_2=\begin{pmatrix}
+ -2&-2&1&1&1\\2&-2&1&-1&2\\2&2&0&-1&0\\
+ -1&0&1&2&0\\-1&-1&-2&-1&-1\\0&1&0&0&0
+ \end{pmatrix}
+\]
+とし、$z=(0,0,0,0,0,1)$ を選ぶ。
+このとき $K_z=\langle e_2,e_3,e_4\rangle$、$\ker z=\langle e_0,\ldots,e_4\rangle$ である。
+定理 \ref{sg:first-test}、\ref{sg:trace} の式から有理数上で核と写像を作ると
+\[
+ \operatorname{rank}\alpha=14,\quad
+ \operatorname{rank}\nu=3,\quad
+ \dim\ker\alpha=10,\quad
+ \operatorname{rank}\varepsilon_{\rm source}=9,\quad
+ \operatorname{rank}\varepsilon_{\rm target}=4.
+\]
+これらは添付の独立に実行可能な証明書
+\texttt{verify\_kronecker\_syzygy\_cycle.py}
+による有限の有理数線形代数で検証できる。
+入力行列と全写像の定義を本文に与えたので、特定の実装に依存せず再計算できる。
+
+したがって非空の開条件が得られ、既約性により、それを前節までの一様な開条件と同時に課せる。
+一般のファイバーは既約曲面であるため、悪い集合の一般ファイバーの次元は高々一である。
+二つの零化イデアルの等式とこの追加の表示を合わせると第五項の主張が従う。
+\end{proof}
+
+評価の核は三段階帰還の最初の対象として成分次元 $(41,56,10)$ を持つ。
+その次数一生成、次の Hom 条件、さらに以後の評価全射性は別途証明を要する。
+曲面全体での評価の失敗集合の幾何と、この帰還の下で閉じる加群族の構成が、全線形分解へ進むための具体的な課題である。

@@ -1,0 +1,27 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,10pt]{ltjsarticle}
+\input{shared/preamble}
+\externaldocument[][nocite]{../build/triangular-ginzburg}[triangular-ginzburg.pdf]
+\externaldocument[][nocite]{../build/regular-locus}[regular-locus.pdf]
+\externaldocument[][nocite]{../build/white-surface-syzygies}[white-surface-syzygies.pdf]
+\externaldocument[][nocite]{../build/enlargement-obstructions}[enlargement-obstructions.pdf]
+\externaldocument[][nocite]{../build/finite-purity}[finite-purity.pdf]
+
+\title{三角 Ginzburg 代数の研究ノート\\模型・具体例・有限証明書・未解決の写像}
+\author{}
+\date{2026年12月2日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+五つの論文の共通規約、数値判定、作業用の具体例、有限重みと逆 Serre 冪の証明書、未解決の写像条件を整理する。論文中の確定事項と、有限段階だけで保証された結果を区別し、次の研究を同じ入力から再開できるようにする。
+\end{abstract}
+\tableofcontents
+\medskip
+\input{notes-sections/research_notes_root}
+\input{notes-sections/koszul_notes}
+\input{notes-sections/op_notes}
+\input{notes-sections/syzygy_notes}
+\medskip
+\bibliographystyle{amsalpha}
+\bibliography{references}
+\end{document}

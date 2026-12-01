@@ -1,0 +1,810 @@
+{
+  "field": "Q",
+  "modular_prime": 65521,
+  "modular_scope": "Exactness modulo the prime plus integer d^2=0 implies rational exactness. Rational H^0 is computed separately.",
+  "G_scope": "All nonzero contractions are proved to have rank at least two by elementary minor arguments in the Japanese TeX proof.",
+  "cases": [
+    {
+      "name": "T344",
+      "dimensions": [
+        3,
+        4,
+        4
+      ],
+      "terms_one_based": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "flattening_ranks": [
+        3,
+        4,
+        4
+      ],
+      "endomorphism_matrices": [
+        {
+          "shape": [
+            48,
+            32
+          ],
+          "rank": 31,
+          "endomorphism_dimension": 1
+        },
+        {
+          "shape": [
+            48,
+            25
+          ],
+          "rank": 24,
+          "endomorphism_dimension": 1
+        },
+        {
+          "shape": [
+            48,
+            25
+          ],
+          "rank": 24,
+          "endomorphism_dimension": 1
+        }
+      ],
+      "rational_Hilbert_dimensions": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          8,
+          13,
+          8
+        ],
+        [
+          24,
+          24,
+          17
+        ],
+        [
+          43,
+          48,
+          48
+        ],
+        [
+          84,
+          133,
+          84
+        ],
+        [
+          231,
+          231,
+          165
+        ]
+      ],
+      "regularity_required_dimensions": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          8,
+          13,
+          8
+        ],
+        [
+          24,
+          24,
+          17
+        ],
+        [
+          43,
+          48,
+          48
+        ],
+        [
+          84,
+          133,
+          84
+        ],
+        [
+          231,
+          231,
+          161
+        ]
+      ],
+      "weighted_complexes": [
+        {
+          "weight": 2,
+          "start": 0,
+          "term_dimensions": {
+            "0": 12,
+            "-1": 4
+          },
+          "modular_differential_ranks": {
+            "-1": 4
+          },
+          "modular_cohomology": {
+            "-1": 0,
+            "0": 8
+          }
+        },
+        {
+          "weight": 2,
+          "start": 1,
+          "term_dimensions": {
+            "0": 16,
+            "-1": 3
+          },
+          "modular_differential_ranks": {
+            "-1": 3
+          },
+          "modular_cohomology": {
+            "-1": 0,
+            "0": 13
+          }
+        },
+        {
+          "weight": 2,
+          "start": 2,
+          "term_dimensions": {
+            "0": 12,
+            "-1": 4
+          },
+          "modular_differential_ranks": {
+            "-1": 4
+          },
+          "modular_cohomology": {
+            "-1": 0,
+            "0": 8
+          }
+        },
+        {
+          "weight": 3,
+          "start": 0,
+          "term_dimensions": {
+            "0": 48,
+            "-1": 25,
+            "-2": 1
+          },
+          "modular_differential_ranks": {
+            "-2": 1,
+            "-1": 24
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 24
+          }
+        },
+        {
+          "weight": 3,
+          "start": 1,
+          "term_dimensions": {
+            "0": 48,
+            "-1": 25,
+            "-2": 1
+          },
+          "modular_differential_ranks": {
+            "-2": 1,
+            "-1": 24
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 24
+          }
+        },
+        {
+          "weight": 3,
+          "start": 2,
+          "term_dimensions": {
+            "0": 48,
+            "-1": 32,
+            "-2": 1
+          },
+          "modular_differential_ranks": {
+            "-2": 1,
+            "-1": 31
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 17
+          }
+        },
+        {
+          "weight": 4,
+          "start": 0,
+          "term_dimensions": {
+            "0": 144,
+            "-1": 123,
+            "-2": 22
+          },
+          "modular_differential_ranks": {
+            "-2": 22,
+            "-1": 101
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 43
+          }
+        },
+        {
+          "weight": 4,
+          "start": 1,
+          "term_dimensions": {
+            "0": 192,
+            "-1": 164,
+            "-2": 20
+          },
+          "modular_differential_ranks": {
+            "-2": 20,
+            "-1": 144
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 48
+          }
+        },
+        {
+          "weight": 4,
+          "start": 2,
+          "term_dimensions": {
+            "0": 192,
+            "-1": 164,
+            "-2": 20
+          },
+          "modular_differential_ranks": {
+            "-2": 20,
+            "-1": 144
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 48
+          }
+        },
+        {
+          "weight": 5,
+          "start": 0,
+          "term_dimensions": {
+            "0": 576,
+            "-1": 684,
+            "-2": 200,
+            "-3": 8
+          },
+          "modular_differential_ranks": {
+            "-3": 8,
+            "-2": 192,
+            "-1": 492
+          },
+          "modular_cohomology": {
+            "-3": 0,
+            "-2": 0,
+            "-1": 0,
+            "0": 84
+          }
+        },
+        {
+          "weight": 5,
+          "start": 1,
+          "term_dimensions": {
+            "0": 768,
+            "-1": 800,
+            "-2": 171,
+            "-3": 6
+          },
+          "modular_differential_ranks": {
+            "-3": 6,
+            "-2": 165,
+            "-1": 635
+          },
+          "modular_cohomology": {
+            "-3": 0,
+            "-2": 0,
+            "-1": 0,
+            "0": 133
+          }
+        },
+        {
+          "weight": 5,
+          "start": 2,
+          "term_dimensions": {
+            "0": 576,
+            "-1": 684,
+            "-2": 200,
+            "-3": 8
+          },
+          "modular_differential_ranks": {
+            "-3": 8,
+            "-2": 192,
+            "-1": 492
+          },
+          "modular_cohomology": {
+            "-3": 0,
+            "-2": 0,
+            "-1": 0,
+            "0": 84
+          }
+        },
+        {
+          "weight": 6,
+          "start": 0,
+          "term_dimensions": {
+            "0": 2304,
+            "-1": 3168,
+            "-2": 1217,
+            "-3": 123,
+            "-4": 1
+          },
+          "modular_differential_ranks": {
+            "-4": 1,
+            "-3": 122,
+            "-2": 1095,
+            "-1": 2073
+          },
+          "modular_cohomology": {
+            "-4": 0,
+            "-3": 0,
+            "-2": 0,
+            "-1": 0,
+            "0": 231
+          }
+        },
+        {
+          "weight": 6,
+          "start": 1,
+          "term_dimensions": {
+            "0": 2304,
+            "-1": 3168,
+            "-2": 1217,
+            "-3": 123,
+            "-4": 1
+          },
+          "modular_differential_ranks": {
+            "-4": 1,
+            "-3": 122,
+            "-2": 1095,
+            "-1": 2073
+          },
+          "modular_cohomology": {
+            "-4": 0,
+            "-3": 0,
+            "-2": 0,
+            "-1": 0,
+            "0": 231
+          }
+        },
+        {
+          "weight": 6,
+          "start": 2,
+          "term_dimensions": {
+            "0": 2304,
+            "-1": 3504,
+            "-2": 1504,
+            "-3": 144,
+            "-4": 1
+          },
+          "modular_differential_ranks": {
+            "-4": 1,
+            "-3": 143,
+            "-2": 1361,
+            "-1": 2139
+          },
+          "modular_cohomology": {
+            "-4": 0,
+            "-3": 0,
+            "-2": 0,
+            "-1": 4,
+            "0": 165
+          }
+        }
+      ],
+      "rational_conclusion": {
+        "negative_cohomology_vanishes_through_weight": 5,
+        "H_minus_1_weight_6_22": 4,
+        "uniform_finite_weight_bound_if_any_at_least": 6
+      }
+    },
+    {
+      "name": "T444",
+      "dimensions": [
+        4,
+        4,
+        4
+      ],
+      "terms_one_based": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "flattening_ranks": [
+        4,
+        4,
+        4
+      ],
+      "endomorphism_matrices": [
+        {
+          "shape": [
+            64,
+            32
+          ],
+          "rank": 31,
+          "endomorphism_dimension": 1
+        },
+        {
+          "shape": [
+            64,
+            32
+          ],
+          "rank": 31,
+          "endomorphism_dimension": 1
+        },
+        {
+          "shape": [
+            64,
+            32
+          ],
+          "rank": 31,
+          "endomorphism_dimension": 1
+        }
+      ],
+      "rational_Hilbert_dimensions": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          33,
+          33,
+          33
+        ],
+        [
+          88,
+          89,
+          88
+        ]
+      ],
+      "regularity_required_dimensions": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          33,
+          33,
+          33
+        ],
+        [
+          88,
+          88,
+          88
+        ]
+      ],
+      "weighted_complexes": [
+        {
+          "weight": 2,
+          "start": 0,
+          "term_dimensions": {
+            "0": 16,
+            "-1": 4
+          },
+          "modular_differential_ranks": {
+            "-1": 4
+          },
+          "modular_cohomology": {
+            "-1": 0,
+            "0": 12
+          }
+        },
+        {
+          "weight": 2,
+          "start": 1,
+          "term_dimensions": {
+            "0": 16,
+            "-1": 4
+          },
+          "modular_differential_ranks": {
+            "-1": 4
+          },
+          "modular_cohomology": {
+            "-1": 0,
+            "0": 12
+          }
+        },
+        {
+          "weight": 2,
+          "start": 2,
+          "term_dimensions": {
+            "0": 16,
+            "-1": 4
+          },
+          "modular_differential_ranks": {
+            "-1": 4
+          },
+          "modular_cohomology": {
+            "-1": 0,
+            "0": 12
+          }
+        },
+        {
+          "weight": 3,
+          "start": 0,
+          "term_dimensions": {
+            "0": 64,
+            "-1": 32,
+            "-2": 1
+          },
+          "modular_differential_ranks": {
+            "-2": 1,
+            "-1": 31
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 33
+          }
+        },
+        {
+          "weight": 3,
+          "start": 1,
+          "term_dimensions": {
+            "0": 64,
+            "-1": 32,
+            "-2": 1
+          },
+          "modular_differential_ranks": {
+            "-2": 1,
+            "-1": 31
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 33
+          }
+        },
+        {
+          "weight": 3,
+          "start": 2,
+          "term_dimensions": {
+            "0": 64,
+            "-1": 32,
+            "-2": 1
+          },
+          "modular_differential_ranks": {
+            "-2": 1,
+            "-1": 31
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 33
+          }
+        },
+        {
+          "weight": 4,
+          "start": 0,
+          "term_dimensions": {
+            "0": 256,
+            "-1": 192,
+            "-2": 24
+          },
+          "modular_differential_ranks": {
+            "-2": 24,
+            "-1": 168
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 88
+          }
+        },
+        {
+          "weight": 4,
+          "start": 1,
+          "term_dimensions": {
+            "0": 256,
+            "-1": 192,
+            "-2": 24
+          },
+          "modular_differential_ranks": {
+            "-2": 24,
+            "-1": 167
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 1,
+            "0": 89
+          }
+        },
+        {
+          "weight": 4,
+          "start": 2,
+          "term_dimensions": {
+            "0": 256,
+            "-1": 192,
+            "-2": 24
+          },
+          "modular_differential_ranks": {
+            "-2": 24,
+            "-1": 168
+          },
+          "modular_cohomology": {
+            "-2": 0,
+            "-1": 0,
+            "0": 88
+          }
+        }
+      ],
+      "raw_degree4_matrices": [
+        {
+          "start": 0,
+          "degree": 4,
+          "shape": [
+            192,
+            256
+          ],
+          "rank": 168,
+          "quotient_dimension": 88
+        },
+        {
+          "start": 1,
+          "degree": 4,
+          "shape": [
+            192,
+            256
+          ],
+          "rank": 167,
+          "quotient_dimension": 89
+        },
+        {
+          "start": 2,
+          "degree": 4,
+          "shape": [
+            192,
+            256
+          ],
+          "rank": 168,
+          "quotient_dimension": 88
+        }
+      ],
+      "explicit_nonboundary_cycle": {
+        "cycle": "PASS",
+        "nonboundary": "PASS",
+        "boundary_basis_size": 24,
+        "pairing": 1
+      },
+      "rational_conclusion": {
+        "H_minus_1_weight_4_12": 1
+      }
+    }
+  ],
+  "status": "PASS"
+}

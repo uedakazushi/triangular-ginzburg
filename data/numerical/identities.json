@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "arithmetic": "symbolic over Q",
+  "identities": {
+    "Hilbert denominator": "identically zero",
+    "Serre characteristic polynomial": "identically zero",
+    "Cone midpoint": "identically zero",
+    "Line-bundle initial ranks": "identically zero",
+    "Affine-product Krylov determinant 0": "identically zero",
+    "Affine-product Krylov determinant 1": "identically zero",
+    "Affine-product Krylov determinant 2": "identically zero",
+    "Line ranks polynomial 0": "identically zero",
+    "Line ranks polynomial 1": "identically zero",
+    "Line ranks polynomial 2": "identically zero",
+    "Intermediate ranks polynomial 0": "identically zero",
+    "Intermediate ranks polynomial 1": "identically zero",
+    "Intermediate ranks polynomial 2": "identically zero"
+  }
+}

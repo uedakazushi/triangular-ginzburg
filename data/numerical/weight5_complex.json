@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "coefficient_field": "QQ",
+  "tensor_parameters": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "vertices": [
+    0,
+    2
+  ],
+  "weight": 5,
+  "chain_dimensions": {
+    "-3": 8,
+    "-2": 163,
+    "-1": 450,
+    "0": 324
+  },
+  "differential_ranks": {
+    "-3": 8,
+    "-2": 155,
+    "-1": 294
+  },
+  "homology_dimensions": {
+    "-3": 0,
+    "-2": 0,
+    "-1": 1,
+    "0": 30
+  },
+  "differential_squared_zero": true,
+  "interpretation": "Exact single-fiber ranks; generic statements additionally use the geometric lower bound and semicontinuity."
+}

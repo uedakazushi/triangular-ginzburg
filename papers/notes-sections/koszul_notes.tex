@@ -1,0 +1,266 @@
+% !TeX root = ../research-notes.tex
+\section{有限重みの証明書と、残る全次数の問題}
+\label{kn:finite-certificates}
+
+有限 Frobenius 模型の線形 syzygy 検査により、次の各型には表示した重みまで
+負 Ginzburg コホモロジーが消える非空開集合がある。
+\[
+ \begin{array}{c|c|c}
+ \text{型}&\text{消滅を証明した重み上限 }N&
+ \dim e_iH^0(\Gamma)_Ne_{i+N}\ (i=0,1,2)\\\hline
+ (3,4,6)&8&(1176,3864,2604)\\
+ (4,4,7)&6&(1599,2721,1599)\\
+ (3,5,6)&5&(213,624,304)
+ \end{array}
+\]
+これらは単なる数値近似ではない。整数テンソル、有限体上の各行列の rank、
+合成零の検査を証明書に記し、元の整数 Ginzburg 複体の特殊化の rank 不等式によって
+標数零での完全性を得る。全重みの正則性は、この表からは結論できない。
+
+再現には \path{verify_compressed_koszul.py} を用いる。
+各テンソルの全係数は \path{integer_tensors.json} と対応する結果 JSON に記録する。
+素数は $1000003$。各頂点単純を必ず検査し、線形核の包含に加えて、
+内部次数がホモロジー次数より二および三大きい成分の全射性を確認する。
+augmentation 段階の次数二・三の生成性を省くと、不正確な証明書になる。
+最後の線形核は、さらに高い重みの検査をしない限り、基底を実体化せず
+核次元だけを記録してよい。
+
+\subsection{cut の導来テンソル冪としての意味}
+
+$Z$-cut の $\theta=\operatorname{RHom}_{\Lambda^e}(\Lambda,\Lambda^e)[2]$
+について、cut 次数 $r$ の corner $(i,j)$ の重みは $3r+j-i$ である。
+従って $(3,4,6)$ では三つのすべての cut に対し $\theta$ と
+$\theta\otimes_\Lambda^{\mathbf L}\theta$ は次数零に集中する。
+$M=H^0(\theta)$ とすれば $\operatorname{Tor}_{>0}^\Lambda(M,M)=0$。
+一般の $(3,5,6)$ と $(4,4,7)$ でも最初の冪の純性は得られる。
+$(3,4,6)$ の $Z$-cut では
+\[
+ [\dim e_i(M\otimes_\Lambda M)e_j]_{i,j}
+ =\begin{pmatrix}379&840&1176\\297&659&924\\90&200&281\end{pmatrix},
+ \qquad\dim(M\otimes_\Lambda M)=4846.
+\]
+第三冪は重み七から十一に分布するので、上限八の証明書では全部を扱えない。
+普遍的な負コホモロジー障害を探す場合、その最小重みは三型について順に
+九、七、六以上である必要がある。
+
+三角型 $(14,14,14)$ の非構成可能な族は、任意に長い有限範囲の完全性と
+その後の非正則性が両立することを示す。小さい型の存在を決定するには、
+新たな構造が必要である。具体的には、有限個の補助加群の filtration による閉性、
+線形イデアル以外の Koszul な加群族、あるいは双方向の零化条件の安定性が候補となる。
+
+\subsection{低重みの対照テンソル}
+
+二元形式の乗法核に由来する $(3,4,6)$ テンソルでは、道長四の始点別の次元は
+$(63,70,96)$ である。この最後の成分には、正則性が要求する次元に対して
+六次元の超過がある。別の $\mathrm{SL}_2$ 同変テンソル
+\[
+ T_{i,j,i+j}=\binom2i\binom3j,
+ \qquad0\le i\le2,\quad0\le j\le3
+\]
+では道長四の次元は $(64,72,98)$ となる。
+両者の有限 Frobenius 模型は二次である。
+したがって同変性、conciseness、二次性のいずれも全次数正則性の代用にはならない。
+前者には二元形式族全体の完全な証明があり、後者は個別の厳密な商空間計算として用いる。
+
+\section{入射曲線の外側の行列表示}
+\label{kn:matrix-form}
+
+旧型 $(3,3,6)$、$R\subset\mathsf X\otimes\mathsf Y$、$\dim R=6$ とする。
+$D=(\mathsf X\otimes\mathsf Y)/R$ とし、$[x]\notin E_X$ を選ぶと
+$m_x:\mathsf Y\to D$、$v\mapsto[xv]$ は同型である。
+$\mathsf X=kx\oplus ke_1\oplus ke_2$ と書き、
+$L_i=m_x^{-1}m_{e_i}$ とおけば
+\[
+ R=\langle e_i\otimes v-x\otimes L_i v:i=1,2,\ v\in\mathsf Y\rangle.
+\]
+両射影入射集合は
+\[
+ E_X:\det(aI+bL_1+cL_2)=0,\qquad
+ E_Y:\det[v,L_1v,L_2v]=0
+\]
+となる。この表示は三次曲線の滑らかさを必要としない。
+
+旧 Sklyanin パラメータ $(2,3,5)$ と
+\[
+ x=(1,2,3),\qquad y=(2,3,5),\qquad
+ z=(1,2,3,5,7,11)
+\]
+を取る。旧 $Z$ 基底の順序は $(z_{01},z_{02},z_{10},z_{12},z_{20},z_{21})$。
+$e_1=(1,0,0),e_2=(0,1,0)$ とすると
+\[
+ m_x=\begin{pmatrix}5&9&4\\6&10&3\\6&2&15\end{pmatrix},
+ \qquad\det m_x=-120,
+\]
+\[
+ L_1=\frac1{120}\begin{pmatrix}-720&26&381\\360&-18&-153\\240&8&-132\end{pmatrix},
+ \qquad
+ L_2=\frac1{120}\begin{pmatrix}39&635&-288\\-27&-255&144\\12&-220&96\end{pmatrix}.
+\]
+$L_1y=L_2y=(181,-33,-52)^T/40$ であり、
+$\operatorname{rank}[y,L_1y,L_2y]=2$。
+従って $x\notin E_X$、$y\in E_Y$ で、$y$ の上の入射点は
+$[e_1-e_2]=[(1,-1,0)]$ である。
+入射三次曲線の式は
+\[
+ 3(u_0^3+u_1^3+u_2^3)-16u_0u_1u_2=0.
+\]
+$x$ での値は十二、$y$ での値は零であるため、この選択は
+二つの射影入射曲線の直積による禁止領域の外にある。
+
+この選択に対する平方零代数は二次であることも、二次閉包の次数三・四から分かる。
+次数三の三つの道空間は各次元百十二で、関係行列の rank は百十一。
+次数四の語の数は $(784,448,448)$ で、各関係行列は全 rank を持つ。
+次数四が零ならそれ以降も零であり、二次性は全次数の結論である。
+ただし平方零代数は、二因子 Tor の一般的障害により非 Koszul である。
+元の拡大ポテンシャルの正則性は、この二つの事実からは決まらない。
+
+\section{最初の追加微分を計算するための具体的データ}
+\label{kn:transgression}
+
+上の選択に対し、旧 Jacobian 代数 $A$ 内で
+$a=x_0-x_1$ とおくと $ay=0$、一方 $xy\ne0$ である。
+実際、$D_i=x_i y_i/5$ 基底で $xy=57D_0+57D_1+93D_2$。
+\[
+ L_x^{(2)}=\ker\{e_1A_2e_0\xrightarrow{x\cdot-}e_0A_3e_0\}
+\]
+は五次元である。写像は次元十五から十で、$m_x$ の可逆性から全射となる。
+各 $b\in L_x^{(2)}$ は
+\[
+ [a(\rho_X X-Y\rho_Y)b]
+ \in e_0H^{-1}(\mathcal P^{\otimes_A2})_6e_0
+\]
+という独立なクラスを与える。その一つは
+$b=\sum C_{jk}y_jz_k$、
+\[
+ C=\begin{pmatrix}
+ 26&381&0&288&0&432\\
+ -18&-153&0&-144&0&-216\\
+ 8&-132&0&-96&0&-144
+ \end{pmatrix}
+\]
+である。五本の核ベクトルを列に持つ行列を $G$、旧 $YZ$ 関係を $R$、
+$yZ$ の六次元空間を $Y_z$ とすると、証明書には
+\[
+ \beta R=0,\qquad\beta Y_z=0,\qquad\beta G=I_5
+\]
+を満たす有理 $5\times18$ 行列 $\beta$ を収録する。
+これにより旧商と $yA$ を同時に消す独立な検出汎関数が得られる。
+
+元の拡大の cobar 微分を $d_0+\delta$ と書く。
+$d_0$ は平方零退化の微分、$\delta$ は新生成元数を二増す部分である。
+旧 Ginzburg dga 内で $d_0u=ay,d_0v=xb$ を満たす元 $u,v$ を選ぶと
+\[
+ \widetilde\Xi=a(\rho_X X-Y\rho_Y)b-uZXb+aYZv
+\]
+は $d_0$ サイクルである。最初の追加微分は
+\begin{equation}\label{kn:first-differential}
+ [\widetilde\Xi]\longmapsto
+ [-\delta(u)ZXb+aYZ\delta(v)]
+ \in e_0H^0(\mathcal P^{\otimes_A4})_6e_0
+\end{equation}
+である。$u$ の重みは二、$v$ の重みは三であり、
+$\delta(u)$ は $XY$ のスカラー倍、$\delta(v)$ は旧矢一本と新矢二本を含む。
+異なる $u,v$ の選択との差は旧負次数のサイクルで、旧正則性により境界となる。
+$d_0\delta+\delta d_0=0$ を用いると像の差も境界なので、式は選択に依存しない。
+
+この五次元部分空間上での写像の rank は未決定である。
+退化の五つのクラスをそのまま元の負コホモロジーと見なしてはいけない。
+最初の微分の核を求め、残ったクラスについて必要な後続微分を調べることが、
+元の $(4,4,7)$ 候補を判定する具体的な次段階である。
+
+\subsection{低重みでの非零クラスを持つ対照例}
+
+$x=y=(2,3,5)$、同じ $z$ とすると、両選択が入射三次曲線上にあるので元の拡大も非正則である。
+それでも $xy=95D_0+95D_1+155D_2\ne0$ なので一因子複体は全重みで純粋である。
+$a=x_0-x_1$、$b=351y_0-196y_1-95y_2$ とすると $ay=xb=0$。
+後者は
+\[
+ \begin{pmatrix}10&15&6\\10&15&6\\9&4&25\end{pmatrix}
+ \begin{pmatrix}351\\-196\\-95\end{pmatrix}=0
+\]
+から確認できる。従って二因子 Tor の重み五、始終点 $0\to2$ に非零クラスを得る。
+検出汎関数として $\alpha=(1,0,0)$、$\beta=(3,-2,0)/1445$ を取り、
+$\alpha(a)=\beta(b)=1$、$\beta(y)=0$ を使える。
+これは一因子純性と二因子障害が共存する完全に明示的な例である。
+
+\section{再利用する判定原則}
+\label{kn:principles}
+
+\begin{enumerate}
+\item Hilbert 関数の一致を全次数正則性へ外挿しない。有限重み消滅は、
+対応する有限複体の完全性、または圧縮線形分解の全射性として記録する。
+\item 二次性を証明するには有限模型の二次閉包を調べる。
+次数三が所定の socle、次数四が零なら全次数の二次性が従うが、Koszul 性は別問題である。
+\item 非零コホモロジーを証明するには、サイクルと境界を消す汎関数の組を優先する。
+この組は有限次元 rank の全計算より小さく、標数零で直接検証できる。
+\item 特殊 fiber の非正則性から一般 fiber の非正則性を推論しない。
+固定重みの負コホモロジー次元は上半連続であり、稠密開集合での非消滅なら
+全 fiber に延長できるが、向きを逆にはできない。
+\item 平方零退化では新生成元数ごとに複体が分解する。
+元の拡大では追加微分がその分解をつなぐので、退化の非 Koszul 性だけでは
+元の非正則性を結論できない。
+\end{enumerate}
+
+\section{曲線による構成で最初に検査すべき変異}
+\label{kn:first-mutation}
+
+曲面上の graded 曲線から正則 potential を構成する場合、交点数だけでなく
+積写像と変異後の次数集中を制御する必要がある。この点は最初の変異ですでに現れる。
+proper dg 圏に一次元 spherical collection $S_0,S_1,S_2$ があり、
+三つの前向き Hom が次数零に集中すると仮定する。その次元を
+\[
+ \dim\Hom(S_0,S_1)=a,\quad
+ \dim\Hom(S_1,S_2)=b,\quad
+ \dim\Hom(S_0,S_2)=h
+\]
+とし、合成写像を
+\[
+ \mu:\Hom(S_0,S_1)\otimes\Hom(S_1,S_2)\longrightarrow\Hom(S_0,S_2)
+\]
+とする。$K=T_{S_1}(S_2)[-1]$ とおく。
+
+\begin{proposition}\label{kn:mutation-defect}
+$\Hom^0(S_0,K)=\ker\mu$、$\Hom^1(S_0,K)=\coker\mu$ であり、
+他の次数の Hom は零である。従ってこの変異における次数零への集中は
+$\mu$ の全射性と同値である。
+
+さらに、対象が埋め込まれた graded 曲線 $L_i$ で表され、球面 twist が Dehn twist
+$\tau_{L_1}$ で表され、ここで扱う対の全 Floer 次元が最小幾何交点数に一致するとする。
+$c=ab-h\ge0$、$\delta=\dim\coker\mu$ なら
+\[
+ i(L_0,\tau_{L_1}(L_2))=c+2\delta.
+\]
+\end{proposition}
+\begin{proof}
+shift した twist triangle は
+\[
+ K\longrightarrow\Hom(S_1,S_2)\otimes S_1
+ \longrightarrow S_2\longrightarrow K[1]
+\]
+である。$\Hom(S_0,-)$ を適用し、三つの Hom の次数集中を用いると
+\[
+ 0\longrightarrow\Hom^0(S_0,K)\longrightarrow k^{ab}
+ \xrightarrow{\mu}k^h\longrightarrow\Hom^1(S_0,K)\longrightarrow0
+\]
+を得る。他の次数の消滅も同じ長完全列から従う。二つの非零成分の次元の和は
+$ab+h-2\operatorname{rank}\mu=ab-h+2\delta$ であり、追加の幾何的仮定により
+これが表示した交点数となる。
+\end{proof}
+
+$\mu$ が全射なら、$R=\ker\mu$ は $c$ 次元で、directed algebra は
+\[
+ \Lambda=k(0\xrightarrow{a}1\xrightarrow{b}2)/(R)
+\]
+となる。$R$ の基底 $r_1,\ldots,r_c$ から relation potential
+$W=\sum r_\ell z_\ell$ を作れる。目標が $(3,4,6)$ なら、合成写像は
+$6\times12$ 行列であり、rank 六が必要となる。
+
+この検査だけで全次数正則性を得るわけではない。球面 helix による構成定理
+\cite[Theorem 5]{OU}を適用するには、全 helix の acyclicity が必要である。
+一次元、周期三の場合の再帰
+\[
+ S_{i-3}=T_{S_{i-2}}T_{S_{i-1}}(S_i)[-2]
+\]
+を通して、順序付きの全対象対の Hom の次数と積を保つ必要がある。
+したがって次の構成を提案する際は、曲線の配置、整数 grading、proper 性、
+この最初の全射性、および全反復への継承機構を別々に明記する。

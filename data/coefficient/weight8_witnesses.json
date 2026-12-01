@@ -1,0 +1,1392 @@
+{
+  "status": "PASS",
+  "prime": 1009,
+  "claim": "No uniform finite-weight regularity test can use a cutoff below8 for either344or444.",
+  "scope": "Does not settle openness or existence of a larger uniform cutoff.",
+  "cases": [
+    {
+      "dimensions": [
+        3,
+        4,
+        4
+      ],
+      "terms_one_based": [
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            2,
+            1
+          ],
+          -1
+        ],
+        [
+          [
+            1,
+            4,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            1,
+            2
+          ],
+          -1
+        ],
+        [
+          [
+            2,
+            3,
+            3
+          ],
+          -2
+        ],
+        [
+          [
+            2,
+            3,
+            4
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            4,
+            1
+          ],
+          -1
+        ],
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            3,
+            2,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            3,
+            4,
+            2
+          ],
+          -1
+        ],
+        [
+          [
+            3,
+            3,
+            4
+          ],
+          1
+        ]
+      ],
+      "negative_vanishing_through_weight": 7,
+      "linear_resolution_certificates": [
+        {
+          "simple": 0,
+          "through_internal_weight": 7,
+          "linear_resolution": [
+            {
+              "homological_degree": 1,
+              "vertex": 2,
+              "betti": 4,
+              "coefficient_shape": [
+                4,
+                4
+              ],
+              "coefficient_rank": 4,
+              "linear_map_shape": [
+                3,
+                16
+              ],
+              "linear_map_rank": 3,
+              "next_betti": 13,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                1,
+                16
+              ],
+              "pairing_map_rank": 1
+            },
+            {
+              "homological_degree": 2,
+              "vertex": 1,
+              "betti": 13,
+              "coefficient_shape": [
+                16,
+                13
+              ],
+              "coefficient_rank": 13,
+              "linear_map_shape": [
+                16,
+                39
+              ],
+              "linear_map_rank": 15,
+              "next_betti": 24,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                4,
+                52
+              ],
+              "pairing_map_rank": 4,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 3,
+              "vertex": 0,
+              "betti": 24,
+              "coefficient_shape": [
+                39,
+                24
+              ],
+              "coefficient_rank": 24,
+              "linear_map_shape": [
+                52,
+                96
+              ],
+              "linear_map_rank": 48,
+              "next_betti": 48,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                13,
+                72
+              ],
+              "pairing_map_rank": 13,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 4,
+              "vertex": 2,
+              "betti": 48,
+              "coefficient_shape": [
+                96,
+                48
+              ],
+              "coefficient_rank": 48,
+              "linear_map_shape": [
+                72,
+                192
+              ],
+              "linear_map_rank": 59,
+              "next_betti": 133,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                24,
+                192
+              ],
+              "pairing_map_rank": 24,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 5,
+              "vertex": 1,
+              "betti": 133,
+              "coefficient_shape": [
+                192,
+                133
+              ],
+              "coefficient_rank": 133,
+              "linear_map_shape": [
+                192,
+                399
+              ],
+              "linear_map_rank": 168,
+              "next_betti": 231,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                48,
+                532
+              ],
+              "pairing_map_rank": 48,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 6,
+              "vertex": 0,
+              "betti": 231,
+              "coefficient_shape": [
+                399,
+                231
+              ],
+              "coefficient_rank": 231,
+              "linear_map_shape": [
+                532,
+                924
+              ],
+              "linear_map_rank": 484,
+              "next_betti": 440,
+              "linear_kernel_product_zero": false,
+              "terminal_kernel_defined_without_basis": true,
+              "exact_at_previous_internal_n_plus_1": true
+            },
+            {
+              "homological_degree": 7,
+              "vertex": 2,
+              "betti": 440,
+              "coefficient_shape": [
+                924,
+                440
+              ],
+              "coefficient_rank": 440,
+              "basis_not_materialized": true,
+              "reason": "The coefficient map is the inclusion of ker(L); no higher component is needed at the weight bound."
+            }
+          ]
+        },
+        {
+          "simple": 1,
+          "through_internal_weight": 7,
+          "linear_resolution": [
+            {
+              "homological_degree": 1,
+              "vertex": 0,
+              "betti": 3,
+              "coefficient_shape": [
+                3,
+                3
+              ],
+              "coefficient_rank": 3,
+              "linear_map_shape": [
+                4,
+                12
+              ],
+              "linear_map_rank": 4,
+              "next_betti": 8,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                1,
+                9
+              ],
+              "pairing_map_rank": 1
+            },
+            {
+              "homological_degree": 2,
+              "vertex": 2,
+              "betti": 8,
+              "coefficient_shape": [
+                12,
+                8
+              ],
+              "coefficient_rank": 8,
+              "linear_map_shape": [
+                9,
+                32
+              ],
+              "linear_map_rank": 8,
+              "next_betti": 24,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                3,
+                32
+              ],
+              "pairing_map_rank": 3,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 3,
+              "vertex": 1,
+              "betti": 24,
+              "coefficient_shape": [
+                32,
+                24
+              ],
+              "coefficient_rank": 24,
+              "linear_map_shape": [
+                32,
+                72
+              ],
+              "linear_map_rank": 29,
+              "next_betti": 43,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                8,
+                96
+              ],
+              "pairing_map_rank": 8,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 4,
+              "vertex": 0,
+              "betti": 43,
+              "coefficient_shape": [
+                72,
+                43
+              ],
+              "coefficient_rank": 43,
+              "linear_map_shape": [
+                96,
+                172
+              ],
+              "linear_map_rank": 88,
+              "next_betti": 84,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                24,
+                129
+              ],
+              "pairing_map_rank": 24,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 5,
+              "vertex": 2,
+              "betti": 84,
+              "coefficient_shape": [
+                172,
+                84
+              ],
+              "coefficient_rank": 84,
+              "linear_map_shape": [
+                129,
+                336
+              ],
+              "linear_map_rank": 105,
+              "next_betti": 231,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                43,
+                336
+              ],
+              "pairing_map_rank": 43,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 6,
+              "vertex": 1,
+              "betti": 231,
+              "coefficient_shape": [
+                336,
+                231
+              ],
+              "coefficient_rank": 231,
+              "linear_map_shape": [
+                336,
+                693
+              ],
+              "linear_map_rank": 293,
+              "next_betti": 400,
+              "linear_kernel_product_zero": false,
+              "terminal_kernel_defined_without_basis": true,
+              "exact_at_previous_internal_n_plus_1": true
+            },
+            {
+              "homological_degree": 7,
+              "vertex": 0,
+              "betti": 400,
+              "coefficient_shape": [
+                693,
+                400
+              ],
+              "coefficient_rank": 400,
+              "basis_not_materialized": true,
+              "reason": "The coefficient map is the inclusion of ker(L); no higher component is needed at the weight bound."
+            }
+          ]
+        },
+        {
+          "simple": 2,
+          "through_internal_weight": 7,
+          "linear_resolution": [
+            {
+              "homological_degree": 1,
+              "vertex": 1,
+              "betti": 4,
+              "coefficient_shape": [
+                4,
+                4
+              ],
+              "coefficient_rank": 4,
+              "linear_map_shape": [
+                4,
+                12
+              ],
+              "linear_map_rank": 4,
+              "next_betti": 8,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                1,
+                16
+              ],
+              "pairing_map_rank": 1
+            },
+            {
+              "homological_degree": 2,
+              "vertex": 0,
+              "betti": 8,
+              "coefficient_shape": [
+                12,
+                8
+              ],
+              "coefficient_rank": 8,
+              "linear_map_shape": [
+                16,
+                32
+              ],
+              "linear_map_rank": 15,
+              "next_betti": 17,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                4,
+                24
+              ],
+              "pairing_map_rank": 4,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 3,
+              "vertex": 2,
+              "betti": 17,
+              "coefficient_shape": [
+                32,
+                17
+              ],
+              "coefficient_rank": 17,
+              "linear_map_shape": [
+                24,
+                68
+              ],
+              "linear_map_rank": 20,
+              "next_betti": 48,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                8,
+                68
+              ],
+              "pairing_map_rank": 8,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 4,
+              "vertex": 1,
+              "betti": 48,
+              "coefficient_shape": [
+                68,
+                48
+              ],
+              "coefficient_rank": 48,
+              "linear_map_shape": [
+                68,
+                144
+              ],
+              "linear_map_rank": 60,
+              "next_betti": 84,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                17,
+                192
+              ],
+              "pairing_map_rank": 17,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 5,
+              "vertex": 0,
+              "betti": 84,
+              "coefficient_shape": [
+                144,
+                84
+              ],
+              "coefficient_rank": 84,
+              "linear_map_shape": [
+                192,
+                336
+              ],
+              "linear_map_rank": 175,
+              "next_betti": 161,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                48,
+                252
+              ],
+              "pairing_map_rank": 48,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 6,
+              "vertex": 2,
+              "betti": 161,
+              "coefficient_shape": [
+                336,
+                161
+              ],
+              "coefficient_rank": 161,
+              "linear_map_shape": [
+                252,
+                644
+              ],
+              "linear_map_rank": 204,
+              "next_betti": 440,
+              "linear_kernel_product_zero": false,
+              "terminal_kernel_defined_without_basis": true,
+              "exact_at_previous_internal_n_plus_1": true
+            },
+            {
+              "homological_degree": 7,
+              "vertex": 1,
+              "betti": 440,
+              "coefficient_shape": [
+                644,
+                440
+              ],
+              "coefficient_rank": 440,
+              "basis_not_materialized": true,
+              "reason": "The coefficient map is the inclusion of ker(L); no higher component is needed at the weight bound."
+            }
+          ]
+        }
+      ],
+      "actual_hilbert_over_Q": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          8,
+          13,
+          8
+        ],
+        [
+          24,
+          24,
+          17
+        ],
+        [
+          43,
+          48,
+          48
+        ],
+        [
+          84,
+          133,
+          84
+        ],
+        [
+          231,
+          231,
+          161
+        ],
+        [
+          400,
+          440,
+          440
+        ],
+        [
+          760,
+          1200,
+          764
+        ]
+      ],
+      "regularity_required_hilbert": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          8,
+          13,
+          8
+        ],
+        [
+          24,
+          24,
+          17
+        ],
+        [
+          43,
+          48,
+          48
+        ],
+        [
+          84,
+          133,
+          84
+        ],
+        [
+          231,
+          231,
+          161
+        ],
+        [
+          400,
+          440,
+          440
+        ],
+        [
+          760,
+          1200,
+          760
+        ]
+      ],
+      "first_nonzero_negative_weight": 8,
+      "status": "PASS"
+    },
+    {
+      "dimensions": [
+        4,
+        4,
+        4
+      ],
+      "terms_one_based": [
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            2,
+            1
+          ],
+          -1
+        ],
+        [
+          [
+            1,
+            4,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            1,
+            2
+          ],
+          -1
+        ],
+        [
+          [
+            2,
+            3,
+            3
+          ],
+          -2
+        ],
+        [
+          [
+            2,
+            3,
+            4
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            4,
+            1
+          ],
+          -1
+        ],
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            3,
+            2,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            3,
+            4,
+            2
+          ],
+          -1
+        ],
+        [
+          [
+            3,
+            3,
+            4
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            1,
+            3
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            2,
+            3
+          ],
+          -1
+        ]
+      ],
+      "negative_vanishing_through_weight": 7,
+      "linear_resolution_certificates": [
+        {
+          "simple": 0,
+          "through_internal_weight": 7,
+          "linear_resolution": [
+            {
+              "homological_degree": 1,
+              "vertex": 2,
+              "betti": 4,
+              "coefficient_shape": [
+                4,
+                4
+              ],
+              "coefficient_rank": 4,
+              "linear_map_shape": [
+                4,
+                16
+              ],
+              "linear_map_rank": 4,
+              "next_betti": 12,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                1,
+                16
+              ],
+              "pairing_map_rank": 1
+            },
+            {
+              "homological_degree": 2,
+              "vertex": 1,
+              "betti": 12,
+              "coefficient_shape": [
+                16,
+                12
+              ],
+              "coefficient_rank": 12,
+              "linear_map_shape": [
+                16,
+                48
+              ],
+              "linear_map_rank": 15,
+              "next_betti": 33,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                4,
+                48
+              ],
+              "pairing_map_rank": 4,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 3,
+              "vertex": 0,
+              "betti": 33,
+              "coefficient_shape": [
+                48,
+                33
+              ],
+              "coefficient_rank": 33,
+              "linear_map_shape": [
+                48,
+                132
+              ],
+              "linear_map_rank": 44,
+              "next_betti": 88,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                12,
+                132
+              ],
+              "pairing_map_rank": 12,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 4,
+              "vertex": 2,
+              "betti": 88,
+              "coefficient_shape": [
+                132,
+                88
+              ],
+              "coefficient_rank": 88,
+              "linear_map_shape": [
+                132,
+                352
+              ],
+              "linear_map_rank": 120,
+              "next_betti": 232,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                33,
+                352
+              ],
+              "pairing_map_rank": 33,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 5,
+              "vertex": 1,
+              "betti": 232,
+              "coefficient_shape": [
+                352,
+                232
+              ],
+              "coefficient_rank": 232,
+              "linear_map_shape": [
+                352,
+                928
+              ],
+              "linear_map_rank": 319,
+              "next_betti": 609,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                88,
+                928
+              ],
+              "pairing_map_rank": 88,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 6,
+              "vertex": 0,
+              "betti": 609,
+              "coefficient_shape": [
+                928,
+                609
+              ],
+              "coefficient_rank": 609,
+              "linear_map_shape": [
+                928,
+                2436
+              ],
+              "linear_map_rank": 840,
+              "next_betti": 1596,
+              "linear_kernel_product_zero": false,
+              "terminal_kernel_defined_without_basis": true,
+              "exact_at_previous_internal_n_plus_1": true
+            },
+            {
+              "homological_degree": 7,
+              "vertex": 2,
+              "betti": 1596,
+              "coefficient_shape": [
+                2436,
+                1596
+              ],
+              "coefficient_rank": 1596,
+              "basis_not_materialized": true,
+              "reason": "The coefficient map is the inclusion of ker(L); no higher component is needed at the weight bound."
+            }
+          ]
+        },
+        {
+          "simple": 1,
+          "through_internal_weight": 7,
+          "linear_resolution": [
+            {
+              "homological_degree": 1,
+              "vertex": 0,
+              "betti": 4,
+              "coefficient_shape": [
+                4,
+                4
+              ],
+              "coefficient_rank": 4,
+              "linear_map_shape": [
+                4,
+                16
+              ],
+              "linear_map_rank": 4,
+              "next_betti": 12,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                1,
+                16
+              ],
+              "pairing_map_rank": 1
+            },
+            {
+              "homological_degree": 2,
+              "vertex": 2,
+              "betti": 12,
+              "coefficient_shape": [
+                16,
+                12
+              ],
+              "coefficient_rank": 12,
+              "linear_map_shape": [
+                16,
+                48
+              ],
+              "linear_map_rank": 15,
+              "next_betti": 33,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                4,
+                48
+              ],
+              "pairing_map_rank": 4,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 3,
+              "vertex": 1,
+              "betti": 33,
+              "coefficient_shape": [
+                48,
+                33
+              ],
+              "coefficient_rank": 33,
+              "linear_map_shape": [
+                48,
+                132
+              ],
+              "linear_map_rank": 44,
+              "next_betti": 88,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                12,
+                132
+              ],
+              "pairing_map_rank": 12,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 4,
+              "vertex": 0,
+              "betti": 88,
+              "coefficient_shape": [
+                132,
+                88
+              ],
+              "coefficient_rank": 88,
+              "linear_map_shape": [
+                132,
+                352
+              ],
+              "linear_map_rank": 120,
+              "next_betti": 232,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                33,
+                352
+              ],
+              "pairing_map_rank": 33,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 5,
+              "vertex": 2,
+              "betti": 232,
+              "coefficient_shape": [
+                352,
+                232
+              ],
+              "coefficient_rank": 232,
+              "linear_map_shape": [
+                352,
+                928
+              ],
+              "linear_map_rank": 319,
+              "next_betti": 609,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                88,
+                928
+              ],
+              "pairing_map_rank": 88,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 6,
+              "vertex": 1,
+              "betti": 609,
+              "coefficient_shape": [
+                928,
+                609
+              ],
+              "coefficient_rank": 609,
+              "linear_map_shape": [
+                928,
+                2436
+              ],
+              "linear_map_rank": 840,
+              "next_betti": 1596,
+              "linear_kernel_product_zero": false,
+              "terminal_kernel_defined_without_basis": true,
+              "exact_at_previous_internal_n_plus_1": true
+            },
+            {
+              "homological_degree": 7,
+              "vertex": 0,
+              "betti": 1596,
+              "coefficient_shape": [
+                2436,
+                1596
+              ],
+              "coefficient_rank": 1596,
+              "basis_not_materialized": true,
+              "reason": "The coefficient map is the inclusion of ker(L); no higher component is needed at the weight bound."
+            }
+          ]
+        },
+        {
+          "simple": 2,
+          "through_internal_weight": 7,
+          "linear_resolution": [
+            {
+              "homological_degree": 1,
+              "vertex": 1,
+              "betti": 4,
+              "coefficient_shape": [
+                4,
+                4
+              ],
+              "coefficient_rank": 4,
+              "linear_map_shape": [
+                4,
+                16
+              ],
+              "linear_map_rank": 4,
+              "next_betti": 12,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                1,
+                16
+              ],
+              "pairing_map_rank": 1
+            },
+            {
+              "homological_degree": 2,
+              "vertex": 0,
+              "betti": 12,
+              "coefficient_shape": [
+                16,
+                12
+              ],
+              "coefficient_rank": 12,
+              "linear_map_shape": [
+                16,
+                48
+              ],
+              "linear_map_rank": 15,
+              "next_betti": 33,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                4,
+                48
+              ],
+              "pairing_map_rank": 4,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 3,
+              "vertex": 2,
+              "betti": 33,
+              "coefficient_shape": [
+                48,
+                33
+              ],
+              "coefficient_rank": 33,
+              "linear_map_shape": [
+                48,
+                132
+              ],
+              "linear_map_rank": 44,
+              "next_betti": 88,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                12,
+                132
+              ],
+              "pairing_map_rank": 12,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 4,
+              "vertex": 1,
+              "betti": 88,
+              "coefficient_shape": [
+                132,
+                88
+              ],
+              "coefficient_rank": 88,
+              "linear_map_shape": [
+                132,
+                352
+              ],
+              "linear_map_rank": 120,
+              "next_betti": 232,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                33,
+                352
+              ],
+              "pairing_map_rank": 33,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 5,
+              "vertex": 0,
+              "betti": 232,
+              "coefficient_shape": [
+                352,
+                232
+              ],
+              "coefficient_rank": 232,
+              "linear_map_shape": [
+                352,
+                928
+              ],
+              "linear_map_rank": 319,
+              "next_betti": 609,
+              "linear_kernel_product_zero": true,
+              "terminal_kernel_defined_without_basis": false,
+              "pairing_map_shape": [
+                88,
+                928
+              ],
+              "pairing_map_rank": 88,
+              "exact_at_previous_internal_n_plus_1": true,
+              "exact_at_previous_internal_n_plus_2": true
+            },
+            {
+              "homological_degree": 6,
+              "vertex": 2,
+              "betti": 609,
+              "coefficient_shape": [
+                928,
+                609
+              ],
+              "coefficient_rank": 609,
+              "linear_map_shape": [
+                928,
+                2436
+              ],
+              "linear_map_rank": 840,
+              "next_betti": 1596,
+              "linear_kernel_product_zero": false,
+              "terminal_kernel_defined_without_basis": true,
+              "exact_at_previous_internal_n_plus_1": true
+            },
+            {
+              "homological_degree": 7,
+              "vertex": 1,
+              "betti": 1596,
+              "coefficient_shape": [
+                2436,
+                1596
+              ],
+              "coefficient_rank": 1596,
+              "basis_not_materialized": true,
+              "reason": "The coefficient map is the inclusion of ker(L); no higher component is needed at the weight bound."
+            }
+          ]
+        }
+      ],
+      "actual_hilbert_over_Q": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          33,
+          33,
+          33
+        ],
+        [
+          88,
+          88,
+          88
+        ],
+        [
+          232,
+          232,
+          232
+        ],
+        [
+          609,
+          609,
+          609
+        ],
+        [
+          1596,
+          1596,
+          1596
+        ],
+        [
+          4184,
+          4180,
+          4180
+        ]
+      ],
+      "regularity_required_hilbert": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          33,
+          33,
+          33
+        ],
+        [
+          88,
+          88,
+          88
+        ],
+        [
+          232,
+          232,
+          232
+        ],
+        [
+          609,
+          609,
+          609
+        ],
+        [
+          1596,
+          1596,
+          1596
+        ],
+        [
+          4180,
+          4180,
+          4180
+        ]
+      ],
+      "first_nonzero_negative_weight": 8,
+      "status": "PASS"
+    }
+  ]
+}

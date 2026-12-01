@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "prime": 1000003,
+  "negative_controls": [
+    {
+      "name": "universal_334",
+      "type": [
+        3,
+        3,
+        4
+      ],
+      "simple": 2,
+      "first_nonlinear_internal_weight": 5,
+      "image_rank": 42,
+      "kernel_dimension": 43,
+      "defect": 1,
+      "status": "KNOWN_DEFECT_DETECTED"
+    },
+    {
+      "name": "binary_multiplication_346",
+      "type": [
+        3,
+        4,
+        6
+      ],
+      "simple": 0,
+      "first_nonlinear_internal_weight": 4,
+      "image_rank": 72,
+      "kernel_dimension": 78,
+      "defect": 6,
+      "status": "KNOWN_DEFECT_DETECTED"
+    }
+  ],
+  "scope": "Checks the verifier against known defects; this alone does not lift nonvanishing from finite characteristic."
+}

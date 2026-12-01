@@ -1,0 +1,645 @@
+% !TeX root = ../regular-locus.tex
+\section{有限 Frobenius 代数による正則性の記述}
+\label{kz:foundation}
+
+本節では、無限次元の微分次数付き代数の消滅問題を、有限次元の積表の
+Koszul 性として記述する。この帰着は有限回の計算による判定を意味しない。
+有限次元模型を得ることと、その単純加群の分解を全次数で制御することを
+分けるのが、係数空間の研究の出発点である。
+
+積表と bar 複体の同定は標数零の任意の基礎体上で成り立つ。
+係数空間の幾何を述べるときは $k$ を代数閉体とし、可算交叉について述べる箇所では
+さらに非可算とする。$S=ke_0\oplus ke_1\oplus ke_2$ とし、
+通常矢印の空間を
+\[
+ X:0\longrightarrow1,\qquad Y:1\longrightarrow2,\qquad
+ Z:2\longrightarrow0,\qquad(\dim X,\dim Y,\dim Z)=(a,b,c)
+\]
+と書く。道は移動順に左から右へ掛ける。$V=X\oplus Y\oplus Z$ とし、
+両側加群双対 $V^\vee$ は向きを反転する。ポテンシャル
+$W=\sum T_{ijk}x_i y_j z_k$ の Ginzburg dga $\Gamma_W$ は、
+通常矢印 $u$、逆矢印 $u^*$、頂点ループ $t_i$ を持ち、それぞれの
+コホモロジー次数は $0,-1,-2$、内部重みは $1,2,3$ である。微分は
+\[
+ d(u)=0,\quad d(u^*)=\partial_uW,\quad
+ d(t_i)=\sum_{s(u)=i}uu^*-\sum_{t(u)=i}u^*u.
+\]
+ここでは $\Gamma_W$ を内部重みに関する直和を持つ非完備な tensor dga とする。
+本稿で正則性とは $H^{<0}(\Gamma_W)=0$ のみを意味する。
+内部次数 $q$ を付した $\operatorname{Ext}^{p,q}$ は、最小分解の第 $p$ 項の
+生成元の次数が $q$ である成分を表す。
+
+\subsection{積表と bar--Ginzburg 比較}
+
+\begin{definition}\label{kz:finite-model}
+次数付き $S$ 代数 $E_W$ の斉次成分を
+\[
+ (E_W)_0=S,\quad(E_W)_1=V^\vee,\quad(E_W)_2=V,
+ \quad(E_W)_3=\bigoplus_i k\tau_i,\quad(E_W)_{\ge4}=0
+\]
+とする。次数一の積は
+\[
+ y_j^\vee x_i^\vee=\sum_kT_{ijk}z_k,\quad
+ z_k^\vee y_j^\vee=\sum_iT_{ijk}x_i,\quad
+ x_i^\vee z_k^\vee=\sum_jT_{ijk}y_j.
+\]
+通常矢印 $u:i\to j$ と、$u$ が属する矢印空間の双対元 $f$ について
+$uf=f(u)\tau_i$、$fu=f(u)\tau_j$ と定める。
+単位元とこれらの式から指定されない正次数の積は零とする。
+\end{definition}
+
+\begin{theorem}\label{kz:equivalence}
+任意の $W$ に対し $E_W$ は次元 $6+2(a+b+c)$ の対称 Frobenius 代数である。
+内部次数を $q$、bar 次数を $p$ とすると、頂点の双対化に伴う対応の下で
+\begin{equation}\label{kz:bar-identity}
+ H^{p-q}(\Gamma_W)_q\simeq\operatorname{Ext}_{E_W}^{p,q}(S,S).
+\end{equation}
+$S_i=e_iE_W/e_i(E_W)_{>0}$ を右単純加群とする規約では、左辺の $i\to j$
+corner が $\operatorname{Ext}_{E_W}^{p,q}(S_j,S_i)$ に対応する。
+特に $W$ が Ginzburg 正則であることと $E_W$ が Koszul であることは同値である。
+\end{theorem}
+
+\begin{proof}
+正次数の三元の積で結合律を確認する。総次数三の場合、唯一非自明な条件は
+三つの次数一元についての条件であり、両辺とも $T_{ijk}\tau_l$ となる。
+総次数四以上では両辺が零である。したがって積は結合的である。
+$\operatorname{tr}(\tau_i)=1$、他の斉次成分では零、と定めると
+$\operatorname{tr}(ab)=\operatorname{tr}(ba)$ である。次数零と三、
+次数一と二の評価ペアリングがともに完全なので Frobenius 性を得る。
+この議論には flattening の単射性は不要である。
+
+正規化 bar 分解の双対を取り、$(E_W)_n$ の双対に総次数 $1-n$ と重み $n$
+を与える。得られる tensor dga の生成元は、重み一で次数零、重み二で
+次数 $-1$、重み三で次数 $-2$ にある。符号の規約を明示すると、
+積 $(E_W)_s\otimes_S(E_W)_r\to(E_W)_{r+s}$ の双対を語順を反転して
+$\Delta^{\mathrm{rev}}_{r,s}$ と書き、
+$\Delta^{\mathrm{rev}}_{r,s}(\xi)=\sum\xi_r\otimes\xi_s$ に対して
+\[
+ d\xi=\sum_{r+s=n}(-1)^{r-1}\sum\xi_r\xi_s,
+ \qquad \xi\in(E_W)_n^\vee
+\]
+とする。これは bar 次数と内部次数の再次数付けに伴う通常の符号である。
+重み二ではこの式が巡回微分 $\partial_uW$ となる。
+重み三では $(r,s)=(1,2),(2,1)$ の符号が反対になり、評価積の双対は
+各頂点で出る矢印の $uu^*$ と入る矢印の $-u^*u$ の和になる。
+従ってこの tensor dga は表示した $\Gamma_W$ そのものである。
+bar 次数 $p$ の内部次数 $q$ の項の総次数は $p-q$ であるから
+\eqref{kz:bar-identity} が従う。固定重みではすべて有限次元であり、
+この比較には無限積による totalization は現れない。
+正規化 bar 複体では $p\le q$ なので、Koszul 性を定義する Ext の対角集中が、
+正確に $H^{<0}$ の消滅となる。
+\end{proof}
+
+\begin{remark}[完備化と次数の区別]
+内部重み完備化は各コホモロジー次数で
+$\widehat\Gamma_W^d=\prod_{q\ge0}(\Gamma_W^d)_q$ となる。
+微分が重みを保存するため
+$H^d(\widehat\Gamma_W)=\prod_q H^d(\Gamma_W)_q$ であり、
+この斉次の場合の負コホモロジー消滅は非完備版と同値である。
+これは両 dga 自体を同一視する主張ではない。
+また式\eqref{kz:bar-identity}の $q$ と $p-q$ は異なる次数であり、
+内部重みでの障害の遅延からコホモロジー次数での遅延を結論してはならない。
+\end{remark}
+
+この模型の位置付けを明確にしておく。$Z^\vee\to X\otimes Y$ が単射で、
+その像を $R$ とすると、cut 代数
+\[
+ \Lambda=T_S(X\oplus Y)/(R)
+\]
+には長さ三の道がない。二次関係を行簡約すると leading word 間の overlap
+がなく、$\Lambda$ は Koszul である。$R\ne0$ なら大域次元は二となる。
+$D_3B$ を $(D_3B)_j=(B_{3-j})^\vee$ と定めれば、積表から
+\begin{equation}\label{kz:zigzag}
+ E_W\simeq\Lambda^!\ltimes D_3(\Lambda^!)
+\end{equation}
+を得る。右辺は Grant の三次高次 zigzag 代数であり、この次元では符号 twist
+は自明である\cite[Definitions 2.3, 2.5]{GrantZigzag}。
+高次 preprojective 代数の二次双対と自明拡大の比較は
+Grant--Iyama\cite[Theorem 5.2]{GrantIyama}、dg Koszul 双対と
+Calabi--Yau completion の一般的な対応は
+Han--Liu--Wang\cite[Theorem 6]{HanLiuWang}に属する。
+式\eqref{kz:bar-identity} は、この対応を三角テンソルに対して符号と内部重みを
+含めて具体化したものであり、新たな一般双対性を主張するものではない。
+なお Grant--Iyama の定理で通常の二次双対と自明拡大の間に得られるのは、
+一般には自然な準同型である。その全射性には最高次数と両側 socle の一致、
+同型性にはさらに自明拡大の二次性が必要である。
+ここで全 $W$ に対して用いるのは導来的な bar 比較であり、
+$E_W$ が二次でない場合に通常の二次双対と同一視しているわけではない。
+
+\subsection{二次性を測る三つの自己準同型環}
+
+三つの flattening が単射のとき $W$ を concise と呼ぶ。
+この条件は $E_W$ が次数一で生成されることと同値である。
+$W$ を $b$ 個の $a\times c$ 行列と見た Kronecker 表現を $\rho_Y(W)$
+と書き、$\rho_X(W)$、$\rho_Z(W)$ も巡回的に定める。
+
+\begin{proposition}\label{kz:quadratic}
+$a,b,c\ge2$、$W$ は concise とする。次は同値である。
+\begin{enumerate}
+\item $E_W$ は二次代数である。
+\item $\operatorname{End}(\rho_X(W))=\operatorname{End}(\rho_Y(W))
+ =\operatorname{End}(\rho_Z(W))=k$。
+\item すべての頂点 $i$ について $H^{-1}(\Gamma_W)_{3,ii}=0$。
+\end{enumerate}
+対応する巡回添字で、より正確に
+\[
+ \dim H^{-1}(\Gamma_W)_{3,ii}
+ =\dim\operatorname{End}(\rho(W))-1
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$B$ を $E_W$ の二次閉包とする。ある頂点の $(B_3)^\vee$ は
+\[
+ (\operatorname{im}\partial_ZW\otimes Z)
+ \cap(X\otimes\operatorname{im}\partial_XW)
+ \subset X\otimes Y\otimes Z
+\]
+である。conciseness により、左の空間の元は $Z$ 因子への自己準同型、
+右の空間の元は $X$ 因子への自己準同型として一意に書ける。
+両表示の一致は、$Y$ によるすべての行列 slice $A_j$ に対する
+$PA_j=A_jQ$ と同値である。従って $(B_3)^\vee$ の次元は対応する
+Kronecker 自己準同型環の次元である。三頂点で同じ議論が使える。
+
+各成分が一次元なら $B_3=\bigoplus_i k\tau_i$ で、次数一と二の積は
+評価ペアリングとなる。$U:i\to j$ を $B_1$ の矢印空間、
+$f\in U^*\subset B_2$ とすると、結合律は
+\[
+ f(u)\tau_i u'=f(u')u\tau_j
+\]
+を与える。$\dim U\ge2$ なので、任意の $u'\ne0$ に対し
+$f(u)=1,f(u')=0$ となる $u,f$ を取れて $\tau_i u'=0$。
+反対側も同様に零になる。従って $B_4=0$、以降も零であり $B=E_W$ である。
+逆向きは明らかである。
+
+重み三の Ginzburg 複体では、次数 $-1$ の微分の核が上記の intersection
+に一致する。次数 $-2$ の頂点ループの像は、共通のスカラー自己準同型に
+対応する非零の一次元部分空間である。その商を取れば最後の公式が従う。
+\end{proof}
+
+\begin{lemma}\label{kz:schur}
+$m,p,q>0$、$p^2+q^2-mpq<0$ とする。一般の $m$ 本の写像
+$k^p\to k^q$ が定める Kronecker 表現は自己準同型環 $k$ を持つ。
+\end{lemma}
+
+\begin{proof}
+部分表現の次元を $(s,t)$ とし、その weight を $qs-pt$ とする。
+不安定化する対は $s>0$、$t\le qs/p$ を満たす。固定した部分空間の組を
+保つ写像の incidence の像の余次元は少なくとも
+\[
+ f(s,t)=ms(q-t)-s(p-s)-t(q-t)
+\]
+である。$q<mp$ を使うと、許された範囲で
+$\partial f/\partial t=2t-ms-q<0$。
+$0<s<p$ では
+\[
+ f(s,t)\ge f(s,qs/p)
+ =\frac{s}{p}\left(1-\frac{s}{p}\right)(mpq-p^2-q^2)>0.
+\]
+$s=p,t<q$ の場合も $f(p,t)=(q-t)(mp-t)>0$ である。
+Grassmannian の properness と次元ベクトルの有限性により、これらの
+不安定部分表現を持たない非空開集合が得られる。
+そこで非スカラー自己準同型から固有値を引くと、非零の核と像が真部分表現
+となり、ともに weight が負になる。その和は全表現の weight 零に等しいので矛盾する。
+\end{proof}
+
+この一般的 Schur 根の事実は既知である
+\cite[Proposition 6.1(1)]{DerksenMakam}。ここでは必要な安定性を
+入射の次元計算から証明した。
+
+\begin{corollary}\label{kz:generic-quadratic}
+$C=a^2+b^2+c^2-abc\le0$ なら、テンソル空間の非空開集合上で $E_W$ は二次で、
+$\operatorname{Jac}(Q,W)=E_W^!$ である。
+\end{corollary}
+\begin{proof}
+三つの Kronecker Tits 形式は $C-a^2,C-b^2,C-c^2<0$ である。
+補題の三つの非空開集合と concise locus を交わらせる。
+$C\le0$ は $a,b,c\ge3$ と $a<bc,b<ca,c<ab$ を含意するので、
+concise locus も非空であり、命題\ref{kz:quadratic}が適用できる。
+二次双対の関係は巡回微分そのものである。
+\end{proof}
+
+\section{有限判定の位相的な意味とその限界}
+\label{kz:finite-tests}
+
+固定重みの Ginzburg 複体は、テンソル係数を多項式とする有限行列からなる。
+従って、重み $N$ 以下で負コホモロジーが消える点の集合 $U_N$ は Zariski 開である。
+その条件を満たす点が一つあれば $U_N$ は非空であり、全重みで正則な点が
+一つあれば、正則点全体は可算個の非空開集合の交叉となる。
+この可算交叉による記述は既知であり、Bocklandt の genericity の議論
+\cite[Corollary 4.4]{Bocklandt}と Etingof--Ginzburg
+\cite[Lemma 7.1.5]{EtingofGinzburgDelPezzo2007}に現れる。
+後者の Proposition~7.3.1 における開性は形式的変形上の安定性を述べるもので、
+全係数空間の正則 locus が一つの Zariski 開集合になるという主張ではない。
+
+\begin{theorem}\label{kz:constructible-equivalence}
+非可算代数閉体上の有限型 variety $T$ 上の、固定箙の多項式ポテンシャル族について、
+閉点からなる正則 locus が構成可能であること、Zariski 開であること、
+およびある $N$ について正則性が $U_N$ への所属と同値であることは同値である。
+\end{theorem}
+\begin{proof}
+$B_N=T\setminus U_N$ とおくと閉集合の増大列であり、非正則 locus は
+$B=\bigcup_N B_N$ である。$B$ が構成可能なら、その閉包の各既約成分 $Y$ の
+稠密開部分を含む。非可算代数閉体上の既約 variety の非空開部分は、
+可算個の真閉部分集合で覆えない。従ってある $N_Y$ について $Y\subset B_{N_Y}$。
+成分は有限個なので $N$ を十分大きくすれば $B=B_N$。残る含意は直ちに従う。
+\end{proof}
+
+\subsection{Roos 型の代数から得られる固定された三角型}
+
+Koszul locus が一般には構成可能でないこと自体は古くから知られている
+\cite[Chapter 6, Section 6]{PolishchukPositselski2005}。
+Roos は任意に長い線形な初期分解を持つ非 Koszul 二次代数を構成した
+\cite{Roos1993}。McCullough--Seceleanu はその idealization を用いて、
+socle 次数三の可換 Gorenstein 代数にも同じ現象を示した
+\cite[Theorem 5.1]{McCulloughSeceleanu2020}。以下ではこの既知の入力を、
+一つの固定された三角箙上のアフィン直線へ移す。
+
+$\mathbb Q[t]$ 上、次数一元 $u,v,w,x,y,z$ と関係
+\begin{align*}
+ &x^2,xy,y^2,yz,z^2,zu,u^2,uv,v^2,vw,w^2,\\
+ &xz+tzw-uw,\qquad zw+xu+(t-2)uw
+\end{align*}
+で定める可換代数を $R_t$ とする。次数二の基底は
+\[
+ (d_0,\ldots,d_7)=(uw,uy,vx,vy,vz,wx,wy,wz),
+\]
+残る積は $ux=(2-t)d_0-d_7$、$xz=d_0-td_7$ である。
+三次単項式は、単項式関係を使った後には $uwx,uwy,vxz,wxz$ のみが残り得る。
+関係 $xz+tzw-uw$ にそれぞれ $x,y,v,w$ を掛けるとこれらも零になる。
+よって $R_t$ は全特殊化において Hilbert 関数 $(1,6,8)$ を持つ。
+次数一元が $y,v$ の両方により消されるなら、積表からその全係数が零となるので、
+socle は次数二にある。
+
+$G_t=R_t\ltimes D_3R_t$ とおく。これは Hilbert 関数 $(1,14,14,1)$ の可換
+対称 Frobenius 代数で、次数一で生成される。$h_i$ を $d_i$ の双対基底とし、
+$(G_t)_1$ の基底を $\mathcal A=(u,v,w,x,y,z,h_0,\ldots,h_7)$ とする。
+三つのラベル付き双対因子への全順列和を $\operatorname{Sym}$ で表し、
+\begin{align}
+ W_t=\operatorname{Sym}\bigl(&h_0(uw+(2-t)ux+xz)+h_1uy+h_2vx+h_3vy\notag\\
+ &+h_4vz+h_5wx+h_6wy+h_7(wz-ux-txz)\bigr)
+ \label{kz:family14}
+\end{align}
+と定める。ここで右辺の文字は積の記号ではなく、三つの因子に置かれるラベルを
+意味する。係数は $G_t$ の三次 trace と一致する。
+
+\begin{lemma}\label{kz:cover}
+Hilbert 関数 $(1,n,n,1)$ の、次数一で生成される可換対称 Frobenius 代数 $G$ の
+三次 trace tensor を $W$ とする。$E_W$ は $G$ の次数を三で割った剰余による
+三頂点被覆であり、両者の単純加群の最小分解の内部次数は一致する。
+\end{lemma}
+\begin{proof}
+頂点 $i$ から $i-q$ への次数 $q$ の空間に $G_q$ を置き、合成を $G$ の積で定める。
+Frobenius pairing による $G_2=G_1^\vee$ の同定で、この積は定義
+\ref{kz:finite-model} の積になる。次数付き $G$ 加群 $N$ の $N_q$ を頂点 $i-q$
+に置く函手は完全で、次数 $q$ の自由生成元を同じ次数の頂点射影生成元へ送る。
+剰余体の最小分解に適用すれば頂点単純の分解になり、微分が正次数に入るという
+最小性も保たれる。従って Koszul 性も、任意の有限範囲の線形性も一致する。
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{kz:nonconstructible}
+型 $(14,14,14)$ の式\eqref{kz:family14} は次を満たす。
+第三項の係数空間は $\mathbb C$ 上で考える。
+\begin{enumerate}
+\item $\mathbb Q(t)$ 上の generic fiber、および $\mathbb Q$ 上超越的な
+複素パラメータでの fiber は Ginzburg 正則である。
+\item 整数 $\alpha\ge2$ では非正則であるが、$E_{W_\alpha}$ は二次で、
+内部重み $q\le\alpha$ の負コホモロジーはすべて消える。
+\item 正則ポテンシャル全体の集合は構成可能でない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+McCullough--Seceleanu の定理は、表示した関係に $t=\alpha$ を代入した
+$R_\alpha$ の idealization が二次・非 Koszul であり、剰余体の分解が初めの
+$\alpha$ 段で線形であることを述べる。ここではその帰結
+\[
+ \operatorname{Ext}^{p,q}_{G_\alpha}(k,k)=0
+ \quad(p<\alpha,\ p\ne q)
+\]
+を用いる。補題\ref{kz:cover}と式\eqref{kz:bar-identity}により、
+$p-q<0$、$q\le\alpha$ なら $p<q\le\alpha$ なので所望の消滅を得る。
+非 Koszul 性は全次数の正則性を否定する。
+
+固定重み $q$ の複体を $\mathbb Q[t]$ 上で考える。十分大きな整数に特殊化すると
+負次数で完全である。generic rank は特殊化の rank 以上であり、隣り合う二つの
+rank の和は $d^2=0$ により中間項の次元以下なので、generic fiber も完全となる。
+各重みにこれを適用すれば $\mathbb Q(t)$ 上の正則性を得る。
+超越的な特殊化では有理係数の非零小行列式は零にならず、全重みの rank が保たれる。
+
+この直線上では正則点と非正則点がともに無限である。
+代数閉体上のアフィン直線の構成可能部分集合は有限または余有限であるから、
+正則 locus は構成可能でない。構成可能集合の逆像は構成可能なので、
+テンソル空間全体でも同じ結論となる。
+\end{proof}
+
+この定理は Roos--McCullough--Seceleanu の例を三周期被覆で移した帰結である。
+ここで固定した箙、係数について一次の族、内部重みでの消滅範囲を同時に明示した。
+任意に大きくなるのは最初の障害が現れる内部重みであり、
+最初の非零 $H^d$ の $|d|$ が任意に大きくなることは、この定理からは従わない。
+
+\subsection{逆双対化複体の有限個の冪も十分ではない}
+
+$Z$ を cut とする場合、生成元 $X,Y,Z^*$ の cut 次数を零、
+$Z,X^*,Y^*,t_i$ の cut 次数を一とする。始点 $i$、終点 $j$ の任意の語について
+\begin{equation}\label{kz:cut-weight}
+ \operatorname{wt}=3\deg_{\rm cut}+j-i
+\end{equation}
+である。各生成元で確認すれば積に関する加法性から従う。
+
+\begin{lemma}\label{kz:cut-power}
+$Z^\vee\to X\otimes Y$ が単射とする。$\Lambda=T_S(X\oplus Y)/(\partial_ZW)$、
+$\theta=\operatorname{RHom}_{\Lambda^e}(\Lambda,\Lambda^e)[2]$ とおくと
+\[
+ H^j(e_i\theta^{\otimes^{\mathbf L}_\Lambda r}e_l)
+ \simeq H^j(\Gamma_W)_{3r+l-i,il}.
+\]
+\end{lemma}
+\begin{proof}
+cut 次数零の dga は $X,Y,Z^*$ と $dZ^*=\partial_ZW$ からなる。
+その非自明な道は $X,Y,XY,Z^*$ のみで、flattening の単射性により
+$\Lambda$ への擬同型を持つ。Keller の Calabi--Yau completion の明示的構成では、
+追加される双対生成元と頂点ループの tensor length が一である
+\cite[Proposition 6.6 and Section 6.7]{KellerCompletion}。
+従って tensor length はここでの cut 次数と一致する。
+completion の擬同型不変性の比較は逆双対化複体の各冪について構成される
+\cite[Proposition 4.2]{KellerCompletion}ので、cut 次数 $r$ の項が $\theta$ の第 $r$
+導来テンソル冪に対応する。式\eqref{kz:cut-weight}が corner の重みを与える。
+\end{proof}
+
+\begin{corollary}\label{kz:finite-powers-insufficient}
+任意の $r\ge1$ に対し、三つのすべての cut で逆双対化複体の最初の $r$ 冪が
+次数零に集中するが、全冪の集中は成立しない型 $(14,14,14)$ のポテンシャルがある。
+式\eqref{kz:family14}で整数 $\alpha\ge3r+2$ を取ればよい。
+\end{corollary}
+\begin{proof}
+第 $m$ 冪に現れる重みは $3m-2$ から $3m+2$ の間にある。
+定理\ref{kz:nonconstructible}の消滅を適用すれば $m\le r$ の純性を得る。
+すべての冪が純粋なら、その直和である completion も純粋となり、非正則性に反する。
+三方向の flattening は trace pairing と次数一生成性により単射であり、
+巡回的な cut の選び直しにも同じ議論が適用できる。
+\end{proof}
+
+したがって固定型でも、正則性の一様な有限重み判定は一般には存在しない。
+これは小さい特定の型の開性を否定する結果ではなく、有限の十分条件を
+構成することとも両立する。
+
+\section{二次性と低階数条件が十分でない具体的な族}
+\label{kz:binary-family}
+
+二次性だけでは Koszul 性は決まらない。また三方向の関係空間から rank-one
+テンソルを排除しても、正則性は従わない。この二つの相違を、二元形式の乗法に
+由来する一つの族で同時に見ることができる。
+
+$n,m\ge2$ とし、$\dim X=n+1$、$\dim Y=m+1$、$\dim Z=nm$ とする。
+基底を $x_0,\ldots,x_n$、$y_0,\ldots,y_m$、
+$z_{ij}$ ($1\le i\le n,0\le j<m$) と選び、
+\begin{equation}\label{kz:binary-potential}
+ W_{n,m}=\sum_{i=1}^n\sum_{j=0}^{m-1}
+ (x_i y_j-x_{i-1}y_{j+1})z_{ij}
+\end{equation}
+とおく。その $XY$ 関係空間は
+$H^0(\mathbb P^1,\mathcal O(n))\otimes H^0(\mathbb P^1,\mathcal O(m))
+\to H^0(\mathbb P^1,\mathcal O(n+m))$ の核である。
+
+\begin{theorem}\label{kz:binary-theorem}
+式\eqref{kz:binary-potential}の三方向の関係空間は非零の rank-one テンソルを含まない。
+$E_{W_{n,m}}$ は次元 $2(n+1)(m+1)+8$ の二次対称 Frobenius 代数であるが、
+\[
+ \dim H^{-1}(\Gamma_{W_{n,m}})_{4,20}
+ =\dim\operatorname{Ext}^{3,4}_{E_{W_{n,m}}}(S,S)|_{20}
+ =2nm-n-m-1>0.
+\]
+従ってこの族はすべて非正則である。
+\end{theorem}
+
+\begin{proof}
+まず次数四の Jacobian 商を計算する。$c=nm$、
+$D=(X\otimes Y)/(\partial_ZW)=k[t]_{\le n+m}$ とし、
+$[x_u y_v]\mapsto t^{u+v}$ と同一視する。各対角線 $u+v=$一定の格子点は
+鎖であり、隣接差が乗法核の基底を与える。
+中央の $XY$ 関係を先に課せば、
+\[
+ (\operatorname{Jac}W)_{4,20}
+ =\frac{Z\otimes D\otimes Z}{L\otimes Z+Z\otimes R},
+\]
+ここで $L$ は $\partial_YW\otimes Y\to Z\otimes D$ の像、
+$R$ は $X\otimes\partial_XW\to D\otimes Z$ の像である。
+境界添字の $z$ を零と約束すると、$L$ の生成元は
+\[
+ \ell_{qv}=\sum_{i=1}^n
+ (z_{iq}\otimes t^{i+v}-z_{i,q-1}\otimes t^{i-1+v}),
+ \qquad0\le q,v\le m.
+\]
+係数多項式 $A_q(t)$ による線形結合の $z_{ij}$ 成分は
+$t^{i-1}(tA_j-A_{j+1})$ である。写像
+\[
+ (k[t]_{\le m})^{m+1}\longrightarrow(k[t]_{\le m+1})^m,
+ \quad(A_j)\longmapsto(tA_j-A_{j+1})
+\]
+の核は $A_j=ut^j$ ($u\in k$) の一次元であり、次元差も一なので全射である。
+従って
+\[
+ L=\left\{\sum_{i,j}z_{ij}\otimes t^{i-1}F_j:
+ \deg F_j\le m+1\right\},\qquad\dim L=m(m+2).
+\]
+同様に
+\[
+ R=\left\{\sum_{k,l}t^lG_k\otimes z_{kl}:
+ \deg G_k\le n+1\right\},\qquad\dim R=n(n+2).
+\]
+$Z\otimes D\otimes Z$ の元を配列 $P_{ij;kl}(t)$ と書く。
+二つの像への所属条件を同時に課すと
+\[
+ P_{ij;kl}=t^{i-1+l}H_{jk}(t),\qquad\deg H_{jk}\le2
+\]
+となる。次数上限は $i=n,l=m-1$ から従い、逆にこの上限があれば両方の像に入る。
+$H_{jk}$ は $nm$ 個独立に選べるので交わりの次元は $3nm=3c$。
+したがって
+\begin{equation}\label{kz:binary-hilbert}
+ \dim(\operatorname{Jac}W)_{4,20}
+ =c^2(n+m+1)-c\{m(m+2)+n(n+2)\}+3c.
+\end{equation}
+
+重み四、始終点 $2\to0$ の Ginzburg 複体は
+\[
+ 0\longrightarrow k^{(n+1)(m+1)+2c}
+ \longrightarrow k^{c((n+1)^2+(m+1)^2+c^2)}
+ \longrightarrow k^{(n+1)(m+1)c^2}\longrightarrow0.
+\]
+最初の微分は単射である。実際、その始域の基底は
+$y_q^*x_p^*,t_2z_s,z_st_0$ である。異なる $z_r,z_s$ を取り、語
+$z_rz_r^*z_s$ の係数を見れば核の元の $t_2z_s$ 係数が零になる。
+続いて $z_sz_r^*z_r$ から $z_st_0$ 係数も零になる。
+残る項は $\partial_{y_q}W$ の独立性から零となる。
+この独立性は $q<m$ では $z_{1q}x_1$、$q=m$ では $z_{1,m-1}x_0$ の係数で分かる。
+従って\eqref{kz:binary-hilbert}から複体の Euler 標数を引けば
+$\dim H^{-1}=3c-(n+1)(m+1)$ を得る。
+
+rank-one の排除も直接的である。$XY$ 関係空間は二元形式の乗法の核なので、
+非零の二形式の積が零にならないことから rank-one-free である。
+$YZ$ 方向では、非零の係数列 $(u_i)$ に対する列
+$u_i y_j-u_{i-1}y_{j+1}$ の中から、隣接対 $(u_i,u_{i-1})\ne(0,0)$ を選ぶ。
+対応する $m$ 本の列は $t^j(u_i-u_{i-1}t)$ なので独立で、階数は少なくとも $m$。
+残る方向は同様に階数が少なくとも $n$ である。この議論は conciseness も示す。
+
+最後に三つの Kronecker 自己準同型環を求める。
+$X=k[t]_{\le n}$、$Y=k[t]_{\le m}$、$R=\ker(X\otimes Y\to k[t]_{\le n+m})$
+とする。$(P\otimes1)R\subset R$ なら、関係 $x_i y_0-x_{i-1}y_1$ に
+乗法を施して $P(t^i)=tP(t^{i-1})$。従って $P(t^i)=t^iP(1)$ であり、
+次数上限から $P$ はスカラーである。$Y$ についても同様で、これが
+$Z$ 因子を含む二つの自己準同型環を決める。
+
+残る自己準同型環は、全 $i,j$ に対して
+\[
+ Px_i\otimes y_j-Px_{i-1}\otimes y_{j+1}
+ =x_i\otimes Qy_j-x_{i-1}\otimes Qy_{j+1}
+\]
+を満たす $(P,Q)$ である。隣接二次元部分空間による商への射影から、
+$P,Q$ は各隣接二次元空間を保つ。内部基底元は固有ベクトルになり、
+端点だけに隣接基底元との混合の可能性が残る。
+$(i,j)=(1,1),(n,0)$ でそれぞれ $x_1y_2,x_{n-1}y_0$ の係数を比べると
+$P$ の端点の非対角成分は零である。
+$(i,j)=(2,0),(1,m-1)$ で $x_2y_1,x_0y_{m-1}$ を比べると $Q$ も対角となる。
+$P x_i=p_ix_i,Qy_j=q_jy_j$ と書けば、元の式は
+$p_i=q_j,p_{i-1}=q_{j+1}$ を与え、全成分が同じスカラーとなる。
+命題\ref{kz:quadratic}が二次性を与え、定理\ref{kz:equivalence}が Ext の公式を与える。
+\end{proof}
+
+例えば $(n,m)=(2,3)$ の型は $(3,4,6)$ で、表示した負コホモロジーの次元は六である。
+この結論は明示されたポテンシャル族についてのものであり、数値型全体の非存在を意味しない。
+
+\section{線形イデアルによる方法の限界と有限証明書}
+\label{kz:methods}
+
+\subsection{Koszul flag の不存在}
+
+右 Koszul flag とは、次数一で生成され線形分解を持つ右イデアルの列
+$0=I_0\subset I_1\subset\cdots\subset I_s=E_+$ で、次数一部分の次元が一つずつ
+増えるものをいう。これは Piontkovski の Koszul filtration
+\cite{Piontkovski2003}を頂点冪等元に相対化した状況で自然に現れる。
+各段階で巡回商を一つずつ加え、colon 加群を同じ族で処理する通常の filtration
+はこのような flag を含む。
+
+\begin{proposition}\label{kz:no-flag}
+$a,b\ge2$ とし、積 $\mu:Y^\vee\otimes X^\vee\to Z$ が非零の分解可能テンソルを
+消さないとする。$E_W$ は右にも左にも Koszul flag を持たない。
+任意の $0\ne y\in Y^\vee$ に対し
+\[
+ \dim\operatorname{Tor}^{E_W}_2(e_2E_W/yE_W,S)_3=b-1.
+\]
+この仮定が一般テンソルで成立するための必要十分条件は $c\ge a+b-1$ である。
+\end{proposition}
+\begin{proof}
+$y$ の右零化イデアル $K_y\subset e_1E_W$ の次数一部分は、仮定により零である。
+次数二部分は評価超平面 $y^\perp\subset Y$、次数三部分は $k\tau_1$。
+評価ペアリングにより後者は前者から生成されるので、$K_y$ の最小生成元は
+次数二の $b-1$ 個である。$e_2E/yE$ の第二 syzygy は $K_y(-1)$ となり、Tor の式が従う。
+特に $yE$ は線形表示を持たない。
+
+次数一生成右イデアルは、三角箙では左冪等元によっても分解される。
+各次数一矢印の終点が始点を一意に決めるためである。
+flag 内で $Y^\vee$ 方向が初めて現れる段階を取れば、その左 $e_2$ 成分は
+ある $yE$ に等しく、線形加群の直和因子となる。これは上の非線形性に反する。
+左側は $X,Y$ を交換した議論である。
+
+固定した $([y],[x])\in\mathbb P^{b-1}\times\mathbb P^{a-1}$ に対する
+$\mu(y,x)=0$ は独立な $c$ 本の線形条件である。悪い incidence の次元は
+$abc-c+a+b-2$ で、射影が proper なので像は閉である。
+$c\ge a+b-1$ なら真閉集合となる。逆に $c\le a+b-2$ なら写像の射影核は
+余次元高々 $c$ なので、次元 $a+b-2$ の Segre 多様体と必ず交わる。
+\end{proof}
+
+正則な対称型 $(3,3,6)$ は、左右の Koszul flag を持たない三十次元の Koszul
+対称 Frobenius 代数を与える。実際、対応する積は
+$V\otimes V\to\operatorname{Sym}^2V$ であり、対称代数の整域性から仮定を満たす。
+正則性は交代型 $(3,3,3)$ の変異から得られる。
+従って flag の不存在を非 Koszul 性の根拠にすることはできない。
+
+\subsection{線形 syzygy だけによる有限重み証明書}
+
+\begin{lemma}\label{kz:compressed}
+$E=E_0\oplus E_1\oplus E_2\oplus E_3$、$E_0=S$ は半単純とし、
+$L$ を頂点単純右加群とする。$P_0=L\otimes_SE$ から始めて
+\[
+ B_{n+1}=(\ker d_n)_{n+1},\qquad
+ P_{n+1}=B_{n+1}\otimes_SE
+\]
+と線形部分を帰納的に構成する。$q\le N$、$q=n+2,n+3$ に対する写像
+\[
+ B_{n+1}\otimes_SE_{q-n-1}\longrightarrow(\ker d_n)_q
+\]
+が全射であることと、$q\le N$ での
+$\operatorname{Ext}^{p,q}_E(L,S)=0$ ($p\ne q$) は同値である。
+\end{lemma}
+\begin{proof}
+次数 $n$ では $d_n$ は包含であり、次数 $n+1$ の完全性は $B_{n+1}$ の定義による。
+$E_{>3}=0$ なので残る次数は $n+2,n+3$ のみである。
+仮定があれば内部次数 $N$ 以下の分解は線形かつ完全で、追加の最小生成元は
+それより高い内部次数にしか現れない。最小分解に $\operatorname{Hom}_E(-,S)$
+を施せば Ext の消滅を得る。逆に Ext の対角性はその範囲の最小分解の生成元を
+線形部分に限定するので全射性が必要である。
+\end{proof}
+
+この検査は有限体でも行える。整数テンソルを法 $p$ で還元したときに検査が成功すれば、
+元の整数 bar 複体を考えることで標数零への移行が正当化される。
+有理数上の rank は有限体上の rank 以上であり、隣接 rank の和の上界は
+中間次元であるから、有限体での完全性が有理数での完全性を強制する。
+有限体上で選んだ syzygy 基底を、理由なく整数基底に持ち上げる必要はない。
+これにより非空開集合上の有限重み消滅を認証できるが、定理
+\ref{kz:nonconstructible}が示すように、全重みへの移行には別の構造が必要である。
+
+\begin{theorem}\label{kz:bounded-open}
+次の各型のテンソル空間には、表示した重み $N$ 以下のすべての負 Ginzburg
+コホモロジーが消える非空 Zariski 開集合がある。
+\[
+\begin{array}{c|c|c}
+ (a,b,c)&N&\dim e_iH^0(\Gamma_W)_Ne_{i+N}\quad(i=0,1,2)\\\hline
+ (3,4,6)&8&(1176,3864,2604)\\
+ (4,4,7)&6&(1599,2721,1599)\\
+ (3,5,6)&5&(213,624,304)
+\end{array}
+\]
+頂点添字は三を法として読む。
+\end{theorem}
+\begin{proof}
+付属データ \texttt{integer\_tensors.json} の三つの整数テンソルに対し、
+\texttt{verify\_compressed\_koszul.py} は素数 $1000003$ 上で
+補題\ref{kz:compressed}の条件を三つの頂点単純について検査する。
+証明書 \texttt{compressed\_346.json}、\texttt{compressed\_447.json}、
+\texttt{compressed\_356.json} は、テンソルの全非零係数、各段の線形核次元、
+二つの残余内部次数における行列の大きさと rank、合成零の確認を記録する。
+最初の augmentation 段の次数二・三も含め、所要の rank はすべて核次元に一致する。
+これらは有限体の厳密な線形代数であり、上の rank 比較により各テンソルの
+有理数上の bar 複体も指定範囲で完全である。
+固定重みの完全性は開条件なので非空開集合を得る。
+零次の次元は同じ有限複体の Euler 等式から得る。
+\end{proof}
+
+\begin{corollary}\label{kz:second-purity}
+一般の $(3,4,6)$ 型ポテンシャルについて、三方向のすべての cut に対し
+\[
+ \theta\simeq M=H^0(\theta),\qquad
+ \theta\otimes_\Lambda^{\mathbf L}\theta\simeq M\otimes_\Lambda M,
+ \qquad\operatorname{Tor}_{>0}^{\Lambda}(M,M)=0.
+\]
+一般の $(3,5,6)$ 型と $(4,4,7)$ 型でも、三つの cut の最初の冪 $\theta$ は
+次数零に集中する。$(3,4,6)$ 型の $Z$-cut では
+\[
+ \dim M=361,\qquad
+ [\dim e_i(M\otimes_\Lambda M)e_j]_{i,j}
+ =\begin{pmatrix}379&840&1176\\297&659&924\\90&200&281\end{pmatrix},
+ \quad\dim(M\otimes_\Lambda M)=4846.
+\]
+\end{corollary}
+\begin{proof}
+補題\ref{kz:cut-power}によれば第一冪の corner は重み一から五、第二冪は
+重み四から八にある。定理\ref{kz:bounded-open}を適用し、巡回的に cut を変えても
+同じ重み範囲を用いればよい。正のコホモロジーは Ginzburg 複体の生成元次数から
+元々存在しない。$\theta\simeq M$ の下では第二冪の負コホモロジーが正の Tor である。
+表示した次元は、始終点 $(i,j)$ の重み $3+j-i$ および $6+j-i$ の Euler 係数を取る。
+\end{proof}
+
+この有限結果は、例えば $(3,4,6)$ の第三冪が分布する重み七から十一の全体を
+扱っていない。全冪の純性を結論するには、有限 filtration の帰還や別の帰納構造が必要である。

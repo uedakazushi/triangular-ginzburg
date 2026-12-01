@@ -1,0 +1,224 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact rational arithmetic",
+  "tensor_slices_C_by_B": [
+    [
+      [
+        -2,
+        2,
+        0,
+        0,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        1,
+        -1,
+        -2
+      ],
+      [
+        0,
+        2,
+        1,
+        -1,
+        -2
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        -2,
+        -2,
+        -1,
+        -2,
+        0
+      ],
+      [
+        2,
+        -1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        -1
+      ],
+      [
+        -2,
+        2,
+        -2,
+        -1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        -2,
+        -2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        -2,
+        1,
+        -1,
+        2
+      ],
+      [
+        2,
+        2,
+        0,
+        -1,
+        0
+      ],
+      [
+        -1,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        -1,
+        -1,
+        -2,
+        -1,
+        -1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "z": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "x": [
+    1,
+    0,
+    0
+  ],
+  "K_z_B_basis_columns": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "N_dimension_vector": [
+    3,
+    5
+  ],
+  "F_N_homogeneous_dimensions": [
+    3,
+    5,
+    1
+  ],
+  "first_shifted_syzygy_L_dimensions": [
+    4,
+    14,
+    3
+  ],
+  "tau_N_dimension_vector": [
+    9,
+    4
+  ],
+  "Hom_M_tau_N_dimension": 10,
+  "trace_evaluation_ranks_source_target": [
+    9,
+    4
+  ],
+  "second_shifted_syzygy_dimensions": [
+    10,
+    9,
+    4
+  ],
+  "third_shifted_syzygy_dimensions": [
+    41,
+    56,
+    10
+  ],
+  "verified_equalities": [
+    "im(alpha)=ker(evaluation)",
+    "ker(alpha)=Hom(M,tau(N)) via explicit inverse maps",
+    "kernel multiplication equals source and target evaluation",
+    "Omega^3 F(f)(3)=F(ker(Hom(M,tau(N))*M -> tau(N)))"
+  ],
+  "scope": [
+    "Certifies one exact tensor-point witness for the next linear presentation.",
+    "Together with openness and irreducibility this proves the generic-point statement in the TeX proof.",
+    "Does not certify uniform trace-surjectivity over every surface point.",
+    "Does not assert that the third shifted syzygy is generated in degree one.",
+    "Does not assert an all-degree linear resolution or ambient Koszulity."
+  ]
+}

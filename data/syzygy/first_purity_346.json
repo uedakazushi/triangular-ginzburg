@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "scope": "First inverse-Serre-shift purity at the explicit relation matrix; openness yields a nonempty open condition. No higher-iterate purity is asserted.",
+  "tests": {
+    "I0_to_P0": {
+      "cochain_dimensions": [
+        1,
+        9,
+        36
+      ],
+      "ranks": [
+        1,
+        8
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        28
+      ]
+    },
+    "I0_to_P1": {
+      "cochain_dimensions": [
+        0,
+        3,
+        24
+      ],
+      "ranks": [
+        0,
+        3
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        21
+      ]
+    },
+    "I0_to_P2": {
+      "cochain_dimensions": [
+        0,
+        0,
+        6
+      ],
+      "ranks": [
+        0,
+        0
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        6
+      ]
+    },
+    "I1_to_P0": {
+      "cochain_dimensions": [
+        6,
+        51,
+        108
+      ],
+      "ranks": [
+        6,
+        45
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        63
+      ]
+    },
+    "I1_to_P1": {
+      "cochain_dimensions": [
+        1,
+        25,
+        72
+      ],
+      "ranks": [
+        1,
+        24
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        48
+      ]
+    },
+    "I1_to_P2": {
+      "cochain_dimensions": [
+        0,
+        4,
+        18
+      ],
+      "ranks": [
+        0,
+        4
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        14
+      ]
+    },
+    "I2_to_P0": {
+      "cochain_dimensions": [
+        24,
+        150,
+        216
+      ],
+      "ranks": [
+        24,
+        126
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        90
+      ]
+    },
+    "I2_to_P1": {
+      "cochain_dimensions": [
+        8,
+        82,
+        144
+      ],
+      "ranks": [
+        8,
+        74
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        70
+      ]
+    },
+    "I2_to_P2": {
+      "cochain_dimensions": [
+        1,
+        16,
+        36
+      ],
+      "ranks": [
+        1,
+        15
+      ],
+      "ext_dimensions": [
+        0,
+        0,
+        21
+      ]
+    }
+  }
+}

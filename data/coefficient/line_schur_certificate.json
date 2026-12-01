@@ -1,0 +1,601 @@
+{
+  "status": "PASS",
+  "method": "Exact rational Schur elimination and polynomial identities",
+  "line": "T_* + s111",
+  "axes": [
+    {
+      "axis_zero_based": 0,
+      "contraction_matrix": [
+        [
+          "a*s",
+          "c",
+          "b",
+          "-d"
+        ],
+        [
+          "-c",
+          "-d",
+          "-a - c",
+          "b"
+        ],
+        [
+          "b",
+          "a",
+          "c",
+          "0"
+        ],
+        [
+          "-d",
+          "-a + b",
+          "0",
+          "a"
+        ]
+      ],
+      "empty_charts_at_a0": [
+        {
+          "normalized_variable": "b",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        },
+        {
+          "normalized_variable": "c",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        },
+        {
+          "normalized_variable": "d",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        }
+      ],
+      "lower_right_block_singular_fixed_minor": "1",
+      "cleared_schur_equations": [
+        [
+          "-b**2 - c*d**2 + c*s",
+          "b*c*d - b + c**2 - c*d"
+        ],
+        [
+          "b*c*d + b*c + b - c**2",
+          "-b**2*c + b*c - c*d + c + 1"
+        ]
+      ],
+      "first_elimination_identity": "E01 + E10 = c * (b*(2*d+1)-d)",
+      "point_parameter_polynomial": "32*t**7 + 20*t**6 - 67*t**5 - 117*t**4 - 91*t**3 - 41*t**2 - 10*t - 1",
+      "point_parameter_polynomial_ascending": [
+        "-1",
+        "-10",
+        "-41",
+        "-91",
+        "-117",
+        "-67",
+        "20",
+        "32"
+      ],
+      "rank_two_point_and_line_parameter": {
+        "a": "1",
+        "b": "t/(2*t + 1)",
+        "c": "(2*t + 1)**2/(4*t**3 - t**2 - 4*t - 1)",
+        "d": "t",
+        "s": "t**3*(16*t**3 + 36*t**2 + 23*t + 4)/(2*t + 1)**4"
+      },
+      "denominator_certificates": [
+        {
+          "denominator": "2*t + 1",
+          "bezout": {
+            "first_multiplier_ascending": [
+              "-31",
+              "-258",
+              "-796",
+              "-1320",
+              "-1104",
+              "64",
+              "512"
+            ],
+            "second_multiplier_ascending": [
+              "-32"
+            ],
+            "identity": "first_multiplier * first + second_multiplier * second = 1",
+            "verified": true
+          }
+        },
+        {
+          "denominator": "4*t**3 - t**2 - 4*t - 1",
+          "bezout": {
+            "first_multiplier_ascending": [
+              "220",
+              "1632",
+              "4941",
+              "8057",
+              "6626",
+              "-328",
+              "-3136"
+            ],
+            "second_multiplier_ascending": [
+              "-221",
+              "-302",
+              "392"
+            ],
+            "identity": "first_multiplier * first + second_multiplier * second = 1",
+            "verified": true
+          }
+        },
+        {
+          "denominator": "16*t**4 + 32*t**3 + 24*t**2 + 8*t + 1",
+          "bezout": {
+            "first_multiplier_ascending": [
+              "-703",
+              "-4488",
+              "-11160",
+              "-15840",
+              "-8848",
+              "3776",
+              "3584"
+            ],
+            "second_multiplier_ascending": [
+              "-704",
+              "-3072",
+              "-4352",
+              "-1792"
+            ],
+            "identity": "first_multiplier * first + second_multiplier * second = 1",
+            "verified": true
+          }
+        }
+      ],
+      "all_sixteen_minors_vanish_mod_H": true,
+      "invertible_lower_right_minor_after_substitution": "(4*t**2 + 4*t + 1)/(4*t**3 - t**2 - 4*t - 1)",
+      "invertible_lower_right_minor_certificate": {
+        "first_multiplier_ascending": [
+          "-63",
+          "-452",
+          "-1204",
+          "-1824",
+          "-1200",
+          "320",
+          "512"
+        ],
+        "second_multiplier_ascending": [
+          "-64",
+          "-64"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "resultant_graph_equation": "16*s*t**4 + 32*s*t**3 + 24*s*t**2 + 8*s*t + s - 16*t**6 - 36*t**5 - 23*t**4 - 4*t**3",
+      "exact_resultant": "262144*s**7 - 929792*s**6 - 1577216*s**5 + 3000576*s**4 + 5643520*s**3 + 5555456*s**2 + 3065344*s + 1123072",
+      "resultant_constant": 256,
+      "line_parameter_polynomial": "1024*s**7 - 3632*s**6 - 6161*s**5 + 11721*s**4 + 22045*s**3 + 21701*s**2 + 11974*s + 4387",
+      "point_polynomial_squarefree_certificate": {
+        "first_multiplier_ascending": [
+          "-366682327763/668901873",
+          "-547468187026/222967291",
+          "-1121230079252/222967291",
+          "-910063600402/222967291",
+          "1044540811568/668901873",
+          "1546840969408/668901873"
+        ],
+        "second_multiplier_ascending": [
+          "36601342589/668901873",
+          "76930591547/222967291",
+          "590461923946/668901873",
+          "852031143718/668901873",
+          "519465503342/668901873",
+          "-56316743448/222967291",
+          "-220977281344/668901873"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "line_polynomial_squarefree_certificate": {
+        "first_multiplier_ascending": [
+          "62287666530862998368094151237423020262625/542890804027394191897768140346305553692348873",
+          "-149934537213067060879300976144251920554246/180963601342464730632589380115435184564116291",
+          "953035474344534391136451361802058161294/4890908144390938665745658922038788772003143",
+          "61245574737389726253362067764104829289078/180963601342464730632589380115435184564116291",
+          "-85830745201587353530107042339014963086016/542890804027394191897768140346305553692348873",
+          "9918713236330790851098459423187798009856/542890804027394191897768140346305553692348873"
+        ],
+        "second_multiplier_ascending": [
+          "22518357353975130955147745019853913796577/542890804027394191897768140346305553692348873",
+          "6962701947090735818094714959242155648091/180963601342464730632589380115435184564116291",
+          "98072437412151659108574325237208366805512/542890804027394191897768140346305553692348873",
+          "-31603032204428878643853964104552397611592/542890804027394191897768140346305553692348873",
+          "-27842434593249326863427880968443882589594/542890804027394191897768140346305553692348873",
+          "4326501036879062915039041800270231038560/180963601342464730632589380115435184564116291",
+          "-1416959033761541550156922774741114001408/542890804027394191897768140346305553692348873"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "number_of_distinct_bad_parameters": 7
+    },
+    {
+      "axis_zero_based": 1,
+      "contraction_matrix": [
+        [
+          "a*s",
+          "c",
+          "-b",
+          "-d"
+        ],
+        [
+          "c - d",
+          "d",
+          "a",
+          "-b"
+        ],
+        [
+          "-b",
+          "a",
+          "-b + c",
+          "0"
+        ],
+        [
+          "d",
+          "b",
+          "0",
+          "-a"
+        ]
+      ],
+      "empty_charts_at_a0": [
+        {
+          "normalized_variable": "b",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        },
+        {
+          "normalized_variable": "c",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        },
+        {
+          "normalized_variable": "d",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        }
+      ],
+      "lower_right_block_singular_fixed_minor": "1",
+      "cleared_schur_equations": [
+        [
+          "-b**2 + b*d**2 - b*s - c*d**2 + c*s",
+          "b**2*d - b*c*d - b*c + b + c**2"
+        ],
+        [
+          "b**2*d - b*c*d - b*c + b*d + b + c**2 - c*d",
+          "b**3 - b**2*c - b*d + c*d - 1"
+        ]
+      ],
+      "first_elimination_identity": "E01 - E10 = (c-b)*d",
+      "point_parameter_polynomial": "t**5 - t**3 + 1",
+      "point_parameter_polynomial_ascending": [
+        "1",
+        "0",
+        "0",
+        "-1",
+        "0",
+        "1"
+      ],
+      "rank_two_point_and_line_parameter": {
+        "a": "1",
+        "b": "t",
+        "c": "t - 1/t**2",
+        "d": "0",
+        "s": "-t**4"
+      },
+      "denominator_certificates": [
+        {
+          "denominator": "t**2",
+          "bezout": {
+            "first_multiplier_ascending": [
+              "0",
+              "1",
+              "0",
+              "-1"
+            ],
+            "second_multiplier_ascending": [
+              "1"
+            ],
+            "identity": "first_multiplier * first + second_multiplier * second = 1",
+            "verified": true
+          }
+        }
+      ],
+      "all_sixteen_minors_vanish_mod_H": true,
+      "invertible_lower_right_minor_after_substitution": "t**(-2)",
+      "invertible_lower_right_minor_certificate": {
+        "first_multiplier_ascending": [
+          "1"
+        ],
+        "second_multiplier_ascending": [
+          "0"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "resultant_graph_equation": "s + t**4",
+      "exact_resultant": "s**5 + 2*s**4 + s**3 + 4*s**2 + 1",
+      "resultant_constant": 1,
+      "line_parameter_polynomial": "s**5 + 2*s**4 + s**3 + 4*s**2 + 1",
+      "point_polynomial_squarefree_certificate": {
+        "first_multiplier_ascending": [
+          "1",
+          "0",
+          "180/3017",
+          "1250/3017"
+        ],
+        "second_multiplier_ascending": [
+          "60/3017",
+          "-589/3017",
+          "100/3017",
+          "-36/3017",
+          "-250/3017"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "line_polynomial_squarefree_certificate": {
+        "first_multiplier_ascending": [
+          "1",
+          "19024/27153",
+          "57538/27153",
+          "30830/27153"
+        ],
+        "second_multiplier_ascending": [
+          "-2378/27153",
+          "-19877/27153",
+          "-6928/27153",
+          "-4658/9051",
+          "-6166/27153"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "number_of_distinct_bad_parameters": 5
+    },
+    {
+      "axis_zero_based": 2,
+      "contraction_matrix": [
+        [
+          "a*s",
+          "-c",
+          "b",
+          "-b + d"
+        ],
+        [
+          "c",
+          "d",
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "-a - c",
+          "c",
+          "0"
+        ],
+        [
+          "-d",
+          "-b",
+          "0",
+          "-a"
+        ]
+      ],
+      "empty_charts_at_a0": [
+        {
+          "normalized_variable": "b",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        },
+        {
+          "normalized_variable": "c",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        },
+        {
+          "normalized_variable": "d",
+          "groebner_basis": [
+            "1"
+          ],
+          "empty": true
+        }
+      ],
+      "lower_right_block_singular_fixed_minor": "-1",
+      "cleared_schur_equations": [
+        [
+          "-b**2 + b*c*d - c*d**2 + c*s",
+          "b**2*c - b*c*d + b*c + b - c**2"
+        ],
+        [
+          "-b*c*d - b + c**2",
+          "-b**2*c + c*d + c + 1"
+        ]
+      ],
+      "first_elimination_identity": "E01 + E10 = b*c*(b-2*d+1)",
+      "point_parameter_polynomial": "32*t**5 - 88*t**4 + 76*t**3 - 20*t**2 - 1",
+      "point_parameter_polynomial_ascending": [
+        "-1",
+        "0",
+        "-20",
+        "76",
+        "-88",
+        "32"
+      ],
+      "rank_two_point_and_line_parameter": {
+        "a": "1",
+        "b": "2*t - 1",
+        "c": "1/(t*(4*t - 5))",
+        "d": "t",
+        "s": "16*t**4 - 36*t**3 + 23*t**2 - 4*t"
+      },
+      "denominator_certificates": [
+        {
+          "denominator": "4*t**2 - 5*t",
+          "bezout": {
+            "first_multiplier_ascending": [
+              "0",
+              "4",
+              "-12",
+              "8"
+            ],
+            "second_multiplier_ascending": [
+              "-1"
+            ],
+            "identity": "first_multiplier * first + second_multiplier * second = 1",
+            "verified": true
+          }
+        }
+      ],
+      "all_sixteen_minors_vanish_mod_H": true,
+      "invertible_lower_right_minor_after_substitution": "-1/(4*t**2 - 5*t)",
+      "invertible_lower_right_minor_certificate": {
+        "first_multiplier_ascending": [
+          "-1"
+        ],
+        "second_multiplier_ascending": [
+          "0"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "resultant_graph_equation": "s - 16*t**4 + 36*t**3 - 23*t**2 + 4*t",
+      "exact_resultant": "1048576*s**5 + 1114112*s**4 + 1687552*s**3 - 212992*s**2 + 204800*s - 492544",
+      "resultant_constant": 1024,
+      "line_parameter_polynomial": "1024*s**5 + 1088*s**4 + 1648*s**3 - 208*s**2 + 200*s - 481",
+      "point_polynomial_squarefree_certificate": {
+        "first_multiplier_ascending": [
+          "-1",
+          "888840/170029",
+          "-3138568/170029",
+          "2090240/170029"
+        ],
+        "second_multiplier_ascending": [
+          "-22221/170029",
+          "36819/170029",
+          "-414318/170029",
+          "857640/170029",
+          "-418048/170029"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "line_polynomial_squarefree_certificate": {
+        "first_multiplier_ascending": [
+          "-1005643851480109/500617979266137829",
+          "-339496833811472/500617979266137829",
+          "801122995314880/500617979266137829",
+          "1551176210432000/500617979266137829"
+        ],
+        "second_multiplier_ascending": [
+          "84516433521027/500617979266137829",
+          "364948147887255/500617979266137829",
+          "-109826057029852/500617979266137829",
+          "-226149588006336/500617979266137829",
+          "-310235242086400/500617979266137829"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      },
+      "number_of_distinct_bad_parameters": 5
+    }
+  ],
+  "pairwise_coprime_parameter_polynomials": [
+    {
+      "axes": [
+        0,
+        1
+      ],
+      "bezout": {
+        "first_multiplier_ascending": [
+          "-1857913449218987632/14154589076267369792225",
+          "-8498185680793921923/14154589076267369792225",
+          "-123149060140102504/566183563050694791689",
+          "-5454981051485097082/14154589076267369792225",
+          "-2374357359677526662/14154589076267369792225"
+        ],
+        "second_multiplier_ascending": [
+          "22305255377991068533809/14154589076267369792225",
+          "59528196222591093381769/14154589076267369792225",
+          "66361206762229139698998/14154589076267369792225",
+          "25754462204390845408712/14154589076267369792225",
+          "-3583746891239010701902/2830917815253473958445",
+          "-7900449206247612028192/14154589076267369792225",
+          "2431341936309787301888/14154589076267369792225"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      }
+    },
+    {
+      "axes": [
+        0,
+        2
+      ],
+      "bezout": {
+        "first_multiplier_ascending": [
+          "6065623016709068096769280497920/12239927563146896942739343538600237",
+          "4444146039208243488340998570752/12239927563146896942739343538600237",
+          "-14134366543724574660116540995584/12239927563146896942739343538600237",
+          "-15250022146939518049170174464000/12239927563146896942739343538600237",
+          "-11335107876104372612084548567040/12239927563146896942739343538600237"
+        ],
+        "second_multiplier_ascending": [
+          "29875177985770862365462557184563/12239927563146896942739343538600237",
+          "203952753166808977229022529831384/12239927563146896942739343538600237",
+          "327262655601007778247904993130576/12239927563146896942739343538600237",
+          "137789963054227536457481056064848/12239927563146896942739343538600237",
+          "-87086723240836111150671986510656/12239927563146896942739343538600237",
+          "-36997740719479074459657041587200/12239927563146896942739343538600237",
+          "11335107876104372612084548567040/12239927563146896942739343538600237"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      }
+    },
+    {
+      "axes": [
+        1,
+        2
+      ],
+      "bezout": {
+        "first_multiplier_ascending": [
+          "-29020675838166016/72656740985757041",
+          "110592401276225792/72656740985757041",
+          "-637210753112064/72656740985757041",
+          "5251464692731904/72656740985757041",
+          "-56134356926922752/72656740985757041"
+        ],
+        "second_multiplier_ascending": [
+          "-211387560964497/72656740985757041",
+          "142026796431032/72656740985757041",
+          "-92195305902192/72656740985757041",
+          "46264155201424/72656740985757041",
+          "54818707936448/72656740985757041"
+        ],
+        "identity": "first_multiplier * first + second_multiplier * second = 1",
+        "verified": true
+      }
+    }
+  ],
+  "total_distinct_bad_parameters_for_rank_ge3": 17,
+  "no_rank_at_most_one_contractions_for_any_s": true,
+  "at_most_one_projective_rank_two_point_for_any_s": true,
+  "at_most_one_direction_with_a_rank_two_point_for_any_s": true,
+  "scope": "Together with the all-degree finite-rank-two criterion, EVERY parameter s is Ginzburg regular. The 17 exceptional parameters concern only the all-ranks-at-least-three sufficient condition.",
+  "seconds": 2.3853578039997956
+}

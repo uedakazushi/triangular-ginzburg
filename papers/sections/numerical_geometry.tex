@@ -1,0 +1,1213 @@
+% !TeX root = ../triangular-ginzburg.tex
+\section{序論}
+
+三角箙の三次ポテンシャルは三重テンソルであるが、その係数から定まる
+Ginzburg dg 代数の負次数コホモロジーは任意に高い重みに現れ得る。
+そこで、まず矢印の本数だけで何が決まり、どこから係数の幾何が必要になるかを問う。
+本稿では、矢印数を $(a,b,c)$ とし、
+\[
+ C=a^2+b^2+c^2-abc
+\]
+を用いて存在問題の大きな部分を解く。増大条件は正則性の定義に含めない。
+この区別により、Markov 等号 $C=0$ の多項式増大と、$C<0$ の指数増大とを
+同じ問題の中で扱うことができる。
+
+\subsection{主要結果と読み方}
+
+\begin{theorem}\label{ng:main}
+標数0の代数閉体上で、有向三角箙 $Q(a,b,c)$ を考える。
+\begin{enumerate}
+\item Ginzburg 正則な三次ポテンシャルが存在するなら、$C=0$ または $C\leq-7$ である。
+特に $C=-2$ の変異軌道には一つも存在しない。
+\item $a\leq b\leq c$ と並べると、ある矢印基底と項順序について
+二次 Gr\"obner 基底を持つ正則ポテンシャルが存在する必要十分条件は
+\[
+ 3\leq a,\qquad c\leq(a-2)(b-2)+2
+\]
+である。この判定は変異軌道の最小代表にも適用できる。
+\item $C<0$ のとき、任意に指定した滑らかな楕円曲線、節点三次曲線、
+またはカスプ三次曲線上に、単純ベクトル束からなる非常に強い3周期
+球面 helix で隣接 Hom 次元が $(a,b,c)$ となるものが存在する必要十分条件は
+\begin{equation}\label{ng:arithmetic-main}
+ \gcd(a,b)=\gcd(b,c)=\gcd(c,a),\qquad
+ \neg\bigl(v_2(a)=v_2(b)=v_2(c)>0\bigr)
+\end{equation}
+である。この場合には正則な三次ポテンシャルが存在する。
+\item $C=0$ の全ての型には正則ポテンシャルが存在する。
+正則ポテンシャルの Jacobian 代数が多項式増大することと $C=0$ は同値であり、
+このとき $\GKdim=3$ である。$C<0$ なら指数増大する。
+\end{enumerate}
+一つの正則ポテンシャルが存在する型では、非可算な基礎体上の very general な
+ポテンシャルが正則である。
+\end{theorem}
+
+第4項の $C=0$ における存在と多項式増大の分類は、
+Gaddis--Rogalski \cite[Proposition~2.4]{GR} の既知結果である。
+本稿では比較の基準として再掲し、Hilbert 行列から増大率も明示する。
+第1項の普遍的な $(3,3,4)$ 障害と第2項の二次 Gr\"obner 基底による正確な境界を、
+増大仮定を外した存在問題の中心として扱う。
+
+この定理は全ての正則テンソルの分類ではない。
+例えば $(3,4,4)$ は二次 Gr\"obner 基底によって存在が分かるが
+\eqref{ng:arithmetic-main} を満たさない。
+$(3,4,5)$ は逆に楕円 helix で実現できるが、その変異軌道のどこにも
+二次 Gr\"obner 基底を持つ正則ポテンシャルはない。
+$(3,4,6),(3,5,6),(4,4,7)$ の存在は、本稿の定理からは決まらない。
+
+証明は、まず Hilbert 行列から数値的境界を読み、次にその数値条件が十分でない
+最小の例を六点配置で説明し、その後に二つの構成法を与える順に進む。
+楕円構成では、無限に多くの mutation の階数正値性を一つの整数二次不等式にする。
+最後に、同じ算術条件が可換曲面への圏の埋め込みを妨げることを示す。
+
+\subsection{先行研究と本稿の位置}
+
+Bocklandt \cite{Bocklandt} は次数付き3-Calabi--Yau 代数のポテンシャル表示、
+標準複体、Hilbert 行列および Gr\"obner 基底による十分条件を与えた。
+本稿はこの一般理論を三角箙に適用するだけでなく、二次 Gr\"obner 基底による
+構成の限界を任意の基底・項順序に対して決定する。
+同論文 Theorem~5.5 は $k$ 頂点の巡回箙上で次数 $d=\ell k$, $\ell\ge2$ を扱い、
+ここで問題にする三頂点・三次の場合 $\ell=1$ は含まない。
+また、同論文 Remark~5.6 の末尾で述べられた、未証明の数値的正値性の十分性の見通しに対し、
+$(3,3,4)$ が反例になることを全次数の正値性計算とともに示す。
+これは同論文の証明済みの定理に対する反例という意味ではない。
+
+不変量 $C$ と三頂点箙の変異降下は Beineke--Br\"ustle--Hille
+\cite{BBH} の Markov 方程式による研究と共通する。
+正則性の変異不変性には、単なる導来同値より強い
+Keller--Yang \cite[Theorem~6.2]{KY} の0次集中保存定理を用いる。
+Gaddis--Rogalski \cite[Proposition~2.4]{GR} は、まさに本稿の有向三角箙について、
+GK 次元3の三次 Calabi--Yau ポテンシャルが存在する条件を $C=0$ と決定している。
+この Markov 型の存在分類は本稿の新しい結果ではない。
+増大の判定には Reyes--Rogalski \cite[Proposition~2.8 and Theorem~1.3]{ReyesRogalskiGrowth2019}
+の一般的な行列 Hilbert 級数の理論もある。
+本稿の主たる対象は、多項式増大の仮定を外した領域である。
+
+楕円曲線からの非可換射影平面の構成は Artin--Tate--Van den Bergh
+および Bondal--Polishchuk に始まる \cite{ATV1990,BondalPolishchuk1993}。
+Chan--Nyman \cite{CN} は安定束の評価写像と楕円 helix の理論を発展させた。
+さらに \cite{CN26} は非等生成の三周期の場合の Hilbert 級数、階数漸化式、
+noetherian 性と増大の関係を扱う。原始格子類の三つの行列式の実現条件は、
+\"Ozt\"urk \cite[Proposition~2.3(i) and Corollary~2.4]{Ozturk2025} の
+トーラス上の三曲線の交点数判定と同値であり、中国剰余定理による証明も既知である。
+本稿で加えるのは、三周期漸化式の行列式平面上で全階数の正値錐を正確に求め、
+この既知の算術判定を、指定した Weierstra\ss\ 曲線上の非常に強い helix の存在と
+通常の Ginzburg 正則ポテンシャルへ結び付けることである。
+二周期の補題は同じ既知の整数格子判定の直接の帰結として、
+Chan--Nyman \cite[Propositions~6.2--6.3]{CNTwo} の奇数 gcd の十分条件との比較のために記す。
+
+球面 helix から directed category の非巡回 helix への移行には
+大川--植田 \cite[Theorem~5]{OU}、そこから通常の Ginzburg dg 代数への同定には
+Keller \cite[Theorem~6.10]{KellerCompletion} を用いる。
+必要なのは前向き Hom の0次集中である。
+AS-regular という名称に増大条件を含める文献もあるため、指数増大の領域では
+成長条件を課さない Ginzburg 正則性を一貫して用いる。
+次数付き twisted Calabi--Yau 性と generalized AS-regular 性の対応は、
+\cite[Theorem~5.15]{ReyesRogalskiAS2022} による。ここでは次数0の代数 $k^3$ が分離的なので
+同定に必要な仮定を満たす。
+特異種数一曲線の拡張では Burban--Kreu\ss ler \cite{BKsingular}、
+Bodnarchuk--Drozd--Greuel \cite{BDG}、Kodaira cycle における原始性には
+Opper \cite{Opper} の分類・推移性を用いる。
+これらの既知の構造定理と、本稿で証明する数値判定・障害とを区別する。
+
+\section{正則性から Hilbert 行列へ}
+
+\subsection{規約と有限重み複体}
+
+$X=k^a:0\to1$, $Y=k^b:1\to2$, $Z=k^c:2\to0$ とし、
+道は移動する順に左から右へ書く。
+\[
+ W=\sum T_{ijk}x_i y_j z_k\in X\otimes Y\otimes Z,
+ \qquad A_W=kQ/(\partial_\alpha W)
+\]
+とおく。Ginzburg dg 代数 $\Gamma_W$ の生成元は通常矢印、逆矢印、頂点ループであり、
+コホモロジー次数と補助重みはそれぞれ
+\[
+ (|\alpha|,|\alpha^*|,|t_i|)=(0,-1,-2),\qquad
+ (\wt\alpha,\wt\alpha^*,\wt t_i)=(1,2,3).
+\]
+微分は $d\alpha=0$, $d\alpha^*=\partial_\alpha W$,
+\[
+ dt_i=\sum_{s(\alpha)=i}\alpha\alpha^*
+      -\sum_{t(\alpha)=i}\alpha^*\alpha
+\]
+である。$W$ が \emph{正則} とは $H^j(\Gamma_W)=0$ $(j<0)$ であることとする。
+
+\begin{lemma}\label{ng:generality}
+完備版と非完備版の正則性は同値である。各重み $q$ までの負コホモロジー消滅は
+係数空間の Zariski 開条件であり、一つの正則点があれば very general な点が正則である。
+\end{lemma}
+\begin{proof}
+重みは正で微分に保存され、固定重みの複体は有限次元である。
+道長と重みは相互に定数倍で比較できるため完備化の位相は等しい。
+直和と直積の各重みコホモロジーは同じであり、ベクトル空間の直積の完全性が
+完備化の主張を与える。固定重みの微分行列は係数に多項式的に依存する。
+複体の完全性は隣接する二つの階数の和が中央の次元に等しいという開条件である。
+全重みについての可算交叉を取れば最後の主張を得る。
+\end{proof}
+
+
+正則性は各 flattening、例えば $Z^\vee\to X\otimes Y$ の単射性を強制する。
+核の非零元は、重み2の逆矢印の非境界サイクルを与えるからである。
+また標準 potential 余代数の cobar は $\Gamma_W$ である。
+従って正則なら $A_W$ は Koszul であり、標準の線形 potential 複体は完全である。
+逆にこの複体の完全性から cobar の比較によって正則性が従う。
+この対応は Gr\"obner 構成で用いる \cite[Lemma~5.1]{Bocklandt} の判定と
+本稿の正則性を結びつける。
+
+\subsection{数値的必要条件}
+
+\begin{proposition}\label{ng:hilbert}
+正則なら、隣接行列 $M$ と Hilbert 行列は
+\begin{gather*}
+ M=\begin{pmatrix}0&a&0\\0&0&b\\c&0&0\end{pmatrix},\qquad
+ H_{A_W}(t)=(I-Mt+M^{\mathsf T}t^2-It^3)^{-1},\\
+ \det(I-Mt+M^{\mathsf T}t^2-It^3)
+ =(1-s)(1+(C-2)s+s^2),\qquad s=t^3
+\end{gather*}
+を満たす。特に $C\leq0$ である。
+\end{proposition}
+\begin{proof}
+最初の等式は Bocklandt \cite[Theorem~4.6]{Bocklandt} の Hilbert 行列の公式であり、
+本稿の正則性のもとでは固定重みの Euler 特性からも得られる。
+分母を $D(s)$ と書けば、代表成分は
+\begin{equation}\label{ng:inverse-entries}
+ H_{00}=\frac{1+(b^2-2)s+s^2}{D(s)},\quad
+ H_{01}=\frac{t(a+(bc-a)s)}{D(s)},\quad
+ H_{02}=\frac{t^2(ab-c+cs)}{D(s)}.
+\end{equation}
+他の成分は巡回置換で得られる。
+
+$C>4$ なら $1+(C-2)s+s^2$ は $(-1,0)$ に根を持つ。
+逆行列の少なくとも一成分に絶対値1未満の極があり、正実軸の同じ半径には極がない。
+非負係数の級数についての Pringsheim の定理に反する。
+$C=4$ の場合、$S=a^2+b^2+c^2$ とおくと
+\[
+ \tr H=\frac{3+(S-6)s+3s^2}{(1-s)(1+s)^2}.
+\]
+$S\ne12$ では $s=-1$ の二重極から非零の $(-1)^n n$ 項が生じ、
+$s=1$ の単純極ではこれを補えない。$S=12$ の正整数解は $(2,2,2)$ だけである。
+一般の $2\times2\times2$ テンソルは二つの行列を同時対角化して
+$x_0y_0z_0+x_1y_1z_1$ にできる。このとき $0$ から始まる三文字の商の次元は2であり、
+Hilbert 行列が要求する1に反する。上半連続性により特殊なテンソルでも次元は減らない。
+
+$0<C<4$ とし $a\le b\le c$ とする。$a=1$ なら
+$C=1+(b-c)^2+bc$ から唯一の解は $(1,1,1)$、$a=2$ なら $C=4+(b-c)^2\ge4$。
+$a\ge3$ かつ $2c\le ab$ なら
+\begin{equation}\label{ng:reduced-bound}
+ C\le a^2-(a-2)b^2\le a^2(3-a)\le0
+\end{equation}
+で矛盾する。それ以外は $c'=ab-c=(a^2+b^2-C)/c$ により
+正の整数の和を減らして降下できる。しかし $(1,1,1)$ のどの変異も0を含むので、
+そこへ非自明な正整数の降下辺は入らない。
+最後の $(1,1,1)$ は $W=xyz$ でも $W=0$ でも Hilbert 式を満たさない。
+\end{proof}
+
+\subsection{変異と増大}
+
+\begin{proposition}\label{ng:mutation}
+正則ポテンシャルの存在は置換と $(a,b,c)\mapsto(a,b,ab-c)$ に関して不変である。
+$C\le0$ の各軌道には、置換を除き
+\[
+ 3\le a\le b\le c,\qquad 2c\le ab
+\]
+を満たす唯一の最小代表がある。
+\end{proposition}
+\begin{proof}
+Keller--Yang の0次集中保存定理 \cite[Theorem~6.2]{KY} を完備版に適用する。
+単射 flattening の像を $R\subset X\otimes Y$ とすると、premutation の二次項が
+$Z$ と $R$ を非退化に対にする。これを除くと次元 $ab-c$ の矢印空間と
+三次ポテンシャルが残る。逆の変異も同じ操作であり、
+補題\ref{ng:generality}によって非完備版に戻る。反転には反対代数を取る。
+
+$C\le0$ では全成分は3以上である。$2c>ab$ なら $0<ab-c<c$ で和が減る。
+昇順の三つ組で最大成分以外を変異すると和は増えるので、下向き辺は高々一本である。
+異なる二つの最小代表を結ぶ単純な道の最高点には二本の下向き辺が必要となり、矛盾する。
+\end{proof}
+
+\begin{proposition}[既知の Hilbert 公式からの増大判定]\label{ng:growth}
+正則性のもとで、多項式増大は $C=0$ と同値である。
+$C=0$ なら $\GKdim A_W=3$、$C<0$ なら
+\[
+ \lambda=\frac{2-C+\sqrt{C(C-4)}}2>1
+\]
+に対し、各固定頂点の道長 $3m$ の次元は正の定数倍の $\lambda^m$ に漸近する。
+\end{proposition}
+\begin{proof}
+$C=0$ では $D(s)=(1-s)^3$ で、対角分子の $s=1$ における値は正である。
+次数別次元は二次、累積次元は三次に増大する。
+$C<0$ では最も小さい正の極 $s=\lambda^{-1}$ が単純であり、
+\eqref{ng:inverse-entries}の対角分子はそこで正である。部分分数分解が漸近式を与える。
+\end{proof}
+
+\section{六点配置が与える普遍的な非存在}
+
+\subsection{三十個の双対元}
+
+\begin{theorem}\label{ng:334}
+全ての $W\in k^3\otimes k^3\otimes k^4$ について
+\[
+ \dim(A_W)_{5,02}\ge30,\qquad
+ \dim H^{-1}(\Gamma_W)_{5,02}\ge1.
+\]
+従ってこの型には正則ポテンシャルがない。
+\end{theorem}
+\begin{proof}
+まず $W$ を一般に取る。収縮写像とその像を
+\[
+ m_W:Z^*\longrightarrow X\otimes Y,
+ \qquad m_W(\zeta)=(\operatorname{id}_X\otimes
+ \operatorname{id}_Y\otimes\zeta)(W),
+ \qquad B=m_W(Z^*)
+\]
+とおく。一般の $W$ では $m_W$ は単射で、$B$ は一般の4次元部分空間である。
+従って
+\[
+ D=(X\otimes Y)/B,\qquad \dim D=5,
+ \qquad D^*=B^\perp\subset X^*\otimes Y^*
+\]
+となる。
+
+Segre 多様体
+\[
+ S=\mathbb P(X^*)\times\mathbb P(Y^*)
+ \ \subset\ \mathbb P(X^*\otimes Y^*)\cong\mathbb P^8
+\]
+は次元4、次数 $\binom42=6$ である。
+一般の $\mathbb P(D^*)\cong\mathbb P^4$ との交わりは、相異なる6点
+\begin{equation}\label{ng:334-sixpoints}
+ S\cap\mathbb P(D^*)
+ =\{[p_1],\ldots,[p_6]\},\qquad
+ p_i=\xi_i\otimes\eta_i\in D^*,
+ \quad \xi_i\in X^*,\quad\eta_i\in Y^*
+\end{equation}
+からなる。
+
+この6点は $\mathbb P(D^*)$ 内で線形一般位置にある。
+そのことを確認するため、$\mathbb P(D^*)$ を切り出す4枚の一般超平面のうち、
+最初の3枚で $S$ を切る。
+Bertini の定理と随伴公式により、得られる曲線
+$E\subset\mathbb P^5$ は滑らかな連結楕円曲線である。
+実際、$H=\mathcal O_S(1,1)$ とおけば $K_S=-3H$ なので $K_E=0$ であり、
+$\deg\mathcal O_E(1)=H^4=6$ である。
+また線形切断の Koszul 解像と K\"unneth 公式から
+\[
+ H^0(E,\mathcal O_E(1))
+ \cong H^0(S,H)/\langle\text{最初の3枚の超平面の方程式}\rangle
+\]
+であり、その次元は $9-3=6$ である。従って $E\subset\mathbb P^5$ は線形正規である。
+最後の超平面が切り出す因子を $\Delta=p_1+\cdots+p_6$ と書くと、
+各 $i$ について
+\[
+ h^0\bigl(E,\mathcal O_E(1)(-\Delta+p_i)\bigr)
+ =h^0\bigl(E,\mathcal O_E(p_i)\bigr)=1.
+\]
+従って、6点のうち任意の5点を含む $\mathbb P^5$ の超平面は、
+この最後の超平面に限られる。つまり任意の5点は $\mathbb P(D^*)$ 全体を張る。
+このため代表元 $p_i$ をそれぞれ非零定数倍して、
+\begin{equation}\label{ng:334-frame}
+ p_1,\ldots,p_5\text{ は }D^*\text{ の基底},
+ \qquad p_6=p_1+\cdots+p_5
+\end{equation}
+とできる。
+
+さらに一般の $B$ は非零の階数1のテンソルを含まない。
+これは $\mathbb P(B)\cong\mathbb P^3$ が、双対側の Segre 多様体
+\[
+ \mathbb P(X)\times\mathbb P(Y)\subset\mathbb P(X\otimes Y)\cong\mathbb P^8
+\]
+と交わらないことを意味する。その Segre 多様体の次元は4であり、
+$3+4<8$ なので一般の $\mathbb P^3$ はこれと交わらない。
+従って
+\begin{equation}\label{ng:334-no-rank-one}
+ \zeta\ne0\quad\Longrightarrow\quad
+ \rk m_W(\zeta)\geq2.
+\end{equation}
+ここでは $X\otimes Y$ の元を写像 $Y^*\to X$ とみなしている。
+以上の条件はそれぞれ非空な開条件なので、一般の $W$ に対して同時に成立する。
+
+\smallskip
+\noindent\textbf{異なる2点から得られる双対元。}
+
+収縮による双線形写像を
+\[
+ \tau:X^*\times Y^*\longrightarrow Z,
+ \qquad \tau(\xi,\eta)
+ =(\xi\otimes\eta\otimes\operatorname{id}_Z)(W)
+\]
+と書く。$p_i\in B^\perp$ であることは $\tau(\xi_i,\eta_i)=0$ と同値である。
+そこで
+\[
+ U_i=\tau(X^*,\eta_i)\subset Z,
+ \qquad V_j=\tau(\xi_j,Y^*)\subset Z
+\]
+とおくと、$\dim U_i\leq2$、$\dim V_j\leq2$ である。
+
+交わり \eqref{ng:334-sixpoints} は有限なので、$i\ne j$ なら
+$[\xi_i]\ne[\xi_j]$ かつ $[\eta_i]\ne[\eta_j]$ である。
+例えば $[\xi_i]=[\xi_j]$ なら、2点を結ぶ Segre 多様体上の直線が
+$\mathbb P(D^*)$ に含まれてしまう。
+また $i\ne j$ に対して
+\[
+ \tau(\xi_j,\eta_i)\ne0
+\]
+である。零であれば $[\xi_j\otimes\eta_i]$ も交わりに属し、
+$[\xi_j\otimes\eta_j]$ と結ぶ直線が再び交わりに含まれてしまうからである。
+この非零元は $U_i\cap V_j$ に属するため、
+\[
+ \dim(U_i+V_j)\leq2+2-1=3.
+\]
+$\dim Z=4$ なので、各順序付きの組 $i\ne j$ に対して
+\begin{equation}\label{ng:334-zeta}
+ 0\ne\zeta_{ij}\in(U_i+V_j)^\perp\subset Z^*
+\end{equation}
+を選べる。
+
+長さ5の道は $XYZXY$ の型である。
+2か所の $XY$ の関係を先に割ると $D\otimes Z\otimes D$ が得られる。
+残る関係の空間は
+\[
+ \mathcal L\otimes D+D\otimes\mathcal R,
+\]
+ただし $\mathcal L\subset D\otimes Z$ は
+$X\otimes\langle\partial_\xi W:\xi\in X^*\rangle$ の像、
+$\mathcal R\subset Z\otimes D$ は
+$\langle\partial_\eta W:\eta\in Y^*\rangle\otimes Y$ の像である。
+ここで $\partial_\xi W\in Y\otimes Z$、
+$\partial_\eta W\in Z\otimes X$ は巡回微分を表す。
+従って
+\begin{equation}\label{ng:334-geometric-quotient}
+ (A_W)_{5,02}
+ \cong
+ \frac{D\otimes Z\otimes D}
+ {\mathcal L\otimes D+D\otimes\mathcal R}.
+\end{equation}
+
+各 $i\ne j$ に対して
+\[
+ F_{ij}=p_i\otimes\zeta_{ij}\otimes p_j
+ \in D^*\otimes Z^*\otimes D^*
+\]
+とおく。$p_i=\xi_i\otimes\eta_i$ と $\zeta_{ij}(U_i)=0$ により、
+$F_{ij}$ は $\mathcal L\otimes D$ を零に送る。
+同様に $p_j=\xi_j\otimes\eta_j$ と $\zeta_{ij}(V_j)=0$ により、
+$D\otimes\mathcal R$ も零に送る。
+従って $F_{ij}$ は \eqref{ng:334-geometric-quotient} の商の双対元を定める。
+
+\smallskip
+\noindent\textbf{30個の元の線形独立性。}
+
+まず $i\ne j$ なら $\zeta_{ij}$ と $\zeta_{ji}$ は比例しない。
+比例すると仮定し、その共通の非零方向を $\zeta$ とする。
+\eqref{ng:334-zeta} の条件から
+\[
+ m_W(\zeta)(\eta_i)=0,
+ \qquad m_W(\zeta)(\eta_j)=0
+\]
+となる。$\eta_i,\eta_j$ は線形独立なので
+$\rk m_W(\zeta)\leq1$ となり、\eqref{ng:334-no-rank-one} と矛盾する。
+
+いま線形関係
+\[
+ \sum_{i\ne j}\lambda_{ij}
+ p_i\otimes\zeta_{ij}\otimes p_j=0
+\]
+があるとする。\eqref{ng:334-frame} を使って最初と最後の因子を
+基底 $p_1,\ldots,p_5$ で展開すると、各 $r=1,\ldots,5$ に対し
+両端が $p_r,p_r$ となる成分は
+\[
+ \lambda_{r6}\zeta_{r6}+\lambda_{6r}\zeta_{6r}=0
+\]
+である。2つの $\zeta$ は線形独立だから、
+$\lambda_{r6}=\lambda_{6r}=0$ となる。
+残る関係は $1\leq i,j\leq5$、$i\ne j$ の項だけであり、
+$p_1,\ldots,p_5$ が基底かつ $\zeta_{ij}\ne0$ であることから
+全ての $\lambda_{ij}$ が零となる。
+これで $6\cdot5=30$ 個の $F_{ij}$ の線形独立性が示された。
+従って一般の $W$ に対して
+\begin{equation}\label{ng:334-geometric-bound}
+ \dim_k(A_W)_{5,02}\geq30
+\end{equation}
+である。
+
+\smallskip
+\noindent\textbf{全ポテンシャルへの帰結。}
+
+固定した道の基底で道長5の関係を並べると、その係数は $W$ の係数の多項式となる。
+従って $(A_W)_{5,02}$ の次元は上半連続であり、一般点で最小となる。
+\eqref{ng:334-geometric-bound} は、この次元が任意の $W$ に対して30以上であることを含意する。
+
+重み5、始点0、終点2の Ginzburg 複体の次元は
+\[
+ 0\longrightarrow k^8\longrightarrow k^{163}
+ \longrightarrow k^{450}\longrightarrow k^{324}\longrightarrow0
+\]
+であり、右端を次数0とする。次数 $-3$ の基底は $t_0z_j^*,z_j^*t_2$。
+それらの微分における $x_1x_1^*z_j^*$ と $z_j^*y_1^*y_1$ の係数を順に見ると、
+左端の微分は $W$ によらず単射である。
+Euler 特性が29であるため
+$h^{-1}=h^0+h^{-2}-29\ge1$ となる。
+\end{proof}
+
+\begin{corollary}\label{ng:numerical-obstruction}
+正則性の必要条件は $C=0$ または $C\le-7$ である。
+\end{corollary}
+\begin{proof}
+最小代表で \eqref{ng:reduced-bound} を用いる。
+$a\ge4$ なら $C\le-16$、$a=3,b\ge4$ なら $C\le-7$。
+$a=b=3$ では $c=3,4$ だけで、それぞれ $C=0,-2$ である。
+後者を定理\ref{ng:334}と変異不変性で除く。
+\end{proof}
+
+\subsection{数値的正値性は十分でない}
+
+上の非存在は Hilbert 行列の係数が負になるためではない。
+$M$ を $(3,3,4)$ の隣接行列、$H=(I-Mt+M^{\mathsf T}t^2-It^3)^{-1}$ とする。
+
+\begin{proposition}\label{ng:positivity}
+$H$, $(M^{\mathsf T}-tI)H$, $(M-M^{\mathsf T}t-t^2I)H$ の全係数は非負である。
+従って Bocklandt の三つの数値的条件はポテンシャルの存在に十分でない。
+\end{proposition}
+\begin{proof}
+$D=(1-s)(1-4s+s^2)$, $D^{-1}=\sum d_ns^n$ とすると
+$d_0=1,d_1=5$, $d_n=4d_{n-1}-d_{n-2}+1$ であり、帰納的に $d_n\ge3d_{n-1}>0$。
+三つの分子行列は順に
+\[
+\begin{pmatrix}
+1+7s+s^2&t(3+9s)&t^2(5+4s)\\
+t^2(9+3s)&1+14s+s^2&t(3+9s)\\
+t(4+5s)&t^2(9+3s)&1+7s+s^2
+\end{pmatrix},
+\]
+\[
+\begin{pmatrix}
+t(15+13s-s^2)&t^2(33+3s)&4+23s\\
+3+12s&t(8+13s-s^2)&t^2(12+3s)\\
+t^2(23+4s)&3+33s&t(8+20s-s^2)
+\end{pmatrix},
+\]
+\[
+\begin{pmatrix}
+t^2(10-18s-s^2)&3+3s-18s^2&t(5-6s-8s^2)\\
+t(9-15s-6s^2)&t^2(17-32s-s^2)&3+3s-18s^2\\
+4-3s-10s^2&t(9-15s-6s^2)&t^2(10-18s-s^2)
+\end{pmatrix}.
+\]
+最初の二つは直ちに非負である。最後の行列の六種類の分子を
+表示順に $10-18s-s^2$, $3+3s-18s^2$, $5-6s-8s^2$,
+$9-15s-6s^2$, $17-32s-s^2$, $4-3s-10s^2$ と取る。
+$D$ で割った $s$ の係数は $32,18,19,30,53,17$、
+$n\ge2$ の係数はそれぞれ
+$\frac{35}{9}d_n,d_n,\frac{19}{9}d_n,\frac{10}{3}d_n,
+\frac{56}{9}d_n,\frac{17}{9}d_n$ 以上である。
+同文献における最後の符号を $+t^2I$ と解釈しても、非負な $2t^2H$ を加えるだけである。
+\end{proof}
+
+\subsection{一般点での障害の大きさ}
+
+非存在の証明には計算機は不要であるが、障害の正確な大きさも確定できる。
+\begin{proposition}\label{ng:334-exact}
+一般の $(3,3,4)$ テンソルの重み5、端点 $02$ における
+コホモロジー次元は $(h^{-3},h^{-2},h^{-1},h^0)=(0,0,1,30)$ である。
+\end{proposition}
+\begin{proof}
+添字を0から取り、
+\begin{align*}
+W_0={}&x_0y_1z_0+x_0y_2z_1+x_1y_0z_2+x_1y_2z_3\\
+&+x_2y_0(z_0+z_1+z_2+z_3)
+ +x_2y_1(2z_0+3z_1+5z_2+7z_3)
+\end{align*}
+を用いる。定理\ref{ng:334}の複体を通常の道の基底で書き、
+graded Leibniz 則で微分を構成すると、$\QQ$ 上の階数は順に $8,155,294$ となる。
+独立に実行できる証明書 \texttt{code/numerical/weight5\_complex.py} は
+全ての基底語、微分、$d^2=0$ および有理数階数を定義から生成する。
+従ってこの点で主張の次元を得る。定理\ref{ng:334}の普遍下界と
+コホモロジー次元の上半連続性を合わせれば一般点の等式になる。
+\end{proof}
+
+\section{二次 Gr\"obner 基底による構成の正確な境界}
+
+\subsection{禁止二文字のグラフによる必要条件}
+
+\begin{theorem}\label{ng:pbw}
+正の整数 $a\le b\le c$ に対して、ある矢印基底と admissible な道の項順序で
+Jacobian ideal が二次 Gr\"obner 基底を持つ Ginzburg 正則ポテンシャルが存在するための
+必要十分条件は $3\le a$ および $c\le(a-2)(b-2)+2$ である。
+Gr\"obner 基底が元の巡回微分そのものであることは仮定しない。
+\end{theorem}
+\begin{proof}[必要性の証明]
+必要性を示す。正則性より三つの flattening は単射なので、
+$XY,YZ,ZX$ 型の関係空間の次元はそれぞれ $c,a,b$ である。
+従って reduced quadratic Gr\"obner basis の先頭単項式の集合を
+\[
+ F_{XY}\subset\mathcal X\times\mathcal Y,\quad
+ F_{YZ}\subset\mathcal Y\times\mathcal Z,\quad
+ F_{ZX}\subset\mathcal Z\times\mathcal X
+\]
+と書くと、その要素数はそれぞれ $c,a,b$ である。
+ここで $\mathcal X,\mathcal Y,\mathcal Z$ は選んだ矢印基底である。
+
+これらの基底記号を頂点、先頭二文字を辺とする有向グラフを考える。
+これは元の三頂点の箙とは異なるグラフである。
+記号 $u$ の入次数と出次数を $d^-(u),d^+(u)$ とし、
+\[
+ O_Y=\sum_{y\in\mathcal Y}d^-(y)d^+(y)
+\]
+とおく。これは $XY$ 型と $YZ$ 型の先頭項の重なりの個数である。
+商代数の基底は、禁止された二文字を含まない道からなるので、包除原理により
+\[
+ \dim(A_W)_{3,00}=abc-c^2-a^2+O_Y.
+\]
+一方、命題\ref{ng:hilbert}の Hilbert 行列の $t^3$ の係数は
+\[
+ M^3-MM^{\mathsf T}-M^{\mathsf T}M+I
+\]
+であり、その $(0,0)$ 成分は $abc-a^2-c^2+1$ である。
+従って $O_Y=1$ となる。巡回置換も合わせると
+\begin{equation}\label{ng:pbw-overlap}
+ \sum_{x\in\mathcal X}d^-(x)d^+(x)
+ =\sum_{y\in\mathcal Y}d^-(y)d^+(y)
+ =\sum_{z\in\mathcal Z}d^-(z)d^+(z)=1.
+\end{equation}
+
+各和の項は非負整数である。従って各矢印群には入次数と出次数がともに正の記号が
+ちょうど一つだけあり、その入次数・出次数はともに1である。
+これを混合記号と呼ぶ。他の記号は、入次数0の始点、出次数0の終点、孤立点のいずれかである。
+
+命題\ref{ng:hilbert}の $C\le0$ から $a,b,c\geq3$ である。
+$\mathcal X$ には $b$ 本の辺が入り、混合記号に入るのは1本だけなので、
+純粋な終点が少なくとも一つある。従って純粋な始点の数は高々 $a-2$ である。
+同様に $\mathcal Y$ には純粋な始点が少なくとも一つあり、
+純粋な終点の数は高々 $b-2$ である。
+
+$F_{XY}$ の辺は、純粋な始点から純粋な終点に向かう辺、
+$\mathcal X$ の混合記号から出る唯一の辺、
+$\mathcal Y$ の混合記号に入る唯一の辺のいずれかである。
+最後の二種類で同じ辺を重複して数えても上界には影響しない。
+よって
+\[
+ c=|F_{XY}|\leq(a-2)(b-2)+2
+\]
+が必要である。
+\end{proof}
+
+\subsection{先頭項を保つ二つの操作}
+
+構成には次の形の Bocklandt の判定 \cite[Lemma~5.1]{Bocklandt} を使う。
+巡回微分の先頭項が相異なり、二文字の重なりが頂点ごとに一つで、
+それが当該頂点から読んだポテンシャルの先頭閉路に等しいとする。
+さらに各矢印方向に、どの先頭二文字の末尾にもならない矢印が存在するとする。
+このとき巡回微分の標準恒等式が全 ambiguity を解消し、
+標準 potential 複体の最後の写像の単射性を未使用の末尾矢印で確認できる。
+従ってポテンシャルは正則である。
+
+\begin{lemma}\label{ng:pbw-step}
+上の条件を満たす $W$ と、末尾に使われない矢印 $x,y,z$ に対し、
+新しい三方向の矢印 $X,Y,Z$ を加えた
+\[
+ W^+=W+xYZ+XyZ+XYz
+\]
+も同じ条件を満たす。
+\end{lemma}
+\begin{proof}
+新矢印を同方向の全ての旧矢印より小さくする。
+旧微分の先頭項は変わらず、新微分の先頭項は $yZ,zX,xY$ となる。
+新しい末尾は新矢印で、全先頭項の先頭は旧矢印であるため、
+新しい先頭項を左に置く重なりはない。
+旧先頭項は $x,y,z$ で終わらないため、右に置く重なりもない。
+旧先頭閉路と未使用の末尾矢印は保たれるので判定が使える。
+\end{proof}
+
+種となる $(3,n,n)$ 型を、添字1から
+\begin{align*}
+ U_n={}&x_1y_2z_n+\sum_{j=3}^n x_1y_jz_{j-1}
+ +x_2y_3z_1+x_2y_1z_n\\
+ &+x_3y_1z_{n-1}+x_3y_2z_{n-2}
+ +\sum_{j=4}^n x_3y_jz_{j-3}
+\end{align*}
+で与える。各方向で添字の小さい矢印を大きくする deglex 順序に関し、
+先頭項は
+\[
+\begin{array}{c|l}
+\partial_{x_1},\partial_{x_2},\partial_{x_3}&y_2z_n, y_1z_n, y_1z_{n-1}\\
+\partial_{y_1},\partial_{y_2},\partial_{y_3}&z_{n-1}x_3, z_{n-2}x_3, z_1x_2\\
+\partial_{y_j}, j\ge4&z_{j-3}x_3\\
+\partial_{z_1},\partial_{z_n}&x_2y_3, x_1y_2\\
+\partial_{z_k}, 2\le k\le n-1&x_1y_{k+1}
+\end{array}
+\]
+である。重なりは $x_1y_2z_n,y_1z_{n-1}x_3,z_1x_2y_3$ だけであり、
+末尾に $x_1,y_1,z_1$ は現れない。
+$n=b-a+3$ と取り、補題\ref{ng:pbw-step}を $a-3$ 回適用すれば、
+全ての $(a,b,b)$ $(3\le a\le b)$ を得る。
+
+\begin{lemma}\label{ng:rectangle}
+$a,b\ge4$, $a+b-3\le c\le(a-2)(b-2)+2$ なら、上の判定を満たすポテンシャルがある。
+\end{lemma}
+\begin{proof}
+$p=a-2,q=b-2$ とし、$p\times q$ 長方形から $c-2$ 個のセルを選んだ集合 $D$ を取る。
+ただし第1行全体、第1列の最初の $p-1$ 個、最後のセル $(p,q)$ を含める。
+指定セルは $p+q-1$ 個なので仮定はちょうどこの選択を可能にする。
+矢印を $(H_1,\ldots,H_p,m,t)$, $(S,\eta,L_1,\ldots,L_q)$,
+$(h,v,z_{ij}:(i,j)\in D)$ と名づけ、
+\begin{align*}
+ W_D={}&\sum_D H_iL_jz_{ij}+H_1\eta v+mL_qh
+ +\sum_{i=2}^pH_iSz_{i-1,1}\\
+ &+mSv+tSz_{p,q}+t\eta h+\sum_{j=1}^{q-1}tL_jz_{1,j+1}
+\end{align*}
+とする。第1、第2方向は表示順に大きくし、第3方向は
+$h>z_{p,q}>v>$ 残り、残りは列番号が大きい順とする。
+先頭項の全一覧は
+\[
+\begin{array}{c|l}
+\partial_{H_1},\partial_{H_i} (i\ge2)&\eta v, Sz_{i-1,1}\\
+\partial_m,\partial_t&Sv, Sz_{p,q}\\
+\partial_S,\partial_\eta&z_{p,q}t, ht\\
+\partial_{L_j} (j<q),\partial_{L_q}&z_{1,j+1}t, hm\\
+\partial_h,\partial_v,\partial_{z_{ij}}&mL_q, H_1\eta, H_iL_j
+\end{array}
+\]
+である。重なりは $H_1\eta v,Sz_{p,q}t,hmL_q$ の三つだけであり、
+各始点の先頭閉路に等しい。末尾 $H_1,S,h$ は使われない。
+従って判定を適用できる。
+\end{proof}
+
+\begin{proof}[定理\ref{ng:pbw}の十分性の証明]
+$c=b$ は既に扱った。$c>b$ なら $a\ge4$ である。
+$d=c-b\ge1$, $k=\max(0,a+b-c-3)$ とする。
+$k=0$ なら補題\ref{ng:rectangle}を直接適用する。
+$k>0$ なら
+\[
+(a',b',c')=(a-k,b-k,c-k)=(d+3,b-a+d+3,b-a+2d+3)
+\]
+は $a',b'\ge4$, $c'=a'+b'-3$ と
+$(a'-2)(b'-2)+2-c'=d(b-a)+d^2\ge0$ を満たす。
+この型の構成に同時拡大を $k$ 回施せばよい。
+\end{proof}
+
+\begin{corollary}\label{ng:pbw-orbit}
+$C\le0$ の変異軌道内のどこかに二次 Gr\"obner 基底を持つ正則ポテンシャルが
+存在することは、その唯一の最小代表が定理\ref{ng:pbw}の不等式を満たすことと同値である。
+\end{corollary}
+\begin{proof}
+十分性は自明である。必要性には PBW 領域が降下で閉じることを見ればよい。
+$c\le ab-2a-2b+6$ と $2c>ab$ のもとで
+$h=ab-c\ge2a+2b-6\ge b$ かつ $h<c$。
+従って降下先も昇順で同じ PBW 上界を満たす。
+\end{proof}
+
+Gaddis--Rogalski \cite[Proposition~2.4]{GR} の $C=0$ の存在証明も、この変異法による。
+最小代表 $(3,3,3)$ では三変数多項式環の三周期被覆、すなわち
+$W=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)x_{\sigma(0)}y_{\sigma(1)}z_{\sigma(2)}$
+を用いてもよい。この例と変異で全ての Markov 等号型の存在を得る。
+
+\section{楕円 helix の算術的存在判定}
+
+\subsection{二つの原始性を同時に満たす整数解}
+
+\begin{lemma}[\"Ozt\"urk の三曲線判定]\label{ng:lattice}
+\cite[Proposition~2.3(i) and Corollary~2.4]{Ozturk2025} の条件を行列式の言葉で書くと、
+次のようになる。正整数 $A,B,H$ に対し、原始ベクトル $w_0,w_1,w_2\in\ZZ^2$ で
+$\det(w_0,w_1)=A$, $\det(w_1,w_2)=B$, $\det(w_0,w_2)=H$ を満たすものがあることは、
+\[
+ \gcd(A,B)=\gcd(B,H)=\gcd(H,A),\qquad
+ \neg\bigl(v_2(A)=v_2(B)=v_2(H)>0\bigr)
+\]
+と同値である。
+\end{lemma}
+\begin{proof}
+$w_0=(1,0)$ とすると $w_1=(u,A),w_2=(v,H)$ であり、条件は
+\[
+ Hu-Av=B,\qquad \gcd(u,A)=\gcd(v,H)=1
+\]
+になる。各ベクトルを第1基底として同じ議論をすることで gcd の等式が必要になる。
+三数の2進付値が同じ正数なら $u,v$ は奇数で、共通の2冪で割った等式の
+左辺は偶数、右辺は奇数になり矛盾する。
+
+逆に共通 gcd を $g$ とし $A=gA',B=gB',H=gH'$ とする。
+三つの素数部分 $A',B',H'$ は対ごとに互いに素である。
+$H'u_0-A'v_0=B'$ の解を一つ取れば全解は
+$(u,v)=(u_0+A't,v_0+H't)$。
+$g$ を割らない素数について原始性は自動である。
+$p\mid g$ のとき、$A',B',H'$ のいずれかが $p$ で割れれば除外する $t\bmod p$ は高々一つ、
+いずれも割れなければ相異なる二つである。
+後者が全剰余類を覆うのは $p=2$ のときだけであり、これは除外した場合に一致する。
+中国剰余定理で全ての原始性を同時に満たせる。
+\end{proof}
+
+\begin{corollary}[階数を固定した二周期の算術条件]\label{ng:two-period}
+正整数 $r,s,d$ に対して、$rv-su=d$ と
+$\gcd(r,u)=\gcd(s,v)=1$ を満たす整数 $u,v$ が存在するための必要十分条件は
+\[
+ \gcd(r,s)=\gcd(r,d)=\gcd(s,d),\qquad
+ \neg\bigl(v_2(r)=v_2(s)=v_2(d)>0\bigr)
+\]
+である。
+\end{corollary}
+\begin{proof}
+補題\ref{ng:lattice}の一次 Diophantine 方程式の証明を
+$rv-su=d$ に適用するだけである。
+\end{proof}
+\"Ozt\"urk の既知の判定をこの記法に適用すると、偶数の共通 gcd の場合も記述できる。
+これは \cite[Propositions~6.2--6.3]{CNTwo} の奇数の共通 gcd の十分条件との比較であり、
+二周期 helix 自体の分類の代替ではない。
+例えば $(r,s,d)=(2,2,2)$ は不可能だが $(2,4,2)$ では $(u,v)=(1,3)$ が使える。
+
+\subsection{無限の階数正値性を一つの二次不等式にする}
+
+$3\le a\le b\le c$, $C<0$ とし、
+\[
+ h=ab-c>0,\qquad D=b^2-C=ch-a^2>0,\qquad L=2-C>2
+\]
+とおく。$\Delta_1=a,\Delta_2=b,\Delta_3=c$ を三周期に延長し、
+\begin{equation}\label{ng:recurrence}
+ r_{i+3}=r_i-\Delta_{i+1}r_{i+1}+\Delta_i r_{i+2},\qquad
+ s_{i+2}=\Delta_{i+1}r_{i+1}-r_i
+\end{equation}
+を両方向に解く。初期値の平面は
+$\mathcal P=\{br_0-hr_1+ar_2=0\}$ である。
+
+\begin{theorem}\label{ng:cone}
+$\mathcal P$ 上の非零整数初期値について、次は同値である。
+\begin{enumerate}
+\item 全ての $r_i,s_i$ が正である。
+\item 全ての $r_i$ が正である。
+\item $r_0>0$ かつ
+\begin{equation}\label{ng:F}
+ F(r_0,r_2):=Dr_2^2-(hL+2c)r_0r_2+(a^2-C)r_0^2<0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+一周期の行列は
+\[
+T=\begin{pmatrix}
+1&-a&c\\
+a&1-a^2&ac-b\\
+h&ac+b(1-a^2)&b(ac-b)+1-c^2
+\end{pmatrix}.
+\]
+$\lambda_\pm=(L\pm\sqrt{L^2-4})/2$, $q_\lambda=(h\lambda+c)/D$ とおくと
+\[
+ v_\lambda=\left(1,\frac{b+aq_\lambda}{h},q_\lambda\right)
+\]
+は $\mathcal P$ 上の正の固有ベクトルである。
+この初期値から得る三つの中間階数は
+\[
+ \frac{c+a^2q_\lambda}{h},\quad
+ \frac{(bh-a)\lambda+a}{D},\quad
+ \frac{\lambda\{c(b^2-1)-ab+c\lambda\}}{D}
+\]
+であり、$bh-a\ge0$ と $c(b^2-1)-ab>0$ により正である。
+従って二つの固有半直線の間の開錐では全階数が正になる。
+
+逆に初期値を $\alpha v_++\beta v_-$ と書き、$r_{3n}>0$ を
+$n\to\pm\infty$ で用いると $\alpha,\beta\ge0$。
+整数 $L>2$ に対して $L^2-4$ は平方数でないので、
+どちらかが0なら非零有理固有ベクトルが無理固有値を持つことになり不可能である。
+最後に
+\[
+q_++q_-=(hL+2c)/D,\qquad q_+q_-=(a^2-C)/D
+\]
+なので、開錐の条件はちょうど \eqref{ng:F} になる。
+実数初期値を許す場合には境界半直線でも正値性は成立するため、整数性はこの段階で使われる。
+\end{proof}
+
+\subsection{探索を使わない数値類の選択}
+
+$\mathcal E(a,b,c)$ を \eqref{ng:arithmetic-main} とする。
+$h=ab-c$ と置くと gcd と2進の例外条件は $(a,b,c)$ と $(a,b,h)$ で一致する。
+従って補題\ref{ng:lattice}から $w_0=(1,0),w_1=(u,a),w_2=(v,h)$ を選べる。
+\[
+ p_0=2Dh,\qquad q_0=hL+2c-2Dv,\qquad
+ (p,q)=(p_0,q_0)/\gcd(p_0,q_0)
+\]
+とすれば、この原始線形形式の三ベクトルでの値は、共通因子で割る前には
+\[
+ (2Dh, 2Db+a(hL+2c), h(hL+2c))
+\]
+である。全て正であり、
+\[
+ F(2Dh,h(hL+2c))=-Dh^4(L^2-4)<0.
+\]
+$p x+q y=1$ として
+$G=\left(\begin{smallmatrix}p&q\\-y&x\end{smallmatrix}\right)\in\SL_2(\ZZ)$
+を取れば $Gw_i=(r_i,d_i)$ は原始で、正の階数と必要な正値性証明書を持つ。
+
+\subsection{球面 twist による束の構成}
+
+\begin{lemma}\label{ng:evaluation}
+$E$ を滑らかな楕円曲線、節点三次曲線またはカスプ三次曲線とする。
+単純束 $A,B$ について $\mu(A)<\mu(B)$, $m=\chi(A,B)>0$ とする。
+$m\rk A>\rk B$ なら評価は全射で、核は単純束である。
+双対的に $m\rk B>\rk A$ なら余評価は単射で、余核は単純束である。
+\end{lemma}
+\begin{proof}
+これらの曲線上の単純束は安定で、球面対象は単純束または滑らかな点の
+skyscraper の shift である \cite[Corollary~4.5 and Proposition~4.13]{BKsingular}。
+安定性と Serre 双対性から $\RHom(A,B)=k^m$ は0次に集中する。
+評価の cone $T_A(B)$ は球面的で、振幅は $[-1,0]$、仮想階数は負である。
+分類によりこれは単純束の $[1]$ shift でなければならず、評価の全射性と核の主張が従う。
+余評価は双対化で得る。滑らかな場合の評価写像の同じ結論は
+\cite[Theorem~6.6 and Lemma~7.6]{CN} にもある。
+\end{proof}
+
+\begin{theorem}\label{ng:elliptic}
+$C<0$ なら、任意に指定した上記の曲線 $E$ 上に
+単純束の非常に強い三周期球面 helix で隣接 Hom 次元が $(a,b,c)$ となるものが
+存在することと $\mathcal E(a,b,c)$ は同値である。
+\end{theorem}
+\begin{proof}
+必要性は初期三束の原始数値類に補題\ref{ng:lattice}を適用する。
+第三の行列式は mutation から $h=ab-c$ である。
+
+十分性には上で構成した $(r_i,d_i)$ を持つ単純束 $S_i$ を選ぶ。
+存在と原始性は \cite[Theorem~1.2]{BDG} による。
+行列式が $a,b,h>0$ なので傾きは狭義増加し、前向き Hom 次元は $a,b,h$ である。
+例えば $K=\ker(\Hom(S_1,S_2)\otimes S_1\to S_2)$ は
+$b r_1-r_2=(b^2r_0+cr_2)/h>0$ により単純束で、
+$\chi(S_0,K)=c$, $\chi(K,S_1)=b$ だから傾きは $S_0,K,S_1$ の順に増える。
+同じ操作と逆順の双対操作を両方向へ反復する。
+必要な中間階数と結果の階数の正値性は定理\ref{ng:cone}で一括して保証される。
+
+数値類の漸化式から
+$\det(w_i,w_{i+1})=\Delta_{i+1}>0$ が全ての $i$ で成り立つ。
+従って全列の傾きは狭義増加であり、任意の $i<j$ で
+$\Ext^q(S_i,S_j)=0$ $(q\ne0)$ を得る。
+アーベル圏の左 kernel mutation は球面 twist の $[-1]$ である。
+二回の mutation の shift は $[-2]$ となり、球面次元1、周期3の
+\cite[Definition~3]{OU} と一致する。
+\end{proof}
+
+\subsection{Ginzburg 正則性への移行}
+
+\begin{proposition}\label{ng:completion}
+上の helix の directed algebra $\Lambda$ は、$a,b$ 本の矢印と
+$c$ 次元の二次関係を持つ。その関係基底 $\rho_1,\ldots,\rho_c$ から作る
+$W=\sum \rho_jz_j$ は正則である。
+\end{proposition}
+\begin{proof}
+評価の短完全列に $\Hom(S_0,-)$ を適用すると、$\Ext^1(S_0,K)=0$ より
+合成 $\Hom(S_0,S_1)\otimes\Hom(S_1,S_2)\to\Hom(S_0,S_2)$ は全射。
+核の次元は $ab-h=c$ である。従って $\Lambda$ は表示された有限次元代数で
+大域次元は高々2である。
+
+$\Perf(\Lambda)$ の左射影加群を $P_i=\Lambda e_i$ とする。
+大川--植田 \cite[Theorem~5]{OU} により、対応する例外 helix は非常に強く、
+$P_{i+3}=\mathsf S_\Lambda^{-1}P_i[2]$ を満たす。
+$\theta=\RHom_{\Lambda^e}(\Lambda,\Lambda^e)[2]$ とおくと
+\[
+ \theta^{\otimes_\Lambda^{\mathbf L}n}
+ \simeq\bigoplus_{j,k=0}^2\RHom_\Lambda(P_j,P_{k+3n})
+\]
+がベクトル空間の複体として成り立つ。
+$n\ge1$ では $k+3n>j$ なので右辺は0次に集中する。
+従って導来テンソル代数 $T_\Lambda^{\mathbf L}(\theta)$ も0次に集中する。
+Keller の completion 定理 \cite[Theorem~6.10]{KellerCompletion} とその訂正
+\cite{KellerCorrection} はこれを通常の $\Gamma(Q,\sum\rho_jz_j)$ と同定する。
+同定定理の訂正で要求される、選んだ最小関係が関係イデアルを実際に生成する条件は、
+ここでは二次関係空間 $R$ の基底から表示した有限次元 cut algebra なので満たされる。
+変形パラメータは0であり、\cite{KellerErratum2018} の negative cyclic lift に関する
+注意も障害を生じない。
+これは非捩れの completion を使う議論であり、折り畳み後の Nakayama 自己同型を
+仮定してはいない。
+\end{proof}
+
+\begin{corollary}\label{ng:line-family}
+$a,b\ge3$ の全てに対し、$(a,b,ab-a-b)$ と $(a,b,a+b)$ には正則ポテンシャルがある。
+第1の型は、滑らかな楕円曲線上の次数 $0,a,a+b$ の三つの直線束を初期項に持つ
+非常に強い3周期球面 helix によって実現できる。
+\end{corollary}
+\begin{proof}
+原始類 $(1,0),(1,a),(1,a+b)$ の行列式は $a,b,a+b$。
+$c=ab-a-b$ に対し、$x=a-3,y=b-3$ と置けば
+$-C=(y+1)x^2+(y+1)(y+9)x+y(y+9)$。
+$(a,b)\ne(3,3)$ では $C<0$ である。ここでは初期階数を変更する必要はない。
+$h=a+b$ なので $(r_0,r_1,r_2)=(1,1,1)$ は行列式平面に属し、
+定理\ref{ng:cone}の二次形式に代入すると
+\[
+ F(1,1)=-(a+b)^2(ab-2a-2b+3)
+       =-(x+y+6)^2(xy+x+y)<0.
+\]
+従って、全ての正負の mutation について本項と中間項の階数が正となる。
+評価写像の補題と completion の命題を適用すればよい。
+$(a,b)=(3,3)$ では漸化式から直接 $r_i=1,s_i=2$ である。
+$c$ を変異すると第2の型を得る。
+\end{proof}
+
+\section{幾何的実現に残る算術障害}
+
+楕円条件を満たさないことは正則性の非存在を意味しない。
+しかし、Euler 形式が原始な二次元格子で表される構成には実際の障害を与える。
+この節ではその適用範囲を明記する。
+
+\subsection{退化した種数一曲線と反標準制限}
+
+\begin{proposition}\label{ng:primitive-curves}
+Weierstra\ss\ 曲線または任意の Kodaira cycle $I_n$ 上の球面 perfect complex は、
+$K_{\mathrm{num}}(\Perf(E))\cong\ZZ^2$ において原始な数値類を持つ。
+また、全ての被約平面三次曲線上の単純ベクトル束の階数と全次数は互いに素である。
+\end{proposition}
+\begin{proof}
+連結被約種数一曲線の perfect complex の仮想階数と全次数を $(r,d)$ とすると
+Riemann--Roch より $\chi(P,Q)=r(P)d(Q)-d(P)r(Q)$。
+$\mathcal O_E$ と滑らかな点の skyscraper が標準基底を与えるので数値格子は $\ZZ^2$ である。
+Weierstra\ss\ の場合は球面対象の分類 \cite[Corollary~4.5 and Proposition~4.13]{BKsingular}、
+単純束の互いに素性は \cite[Theorem~1.2]{BDG} による。
+Kodaira cycle では自己同値群が球面対象に推移的に作用する \cite[Theorem~6.2]{Opper}。
+自己同値は perfect objects と Euler 形式を保つので、滑らかな点の原始類 $(0,1)$ の
+原始性が全球面対象へ移る。
+\end{proof}
+
+従って一般の球面 perfect complex を許しても、Weierstra\ss\ 曲線と
+Kodaira cycle からの三周期 helix には同じ算術条件が必要である。
+III, IV 型の被約平面三次曲線についてここで用いるのは単純束の結論だけであり、
+全 perfect complexes の分類は仮定しない。
+
+\begin{theorem}\label{ng:surface}
+$h=ab-c>0$ とし
+$\Lambda=k(0\xrightarrow{a}1\xrightarrow{b}2)/(R)$, $\dim R=c$ とする。
+滑らかな射影曲面 $S$ が、Weierstra\ss\ 曲線または Kodaira cycle である
+連結被約反標準因子を持つとする。
+$\Perf(\Lambda)\to\Perf(S)$ に充満忠実な $k$ 線形完全関手があるなら
+$\mathcal E(a,b,c)$ が必要である。
+\end{theorem}
+\begin{proof}
+射影加群は Hom 次元 $(a,b,h)$ の strong exceptional triple であり、
+その像を $F_0,F_1,F_2$ とする。反標準因子の包含を $i:D\hookrightarrow S$ とする。
+因子の完全三角と Serre 双対性から
+\[
+ \RHom_S(G,F)^\vee[-2]\longrightarrow\RHom_S(F,G)
+ \longrightarrow\RHom_D(\mathbf Li^*F,\mathbf Li^*G)
+\]
+を得る。$F=G$ が例外的なら右端は $k\oplus k[-1]$ で、
+$\omega_D\cong\mathcal O_D$ が球面 pairing を与える。
+$F=F_i,G=F_j$, $i<j$ なら左端が半直交性で零なので前向き Hom が保存される。
+この制限構成は滑らかな因子の場合の \cite{SeidelThomas} を被約因子にそのまま拡張した証明である。
+命題\ref{ng:primitive-curves}と補題\ref{ng:lattice}により、
+三つの Euler 数 $(a,b,h)$ に対する算術条件、従って $\mathcal E(a,b,c)$ を得る。
+\end{proof}
+
+\begin{corollary}\label{ng:nonembedding}
+$n\ge4$ の型 $(3,n,n)$ には正則ポテンシャルがあるが、その cut category は
+上記の曲面の perfect category に充満忠実に埋め込めない。
+特に、滑らかな del Pezzo 曲面と滑らかな射影 toric 曲面に対して埋め込みは存在しない。
+\end{corollary}
+\begin{proof}
+存在は $U_n$ による。一方 $\gcd(3,n)\le3<n=\gcd(n,n)$ で算術条件に反する。
+滑らかな del Pezzo は滑らかな反標準曲線を持ち、toric boundary は反標準サイクルである。
+\end{proof}
+
+\subsection{滑らかな有効 orbifold 曲線}
+
+\begin{lemma}\label{ng:scaled-lattice}
+階数2の格子に零でない整数値交代形式があるとする。
+三つの原始ベクトルの非零の pairings の pairwise gcd は全て等しい。
+\end{lemma}
+\begin{proof}
+交代形式は基底で $m\det$ と書ける。
+一つの原始ベクトルを $(1,0)$ にし、他を $(u,A),(v,H)$ とすると
+$\gcd(u,A)=\gcd(v,H)=1$ なので
+$\gcd(A,uH-vA)=\gcd(A,H)=\gcd(H,uH-vA)$。
+共通因子 $m$ を掛けても等式は保たれる。
+\end{proof}
+
+\begin{theorem}\label{ng:orbifold}
+$\CC$ 上の滑らかで固有かつ連結な有効 Deligne--Mumford 曲線上の
+三つの1-spherical objects の Euler pairings が全て非零なら、その pairwise gcd は等しい。
+従って Hom 次元 $(a,b,ab-c)$ の球面 triple の実現には
+$\gcd(a,b)=\gcd(b,c)=\gcd(c,a)$ が必要である。
+\end{theorem}
+\begin{proof}
+coherent sheaf の圏は hereditary なので球面対象は直既約層の shift である。
+その層 $F$ は $F\otimes\omega\cong F$, $\End F=\CC$ を満たす。
+直既約層は束か torsion sheaf である。実際 torsion 部分と束の商の拡大は
+$\Ext^1(V,T)=H^1(V^\vee\otimes T)=0$ により分裂する。
+
+$\deg\omega\ne0$ なら束は存在しない。
+stacky point の直既約 torsion sheaf は $\CC[[t]]/(t^\ell)$ の指標 twist であり、
+$\omega$ を掛けると top の指標が非自明に変わるので固定されない。
+通常点では単純性により skyscraper だけが残り、それらの Euler 数は全て0で矛盾する。
+従って $\deg\omega=0$ で、通常の楕円曲線か
+重み $(2,2,2,2),(3,3,3),(2,4,4),(2,3,6)$ の tubular 曲線である。
+
+$\omega$ の位数を $m=1,2,3,4,6$ とすると canonical cyclic cover
+$\pi:E\to\mathcal X$ は楕円曲線からの有限 etale 被覆である。
+これは tubular 同変化の標準的構成である \cite[Section~7]{ChenChenZhou}。
+$F\otimes\omega\cong F$ をスカラー調整して $m$ 回の合成を恒等にすれば、
+$F$ は被覆の代数上の加群となり $F=\pi_*\widetilde F$ と書ける。
+$\End\widetilde F\hookrightarrow\End F$ なので $\widetilde F$ は単純であり、
+数値類 $v_F$ は原始である。
+被覆群が階数と次数を保存するため、随伴公式から
+\[
+ \chi_{\mathcal X}(F_i,F_j)
+ =\sum_{g\in G}\chi_E(g^*\widetilde F_i,\widetilde F_j)
+ =m\det(v_{F_i},v_{F_j}).
+\]
+shift の符号を含めて補題\ref{ng:scaled-lattice}を適用する。
+\end{proof}
+
+この定理で得るのは gcd 条件である。被覆次数 $m$ が入るため、
+2進付値まで含む楕円条件をここで同時に主張してはいない。
+generic stabilizer を持つ gerbe、特異 orbifold、一般の1-Calabi--Yau 圏は範囲外である。
+
+\section{Serre スペクトルが与える幾何的実現の制約}
+\label{fp:serre-scope}
+
+$\Lambda=k(0\xrightarrow{\,a\,}1\xrightarrow{\,b\,}2)/(R)$、
+$\dim R=c$ とし、$C=a^2+b^2+c^2-abc$ とおく。
+右加群の次元を列ベクトルで表すと Euler 行列は
+\[
+ E=\begin{pmatrix}1&-a&c\\0&1&-b\\0&0&1\end{pmatrix}.
+\]
+Serre 恒等式 $\chi(u,v)=\chi(v,\nu_*u)$ から
+$\nu_*=E^{-1}E^t$ を得る。直接の行列式計算により
+\[
+ \det(tI-\nu_*)=(t-1)\{t^2-(2-C)t+1\}.
+\]
+従って $C<0$ ならスペクトル半径は
+\[
+ \rho=\frac{2-C+\sqrt{(2-C)^2-4}}2>1
+\]
+である。この計算はポテンシャルの正則性を仮定しない。
+
+\begin{proposition}\label{fp:no-full-geometry}
+$C<0$ なら $D^b(\operatorname{mod}\Lambda)$ は滑らかな射影多様体の全連接導来圏と同値ではない。
+また Chan \cite{ChanWeighted2017} の滑らかな weighted projective variety に付随する Geigle--Lenzing order の全連接導来圏とも同値ではない。
+\end{proposition}
+\begin{proof}
+滑らかな射影 $d$ 次元多様体の Serre 関手は
+$(-)\otimes\omega_X[d]$ である。
+直線束 $L$ の tensor は有理係数 $K_0$ 上で unipotent に作用する。
+Chern character の下で $\exp(c_1(L))$ による乗算となり、
+正次数の元は冪零だからである。
+従って Serre 固有値の絶対値は全て一であり、上の $\rho>1$ に反する。
+
+Geigle--Lenzing order $\mathcal A$ では
+\cite[Proposition 2.3]{ChanWeighted2017} によって Serre 関手は
+$\omega_{\mathcal A}\otimes_{\mathcal A}(-)[d]$ である。
+全ての weight の公倍数 $m$ を取ると、その $m$ 乗は
+central line bundle $\mathcal O_X(m(K_X+\Delta))$ の tensor と $[md]$ の合成になる。
+central line bundle の $K_0(\operatorname{coh}\mathcal A)_\mathbb Q$ への作用も
+$K_0(X)_\mathbb Q$ の冪零元を通して unipotent である。
+従って Serre 作用は quasi-unipotent であり、同じ矛盾を得る。
+\end{proof}
+
+この命題は全導来圏との同値を排除する。
+より大きい幾何的圏の真の admissible 部分圏としての実現には適用できない。
+その部分圏の Serre 関手は、ambient Serre 関手の単なる制限ではないからである。
+
+\begin{proposition}\label{fp:no-finite-center}
+$C<0$ かつ $\Lambda$ が $2$-representation infinite なら、
+$\Pi_3(\Lambda)$ は指数増大し、有限生成可換中心部分代数上有限な加群にはならない。
+従って Dramburg--Gasanova \cite{DGTypeA2026} の higher type $\widetilde A$ に属さない。
+\end{proposition}
+\begin{proof}
+射影加群の次元を列に持つ行列を $P$、$\nu_*^{-1}$ を $A$ とする。
+全 $F^rP_i$ が加群なので、$A^rP$ の全成分は非負であり、
+その総和は $\dim\Pi_3(\Lambda)_r$ に等しい。
+誘導行列ノルムを一つ固定すると、$r$ に依存しない $K>0$ に対し
+\[
+ \rho^r\leq\|A^r\|\leq\|A^rP\|\|P^{-1}\|
+ \leq K\dim\Pi_3(\Lambda)_r.
+\]
+従って指数増大する。
+有限生成可換中心部分代数上有限な有限生成代数は有限 GK 次元を持つので、これは不可能である。
+higher type $\widetilde A$ では preprojective 代数が
+$k[x_1,x_2,x_3]*G$、$G\subset\operatorname{SL}_3(k)$ 有限可換群であり、
+不変式環上有限なので該当しない。
+\end{proof}
+
+\section{存在が決まる領域と残る問題}
+
+最小代表 $3\le a\le b\le c\le ab/2$ に対し、
+PBW と楕円構成は次の範囲を未判定として残す。
+\begin{center}
+\begin{tabular}{c p{11cm}}
+\toprule
+最小成分&未判定の型\\\midrule
+$a=3$&$b\ge4$, $b<c\le\lfloor3b/2\rfloor$ で pairwise gcd が一致しないもの。\\
+$a=4$&$(4,b,2b-1)$（偶数 $b\ge4$）と $(4,b,2b)$（$b\ge5$）。\\
+$a=5$&$(5,5,12),(5,6,15)$。\\
+$a\ge6$&なし。\\\bottomrule
+\end{tabular}
+\end{center}
+
+この記述は有限実験からの推測ではない。
+$a\ge6$ なら $(a-2)(b-2)+2-ab/2=((a-4)(b-4)-4)/2\ge0$。
+$a=5$ は $c\le3b-4$ と比較して上の二型だけを残す。
+$a=4$ の PBW 境界外は最後の二列であり、$b$ が奇数の $(4,b,2b-1)$ と
+$(4,4,8)$ には楕円条件が成り立つ。それ以外は gcd 不一致である。
+$a=3$ では2進例外がないので gcd 条件だけで楕円構成の適否が分かる。
+$C=-2$ の唯一の最小代表 $(3,3,4)$ は非存在として除く。
+
+例えば $c\le20$ の有限窓では989型のうち存在940、非存在1、未判定48となる。
+この窓は問題を有限個に帰着するものではない。
+$(4,b,2b)$ $(b\ge5)$ だけでも $C=16-3b^2$ が互いに異なる無限の未判定軌道を与える。
+
+\begin{question}
+$C\le-7$ の全ての正整数型に正則ポテンシャルは存在するか。
+\end{question}
+
+この問題に対し、数値的 Hilbert 正値性、楕円実現の不可能性、
+特定の拡大構成の失敗は、それぞれ異なる情報である。
+本稿の結果は、存在を示す二つの大きな領域と、
+そのどちらにも入らない正確な残余領域を与える。
+
+\appendix
+\section{共通 translation structure による構成の制約}
+
+以下の二つの命題は幾何的手法の限定された障害である。
+一般の Fukaya category や、affine でない球面 twist の実現を排除しない。
+
+\begin{proposition}\label{ng:affine-twists}
+一つのコンパクト translation surface 上の三つの straight simple closed curves が
+非零の pairwise intersection numbers を持つとする。
+各曲線の単独 Dehn twist の非零冪が同じ translation structure で affine に実現されるなら、
+三つの交点数の pairwise gcd は等しい。特に三方向がいずれも one-cylinder である場合に適用できる。
+\end{proposition}
+\begin{proof}
+$\operatorname{Re}\omega,\operatorname{Im}\omega$ が張る tautological plane の
+Poincar\'e 双対を $P\subset H_1(\Sigma,\mathbb R)$ とする。
+これは面積により symplectic で、affine map に保たれる。
+$v=[\gamma]$ に沿う twist の冪の作用は
+$u\mapsto u+n\langle u,v\rangle v$ である。
+straight curve の period は非零なので、$\langle -,v\rangle$ は $P$ 上で非零。
+$P$ の不変性から $v\in P$ を得る。
+三つの類は原始で、$P\cap H_1(\Sigma,\ZZ)$ は飽和階数2格子なので
+補題\ref{ng:scaled-lattice}を使える。
+一つの cylinder が全曲面を占める場合、その標準 shear は単独 twist を affine に実現する。
+\end{proof}
+
+\begin{proposition}\label{ng:affine-product}
+三つの単純閉曲線の独立な類 $v_0,v_1,v_2$ が
+$\langle v_0,v_1\rangle=a$, $\langle v_1,v_2\rangle=b$,
+$\langle v_0,v_2\rangle=h=ab-c$ を持ち、$a,b,c>0,C\le0$ とする。
+規約 $T_i(u)=u-\langle v_i,u\rangle v_i$ で $F=T_0T_1T_2$ とする。
+$F$ の非零冪が affine なら、どの $v_i$ も tautological plane に属さず、
+どの曲線も one-cylinder core にならない。
+三数の pairwise gcd が一致しないときには独立性は自動的である。
+\end{proposition}
+\begin{proof}
+$V=\langle v_0,v_1,v_2\rangle$ 上で $F$ の行列は
+\[
+M=\begin{pmatrix}
+1-a^2-h^2+abh&a(b^2-1)-bh&ab-h\\
+a-bh&1-b^2&-b\\h&b&1
+\end{pmatrix}.
+\]
+直接計算により
+\[
+\det(e_i,Me_i,M^2e_i)=
+\begin{cases}b(C-b^2)&i=0,\\c(C-c^2)&i=1,\\a(C-a^2)&i=2\end{cases}
+\]
+は全て非零で、特性多項式は $(s-1)(s^2-(2-C)s+1)$。
+$C<0$ なら固有値 $1,\lambda,\lambda^{-1}$ は相異なり、
+その非零冪も相異なるので各 $e_i$ は $M^n$ に対しても cyclic である。
+$C=0$ なら $N=M-I$ は $N^3=0$ を満たし、二項展開から
+$\det(v,M^nv,M^{2n}v)=n^3\det(v,Mv,M^2v)$。
+従っていずれの場合も $v_i$ の軌道は三次元を張り、
+affine 写像が保存する二次元平面に入れない。
+one-cylinder core はこの平面に入るので排除される。
+もし初期の三類が従属なら非零交点数から二次元平面を張り、
+その飽和整数格子に補題\ref{ng:scaled-lattice}を使って gcd の一致を得る。
+\end{proof}

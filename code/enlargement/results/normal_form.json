@@ -1,0 +1,264 @@
+{
+  "status": "PASS",
+  "base": "Sklyanin (p,q,r)=(2,3,5)",
+  "normal_form": {
+    "selector_x": [
+      1,
+      2,
+      3
+    ],
+    "selector_y": [
+      2,
+      3,
+      5
+    ],
+    "complement_e1": [
+      1,
+      0,
+      0
+    ],
+    "complement_e2": [
+      0,
+      1,
+      0
+    ],
+    "det_m_x": -120,
+    "L1": [
+      [
+        "-6",
+        "13/60",
+        "127/40"
+      ],
+      [
+        "3",
+        "-3/20",
+        "-51/40"
+      ],
+      [
+        "2",
+        "1/15",
+        "-11/10"
+      ]
+    ],
+    "L2": [
+      [
+        "13/40",
+        "127/24",
+        "-12/5"
+      ],
+      [
+        "-9/40",
+        "-17/8",
+        "6/5"
+      ],
+      [
+        "1/10",
+        "-11/6",
+        "4/5"
+      ]
+    ],
+    "old_to_normal_relation_basis": [
+      [
+        "-3/5",
+        "23/100",
+        "51/200",
+        "9/200",
+        "17/40",
+        "-6/25"
+      ],
+      [
+        "-2/5",
+        "-1/75",
+        "21/50",
+        "-1/50",
+        "11/30",
+        "-4/25"
+      ],
+      [
+        "12/5",
+        "-13/150",
+        "-127/100",
+        "7/100",
+        "-127/60",
+        "24/25"
+      ],
+      [
+        "-4/5",
+        "-2/75",
+        "11/25",
+        "-1/25",
+        "11/15",
+        "-3/25"
+      ],
+      [
+        "18/5",
+        "-13/100",
+        "-381/200",
+        "-39/200",
+        "-127/40",
+        "36/25"
+      ],
+      [
+        "-9/5",
+        "9/100",
+        "153/200",
+        "27/200",
+        "51/40",
+        "-18/25"
+      ]
+    ],
+    "normal_z_coefficients": [
+      "36/5",
+      "-11/100",
+      "-1087/200",
+      "27/200",
+      "-389/40",
+      "97/25"
+    ],
+    "rank_y_L1y_L2y": 2,
+    "point_incidence_vector": [
+      1,
+      -1,
+      0
+    ],
+    "scope": "Exact normal form and point-incidence identification only."
+  },
+  "old_selector_annihilator": {
+    "domain_dimension": 15,
+    "target_dimension": 10,
+    "selector_multiplication_rank": 10,
+    "kernel_dimension": 5,
+    "field": "Q",
+    "degree": "x:A_(2,1-to-0) -> A_(3,0-to-0)",
+    "scope": "Exact 5-dimensional right annihilator of x; excludes left C-flatness."
+  },
+  "right_module_tests": [
+    {
+      "y": [
+        2,
+        3,
+        5
+      ],
+      "dim_y_perp": 2,
+      "relation_map_shape": [
+        6,
+        6
+      ],
+      "relation_map_rank": 5,
+      "quadratic_first_syzygy_generators": 1,
+      "cubic_second_syzygy_generators_if_rank_6": null
+    },
+    {
+      "y": [
+        1,
+        1,
+        1
+      ],
+      "dim_y_perp": 2,
+      "relation_map_shape": [
+        6,
+        6
+      ],
+      "relation_map_rank": 6,
+      "quadratic_first_syzygy_generators": 0,
+      "cubic_second_syzygy_generators_if_rank_6": 5
+    }
+  ],
+  "left_module_test": {
+    "x": [
+      1,
+      2,
+      3
+    ],
+    "dim_x_perp": 2,
+    "relation_map_shape": [
+      6,
+      6
+    ],
+    "relation_map_rank": 6,
+    "quadratic_first_syzygy_generators": 0,
+    "cubic_second_syzygy_generators": 5
+  },
+  "module_hilbert_obstruction": {
+    "hypothetical_linear_betti_rows": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -5
+      ]
+    ],
+    "scope": "Negative degree3 coefficient independently excludes a linear right E-resolution of M_y. It does not exclude Koszulity of E⋉F."
+  },
+  "squarezero_quadraticity": {
+    "status": "QUADRATIC_OVER_Q",
+    "prime": 1000003,
+    "records": [
+      {
+        "degree": 3,
+        "start": 0,
+        "word_count": 112,
+        "relation_rows": 159,
+        "rank_mod_prime": 111,
+        "quotient_dimension": 1
+      },
+      {
+        "degree": 3,
+        "start": 1,
+        "word_count": 112,
+        "relation_rows": 192,
+        "rank_mod_prime": 111,
+        "quotient_dimension": 1
+      },
+      {
+        "degree": 3,
+        "start": 2,
+        "word_count": 112,
+        "relation_rows": 159,
+        "rank_mod_prime": 111,
+        "quotient_dimension": 1
+      },
+      {
+        "degree": 4,
+        "start": 0,
+        "word_count": 784,
+        "relation_rows": 1785,
+        "rank_mod_prime": 784,
+        "quotient_dimension": 0
+      },
+      {
+        "degree": 4,
+        "start": 1,
+        "word_count": 448,
+        "relation_rows": 1020,
+        "rank_mod_prime": 448,
+        "quotient_dimension": 0
+      },
+      {
+        "degree": 4,
+        "start": 2,
+        "word_count": 448,
+        "relation_rows": 1020,
+        "rank_mod_prime": 448,
+        "quotient_dimension": 0
+      }
+    ],
+    "lifting": "Degree 3 maps onto the known 1-dimensional B_3; the modular rank reaches its upper bound. Degree 4 has full relation rank. Both ranks therefore hold over Q, proving quadraticity in every degree.",
+    "scope": "Quadraticity only. This is not a Koszulity or regularity certificate."
+  },
+  "global_scope": "No all-degree type447 regularity or nonregularity claim."
+}

@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "coefficient_ring": "Z[q00,q01,q02,q11,q12,q22]",
+  "base": "regular symmetric (3,3,6)",
+  "enlargement_type": [
+    4,
+    4,
+    7
+  ],
+  "first_two_selectors": [
+    "x0",
+    "y1"
+  ],
+  "third_selector": "sum qij zij",
+  "alpha": "q11",
+  "beta": "q00",
+  "verified_differential_identities": [
+    "d B = C b",
+    "d S = a A",
+    "d D = b Z X - Y Z a"
+  ],
+  "cycle_formula": "-B Z X A + C D A + C Y Z S",
+  "cycle_weight": 7,
+  "cycle_degree": -1,
+  "cycle_endpoints": [
+    2,
+    0
+  ],
+  "expanded_cycle_word_count": 210,
+  "cycle_differential_zero_over_polynomial_ring": true,
+  "functional": [
+    {
+      "word": "z00 x1 Y Y* y0 z11",
+      "coefficient": 1
+    },
+    {
+      "word": "z00 x1 x2* x0 y2 z11",
+      "coefficient": -1
+    },
+    {
+      "word": "z00 x1 x2* x2 y0 z11",
+      "coefficient": 1
+    }
+  ],
+  "functional_pairing": "-q00*q11",
+  "all_boundary_candidates": 51639,
+  "all_boundary_pairings_zero_over_polynomial_ring": true,
+  "only_nonempty_cancellations": [
+    {
+      "boundary": "z00 x1 x2* z02* z11",
+      "cancelling_terms": [
+        {
+          "word": "z00 x1 x2* x0 y2 z11",
+          "signed_constant_coefficient": 1
+        },
+        {
+          "word": "z00 x1 x2* x2 y0 z11",
+          "signed_constant_coefficient": -1
+        }
+      ]
+    },
+    {
+      "boundary": "z00 x1 t1 y0 z11",
+      "cancelling_terms": [
+        {
+          "word": "z00 x1 x2* x2 y0 z11",
+          "signed_constant_coefficient": -1
+        },
+        {
+          "word": "z00 x1 Y Y* y0 z11",
+          "signed_constant_coefficient": 1
+        }
+      ]
+    }
+  ],
+  "conclusion": "Generic enlargement of the symmetric base has nonzero H^-1 in weight 7. Upper semicontinuity and GL3 covariance imply nonregularity of EVERY simultaneous enlargement of this fixed base.",
+  "scope": "Does not decide regularity existence for arbitrary potentials of type (4,4,7)."
+}

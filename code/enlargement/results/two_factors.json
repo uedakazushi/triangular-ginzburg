@@ -1,0 +1,1013 @@
+{
+  "status": "PASS",
+  "field": "Q",
+  "old_numerical_arrow_type": [
+    3,
+    3,
+    6
+  ],
+  "old_Sklyanin_parameters": [
+    2,
+    3,
+    5
+  ],
+  "formal_identities_and_detector": {
+    "status": "PASS",
+    "cycle_differential": "d[a(rX X-Y rY)b]=ay Z X b-a Y Z xb",
+    "xy_zero_differential": "d[zx rX+rY yz-z rZ z]=zxy Z+Z xyz",
+    "boundary_detector_exhaustive_generator_cases": [
+      {
+        "second_reverse": "rY",
+        "replacement": [
+          "z",
+          "X"
+        ],
+        "reason_killed": "positive middle old degree"
+      },
+      {
+        "second_reverse": "rZ",
+        "replacement": [
+          "X",
+          "y"
+        ],
+        "reason_killed": "right coefficient in yA"
+      }
+    ],
+    "annihilator_tensor_internal_weight_shift": 3,
+    "lifted_cycle_identity": "d0[a(rX X-Y rY)b-u Z X b+a Y Z v]=0 when d0u=ay and d0v=xb",
+    "first_transgression_formula": "-delta(u) Z X b+a Y Z delta(v)",
+    "first_transgression_rank": "not computed"
+  },
+  "explicit_example": {
+    "status": "PASS",
+    "selectors": {
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        2,
+        3,
+        5
+      ],
+      "z": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    "left_kernel_vector_a": [
+      1,
+      -1,
+      0
+    ],
+    "a_times_y_zero_mod_old_relations": true,
+    "m_x_matrix": [
+      [
+        "5",
+        "9",
+        "4"
+      ],
+      [
+        "6",
+        "10",
+        "3"
+      ],
+      [
+        "6",
+        "2",
+        "15"
+      ]
+    ],
+    "m_x_determinant": -120,
+    "xy_coordinates_in_D_basis": [
+      57,
+      57,
+      93
+    ],
+    "old_YZ_relation_rank": 3,
+    "old_XYZ_relation_matrix_shape": [
+      54,
+      45
+    ],
+    "old_XYZ_relation_rank": 44,
+    "x_times_YZ_quotient_map_rank": 10,
+    "kernel_dimension_in_A_YZ": 5,
+    "small_basis_from_Sklyanin_syzygies_N_inverse_L_e_h_s_l": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "old_YZ_word_order": [
+      [
+        "y0",
+        "z(0, 1)"
+      ],
+      [
+        "y0",
+        "z(0, 2)"
+      ],
+      [
+        "y0",
+        "z(1, 0)"
+      ],
+      [
+        "y0",
+        "z(1, 2)"
+      ],
+      [
+        "y0",
+        "z(2, 0)"
+      ],
+      [
+        "y0",
+        "z(2, 1)"
+      ],
+      [
+        "y1",
+        "z(0, 1)"
+      ],
+      [
+        "y1",
+        "z(0, 2)"
+      ],
+      [
+        "y1",
+        "z(1, 0)"
+      ],
+      [
+        "y1",
+        "z(1, 2)"
+      ],
+      [
+        "y1",
+        "z(2, 0)"
+      ],
+      [
+        "y1",
+        "z(2, 1)"
+      ],
+      [
+        "y2",
+        "z(0, 1)"
+      ],
+      [
+        "y2",
+        "z(0, 2)"
+      ],
+      [
+        "y2",
+        "z(1, 0)"
+      ],
+      [
+        "y2",
+        "z(1, 2)"
+      ],
+      [
+        "y2",
+        "z(2, 0)"
+      ],
+      [
+        "y2",
+        "z(2, 1)"
+      ]
+    ],
+    "five_right_kernel_vectors_b": [
+      [
+        {
+          "coefficient": 26,
+          "old_word": [
+            "y0",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": 381,
+          "old_word": [
+            "y0",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": 288,
+          "old_word": [
+            "y0",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": 432,
+          "old_word": [
+            "y0",
+            "z(2, 1)"
+          ]
+        },
+        {
+          "coefficient": -18,
+          "old_word": [
+            "y1",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": -153,
+          "old_word": [
+            "y1",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -144,
+          "old_word": [
+            "y1",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -216,
+          "old_word": [
+            "y1",
+            "z(2, 1)"
+          ]
+        },
+        {
+          "coefficient": 8,
+          "old_word": [
+            "y2",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": -132,
+          "old_word": [
+            "y2",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -96,
+          "old_word": [
+            "y2",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -144,
+          "old_word": [
+            "y2",
+            "z(2, 1)"
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": 78,
+          "old_word": [
+            "y0",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": 3600,
+          "old_word": [
+            "y0",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": -1905,
+          "old_word": [
+            "y0",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": 52,
+          "old_word": [
+            "y0",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": -54,
+          "old_word": [
+            "y1",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -1800,
+          "old_word": [
+            "y1",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": 765,
+          "old_word": [
+            "y1",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -36,
+          "old_word": [
+            "y1",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": 24,
+          "old_word": [
+            "y2",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -1200,
+          "old_word": [
+            "y2",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": 660,
+          "old_word": [
+            "y2",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": 16,
+          "old_word": [
+            "y2",
+            "z(2, 0)"
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": 762,
+          "old_word": [
+            "y0",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": 1143,
+          "old_word": [
+            "y0",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": 3600,
+          "old_word": [
+            "y0",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": -130,
+          "old_word": [
+            "y0",
+            "z(2, 1)"
+          ]
+        },
+        {
+          "coefficient": -306,
+          "old_word": [
+            "y1",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": -459,
+          "old_word": [
+            "y1",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": -1800,
+          "old_word": [
+            "y1",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": 90,
+          "old_word": [
+            "y1",
+            "z(2, 1)"
+          ]
+        },
+        {
+          "coefficient": -264,
+          "old_word": [
+            "y2",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": -396,
+          "old_word": [
+            "y2",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": -1200,
+          "old_word": [
+            "y2",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": -40,
+          "old_word": [
+            "y2",
+            "z(2, 1)"
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": 3175,
+          "old_word": [
+            "y0",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": -1440,
+          "old_word": [
+            "y0",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -78,
+          "old_word": [
+            "y0",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -117,
+          "old_word": [
+            "y0",
+            "z(2, 1)"
+          ]
+        },
+        {
+          "coefficient": -1275,
+          "old_word": [
+            "y1",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": 720,
+          "old_word": [
+            "y1",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": 54,
+          "old_word": [
+            "y1",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": 81,
+          "old_word": [
+            "y1",
+            "z(2, 1)"
+          ]
+        },
+        {
+          "coefficient": -1100,
+          "old_word": [
+            "y2",
+            "z(0, 1)"
+          ]
+        },
+        {
+          "coefficient": 480,
+          "old_word": [
+            "y2",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -24,
+          "old_word": [
+            "y2",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -36,
+          "old_word": [
+            "y2",
+            "z(2, 1)"
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": 381,
+          "old_word": [
+            "y0",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -39,
+          "old_word": [
+            "y0",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": 288,
+          "old_word": [
+            "y0",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": 254,
+          "old_word": [
+            "y0",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": -153,
+          "old_word": [
+            "y1",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": 27,
+          "old_word": [
+            "y1",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": -144,
+          "old_word": [
+            "y1",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -102,
+          "old_word": [
+            "y1",
+            "z(2, 0)"
+          ]
+        },
+        {
+          "coefficient": -132,
+          "old_word": [
+            "y2",
+            "z(0, 2)"
+          ]
+        },
+        {
+          "coefficient": -12,
+          "old_word": [
+            "y2",
+            "z(1, 0)"
+          ]
+        },
+        {
+          "coefficient": -96,
+          "old_word": [
+            "y2",
+            "z(1, 2)"
+          ]
+        },
+        {
+          "coefficient": -88,
+          "old_word": [
+            "y2",
+            "z(2, 0)"
+          ]
+        }
+      ]
+    ],
+    "right_kernel_basis_matrix": [
+      [
+        "26",
+        "0",
+        "762",
+        "3175",
+        "0"
+      ],
+      [
+        "381",
+        "78",
+        "0",
+        "-1440",
+        "381"
+      ],
+      [
+        "0",
+        "3600",
+        "1143",
+        "0",
+        "-39"
+      ],
+      [
+        "288",
+        "-1905",
+        "0",
+        "-78",
+        "288"
+      ],
+      [
+        "0",
+        "52",
+        "3600",
+        "0",
+        "254"
+      ],
+      [
+        "432",
+        "0",
+        "-130",
+        "-117",
+        "0"
+      ],
+      [
+        "-18",
+        "0",
+        "-306",
+        "-1275",
+        "0"
+      ],
+      [
+        "-153",
+        "-54",
+        "0",
+        "720",
+        "-153"
+      ],
+      [
+        "0",
+        "-1800",
+        "-459",
+        "0",
+        "27"
+      ],
+      [
+        "-144",
+        "765",
+        "0",
+        "54",
+        "-144"
+      ],
+      [
+        "0",
+        "-36",
+        "-1800",
+        "0",
+        "-102"
+      ],
+      [
+        "-216",
+        "0",
+        "90",
+        "81",
+        "0"
+      ],
+      [
+        "8",
+        "0",
+        "-264",
+        "-1100",
+        "0"
+      ],
+      [
+        "-132",
+        "24",
+        "0",
+        "480",
+        "-132"
+      ],
+      [
+        "0",
+        "-1200",
+        "-396",
+        "0",
+        "-12"
+      ],
+      [
+        "-96",
+        "660",
+        "0",
+        "-24",
+        "-96"
+      ],
+      [
+        "0",
+        "16",
+        "-1200",
+        "0",
+        "-88"
+      ],
+      [
+        "-144",
+        "0",
+        "-40",
+        "-36",
+        "0"
+      ]
+    ],
+    "dual_detector_beta": [
+      [
+        "-7935675845624/2514632490520759",
+        "-65104196093884/7543897471562277",
+        "18874444795646/2514632490520759",
+        "35944101302348/2514632490520759",
+        "-888496174/651965903687",
+        "973453533/1303931807374",
+        "148704365933621/15087794943124554",
+        "269408952962218/22631692414686831",
+        "-37748889591292/7543897471562277",
+        "-71888202604696/7543897471562277",
+        "1776992348/1955897711061",
+        "-324484511/651965903687",
+        "-2997975/644553538",
+        "-474544670/128588430831",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "412598566036/2514632490520759",
+        "1022611155128/2514632490520759",
+        "-193909676812/7543897471562277",
+        "-1138880855969/2514632490520759",
+        "-16059116/651965903687",
+        "-13176612/651965903687",
+        "-158155090874/2514632490520759",
+        "-405769475236/7543897471562277",
+        "387819353624/22631692414686831",
+        "2277761711938/7543897471562277",
+        "32118232/1955897711061",
+        "8784408/651965903687",
+        "-8990/322276769",
+        "-5589012/42862810277",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "4054909383565/7543897471562277",
+        "10245051801340/7543897471562277",
+        "-3316397314879/2514632490520759",
+        "-6315678280102/2514632490520759",
+        "310938360/651965903687",
+        "414605423/1303931807374",
+        "-22062667903495/15087794943124554",
+        "-14982934235035/7543897471562277",
+        "6632794629758/7543897471562277",
+        "12631356560204/7543897471562277",
+        "-207292240/651965903687",
+        "-414605423/1955897711061",
+        "1280795/1933660614",
+        "83381455/128588430831",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "622039119581/1796166064657685",
+        "322758551464/1796166064657685",
+        "-224627706094/1796166064657685",
+        "-427776345772/1796166064657685",
+        "-14505008/465689931205",
+        "-11901456/465689931205",
+        "-927288172562/5388498193973055",
+        "-3593198854834/16165494581919165",
+        "449255412188/5388498193973055",
+        "855552691544/5388498193973055",
+        "29010016/1397069793615",
+        "7934304/465689931205",
+        "-11368/322276769",
+        "1129526/18369775833",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1986537335490/359233212931537",
+        "14989122862355/1077699638794611",
+        "-10815901216430/1077699638794611",
+        "-20528935522366/1077699638794611",
+        "152903830/93137986241",
+        "-96438147/186275972482",
+        "-8596527974845/718466425863074",
+        "-51720505792910/3233098916383833",
+        "21631802432860/3233098916383833",
+        "41057871044732/3233098916383833",
+        "-305807660/279413958723",
+        "32146049/93137986241",
+        "3201555/644553538",
+        "74120920/18369775833",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "detector_beta_R_YZ_zero": true,
+    "detector_beta_yZ_zero": true,
+    "detector_beta_B_identity_5": true,
+    "boundary_check": {
+      "all_raw_degree_minus_two_basis_words": 108,
+      "number_of_detectors": 5,
+      "all_boundary_pairings_zero": true,
+      "internal_weight": 6,
+      "endpoints": [
+        0,
+        0
+      ]
+    },
+    "conclusion": {
+      "new_count": 2,
+      "cohomological_degree": -1,
+      "internal_weight": 6,
+      "endpoints": [
+        0,
+        0
+      ],
+      "independent_classes_lower_bound": 5
+    },
+    "scope": "An explicit lower bound; no claim that weight six is the smallest obstruction weight."
+  },
+  "negative_control": {
+    "status": "PASS",
+    "selectors": {
+      "x": [
+        2,
+        3,
+        5
+      ],
+      "y": [
+        2,
+        3,
+        5
+      ],
+      "z": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    "a": [
+      1,
+      -1,
+      0
+    ],
+    "b": [
+      351,
+      -196,
+      -95
+    ],
+    "a_y_and_x_b_zero_mod_old_relations": true,
+    "xy_coordinates_in_D_basis": [
+      95,
+      95,
+      155
+    ],
+    "Hesse_value_for_each_selector": 0,
+    "dual_detector_beta": [
+      [
+        "3/1445",
+        "-2/1445",
+        "0"
+      ]
+    ],
+    "boundary_check": {
+      "all_raw_degree_minus_two_basis_words": 12,
+      "number_of_detectors": 1,
+      "all_boundary_pairings_zero": true,
+      "internal_weight": 5,
+      "endpoints": [
+        0,
+        2
+      ]
+    },
+    "conclusion": {
+      "new_count": 2,
+      "cohomological_degree": -1,
+      "internal_weight": 5,
+      "endpoints": [
+        0,
+        2
+      ],
+      "independent_classes_lower_bound": 1
+    },
+    "scope": "Locates a two-factor obstruction in the explicit negative control; no minimal-weight claim."
+  },
+  "uniform_dimension_certificate": {
+    "status": "PASS",
+    "source": "The all-degree old Hilbert matrix proved in the enlargement manuscript.",
+    "right_multiplication_by_y": {
+      "source_endpoints": [
+        2,
+        1
+      ],
+      "source_degree": 2,
+      "source_dimension": 15,
+      "target_endpoints": [
+        2,
+        2
+      ],
+      "target_degree": 3,
+      "target_dimension": 10,
+      "kernel_dimension_lower_bound": 5
+    },
+    "left_multiplication_by_x": {
+      "source_endpoints": [
+        1,
+        0
+      ],
+      "source_degree": 2,
+      "source_dimension": 15,
+      "target_endpoints": [
+        0,
+        0
+      ],
+      "target_degree": 3,
+      "target_dimension": 10,
+      "kernel_dimension_lower_bound": 5
+    },
+    "all_nonzero_selectors_with_xy_nonzero": {
+      "new_count": 2,
+      "cohomological_degree": -1,
+      "internal_weight": 7,
+      "endpoints": [
+        2,
+        0
+      ],
+      "independent_classes_lower_bound": 25
+    },
+    "xy_zero_case": {
+      "new_count": 1,
+      "cohomological_degree": -1,
+      "internal_weight": 4,
+      "endpoints": [
+        2,
+        0
+      ],
+      "explicit_cycle": "zx rX+rY yz-z rZ z"
+    },
+    "scope": "The uniform result also uses the proved corner-domain injectivity and the all-degree boundary detector; it is not a numerical extrapolation."
+  },
+  "theorem_scope": "For this fixed old tensor, the square-zero algebra B is non-Koszul for every nonzero selector triple. For xy nonzero, Tor_1^A(M,M) contains K_y tensor_k L_x with weight shift three. This does not imply nonregularity of the original enlarged potential W+.",
+  "structural_inputs": [
+    "regularity and the all-degree Hilbert matrix of the old A",
+    "the old corner is built from the domain S(3,2,5), including compatible-path injectivity",
+    "the cobar base-change quasi-isomorphism to T_A(P)",
+    "P is injective for every nonzero selector triple with xy nonzero"
+  ]
+}

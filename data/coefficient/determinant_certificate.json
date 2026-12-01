@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact rational symbolic arithmetic",
+  "normalization": {
+    "w013": true,
+    "sym_z_x0_x1": true,
+    "w023": true,
+    "sym_z_x0_x2": true,
+    "w123": true,
+    "sym_z_x1_x2": true,
+    "sym_z_x0_square": true,
+    "sym_z_x1_square": true,
+    "sym_z_x2_square": true
+  },
+  "general_determinant_identity": "0",
+  "determinants": {
+    "x0x2-x1^2": "-lambda*(4*a1**2 - 4*a2*a3 - lambda**2)/4",
+    "x0x1": "-a1*a3*lambda",
+    "x0^2": "a3**2*lambda",
+    "zero": "0"
+  },
+  "scope": "Sufficient conditions only; does not settle detQ=0 or cone case."
+}

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "formal_cycle": {
+    "coefficient_ring": "Z[alpha]",
+    "cycle_terms": 8,
+    "differential_is_zero": true,
+    "distinguished_coefficient": 1
+  },
+  "actual_tensor": {
+    "dimensions": [
+      4,
+      4,
+      7
+    ],
+    "lambda": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "chosen_x": [
+      1,
+      1,
+      0
+    ],
+    "chosen_y": [
+      1,
+      1,
+      0
+    ],
+    "chosen_z": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "alpha": 8,
+    "expanded_cycle_terms": 99,
+    "differential_is_zero": true,
+    "all_boundary_candidates": 30,
+    "distinguished_word": [
+      "z0",
+      "z6*",
+      "z0"
+    ],
+    "cycle_coefficient": 1,
+    "all_boundary_coefficients": 0
+  },
+  "quantum_incidence": {
+    "chart_groebner_basis": [
+      "x1 + y1",
+      "x2 + y2",
+      "x1*x2"
+    ],
+    "parametrized_components": 3,
+    "all_component_equations_vanish": true
+  },
+  "scope": "Exact free-path identity and non-boundary coefficient; no all-degree existence inference."
+}

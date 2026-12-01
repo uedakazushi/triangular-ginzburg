@@ -1,0 +1,62 @@
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[ipaex]{luatexja-preset}
+\usepackage{lmodern}
+\usepackage{enumitem,xcolor,xurl,xr-hyper,hyperref,fancyhdr,needspace}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=2em}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}
+\fancypagestyle{plainhead}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plainfoot}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{question}[theorem]{問題}
+\newtheorem{conjecture}[theorem]{予想}
+\renewcommand{\proofname}{証明}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\renewcommand{\AA}{\mathbb A}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GKdim}{\operatorname{GKdim}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\lt}{\operatorname{lt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\Filt}{\operatorname{Filt}}
+\newcommand{\RHom}{\mathbf R\operatorname{Hom}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}

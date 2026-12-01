@@ -1,0 +1,258 @@
+{
+  "status": "PASS",
+  "field": "any characteristic zero field",
+  "type": [
+    4,
+    4,
+    7
+  ],
+  "base": "symmetric regular (3,3,6)",
+  "first_two_selectors": [
+    "x0",
+    "y1"
+  ],
+  "third_selector_coefficients_in_order_00_01_02_11_12_22": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "cycle_weight": 5,
+  "cycle_degree": -1,
+  "cycle_endpoints": [
+    0,
+    2
+  ],
+  "cycle_terms": [
+    {
+      "word": "z11* Z X y0",
+      "coefficient": 1
+    },
+    {
+      "word": "x1 X* X y0",
+      "coefficient": -1
+    },
+    {
+      "word": "x1 Y Y* y0",
+      "coefficient": 1
+    },
+    {
+      "word": "x1 Y Z z00*",
+      "coefficient": -1
+    }
+  ],
+  "cycle_differential_zero": true,
+  "functional_terms": [
+    {
+      "word": "x0 y1 z11 z11*",
+      "coefficient": 1
+    },
+    {
+      "word": "x0 y1 y0* y0",
+      "coefficient": 1
+    },
+    {
+      "word": "x0 x1* x1 y1",
+      "coefficient": 1
+    },
+    {
+      "word": "x0 x2* x1 y2",
+      "coefficient": 1
+    },
+    {
+      "word": "x0 x2* x2 y1",
+      "coefficient": -1
+    },
+    {
+      "word": "x1 y0 z11 z11*",
+      "coefficient": -1
+    },
+    {
+      "word": "x1 y0 y0* y0",
+      "coefficient": -1
+    },
+    {
+      "word": "x1 y1 y1* y0",
+      "coefficient": 1
+    },
+    {
+      "word": "z11* Z X y0",
+      "coefficient": 1
+    }
+  ],
+  "functional_on_cycle": 1,
+  "all_boundary_candidates": 615,
+  "boundary_candidates_with_nonzero_individual_contributions": 9,
+  "cancelling_boundary_contributions": [
+    {
+      "boundary": "x0 x1* z11*",
+      "terms": [
+        {
+          "word": "x0 y1 z11 z11*",
+          "signed_value": 1
+        },
+        {
+          "word": "x0 x1* x1 y1",
+          "signed_value": -1
+        }
+      ]
+    },
+    {
+      "boundary": "x0 x2* z12*",
+      "terms": [
+        {
+          "word": "x0 x2* x1 y2",
+          "signed_value": -1
+        },
+        {
+          "word": "x0 x2* x2 y1",
+          "signed_value": 1
+        }
+      ]
+    },
+    {
+      "boundary": "x0 y1 t2",
+      "terms": [
+        {
+          "word": "x0 y1 y0* y0",
+          "signed_value": -1
+        },
+        {
+          "word": "x0 y1 z11 z11*",
+          "signed_value": 1
+        }
+      ]
+    },
+    {
+      "boundary": "x0 t1 y1",
+      "terms": [
+        {
+          "word": "x0 x1* x1 y1",
+          "signed_value": -1
+        },
+        {
+          "word": "x0 x2* x2 y1",
+          "signed_value": 1
+        }
+      ]
+    },
+    {
+      "boundary": "x1 y0 t2",
+      "terms": [
+        {
+          "word": "x1 y0 y0* y0",
+          "signed_value": 1
+        },
+        {
+          "word": "x1 y0 z11 z11*",
+          "signed_value": -1
+        }
+      ]
+    },
+    {
+      "boundary": "x1 t1 y0",
+      "terms": [
+        {
+          "word": "x1 y0 y0* y0",
+          "signed_value": -1
+        },
+        {
+          "word": "x1 y1 y1* y0",
+          "signed_value": 1
+        }
+      ]
+    },
+    {
+      "boundary": "z01* y0* y0",
+      "terms": [
+        {
+          "word": "x0 y1 y0* y0",
+          "signed_value": 1
+        },
+        {
+          "word": "x1 y0 y0* y0",
+          "signed_value": -1
+        }
+      ]
+    },
+    {
+      "boundary": "z01* z11 z11*",
+      "terms": [
+        {
+          "word": "x0 y1 z11 z11*",
+          "signed_value": 1
+        },
+        {
+          "word": "x1 y0 z11 z11*",
+          "signed_value": -1
+        }
+      ]
+    },
+    {
+      "boundary": "z11* y1* y0",
+      "terms": [
+        {
+          "word": "x1 y1 y1* y0",
+          "signed_value": 1
+        },
+        {
+          "word": "z11* Z X y0",
+          "signed_value": -1
+        }
+      ]
+    }
+  ],
+  "functional_annihilates_all_boundaries": true,
+  "conclusion": "The three selector incidence-avoidance conditions are NOT sufficient.",
+  "scope": "One nonregular enlargement of a regular base; no nonexistence assertion for type 447.",
+  "uniform_family_certificate": {
+    "method": "d eta and ell d are affine-linear in the four free z coefficients; test the origin and its four coordinate unit vectors.",
+    "test_vectors": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "all_five_exact_checks_pass": true,
+    "parameter_space": "z00=z11=0; all other four z coefficients arbitrary",
+    "nonzero_selector_required_for_geometric_statement": true
+  }
+}

@@ -1,0 +1,1505 @@
+% !TeX root = ../regular-locus.tex
+\section{縮約の幾何から正則性を証明する}
+\label{op:introduction}
+
+三次ポテンシャルの正則性は、無限個のコホモロジー群の消滅を要求する。
+一方、係数テンソルの縮約は有限次元の線形写像である。
+本節以下の目的は、縮約の階数とその退化集合の幾何から、全次数にわたる消滅を導くことである。
+中心となる機構は、核を取る有理写像と、それに沿って閉じる Koszul filtration である。
+
+最も基本的な例は型 $(4,4,4)$ である。三方向とも階数一以下の非零縮約がなく、
+階数二以下の縮約が射影空間内で有限個しかなければ、ポテンシャルは正則となる。
+この条件は係数空間内の開集合を定め、その補集合の余次元は少なくとも四である。
+型 $(3,4,4)$ では、三つの階数条件に零の $3\times2\times2$ 部分テンソルの排除を組み合わせ、
+補集合の余次元が少なくとも二の正則開集合を得る。
+さらに、$4\times4$ 線形行列の行列式が滑らかな平面四次曲線を定めれば、必ずこの条件を満たす。
+
+この方針は、Piontkovski の非可換 Koszul filtration\cite{Piontkovski2003}を、
+三角テンソルに付随する対称 Frobenius 代数に適用するものである。
+可換な短い Gorenstein 代数における線形形式の零化関係も同じ発想を支え、
+Conca--Rossi--Valla の定理\cite{CRV2001,Conca2009}は完全対称切片に対して必要十分条件を与える。
+しかし、一般の三重線形テンソルは可換 apolar 代数とは異なる。
+後で与える反例は、すべての非零縮約の階数が二以上であり、三方向の
+Kronecker 表現がすべて Schur であっても、Koszul 性が破れることを示す。
+
+係数幾何を有限行列に置き換える際には、決定式イデアルの古典的分解を用いる。
+Gulliksen--Neg\aa rd 複体の完全性\cite[Theorem~2.26]{BrunsVetter1988}は、
+型 $(4,4,4)$ の強い縮約条件を三つの $56\times160$ 行列の最大階数で判定できることを与える。
+より大きい正則開集合の判定には、斉次完全交叉の初等的な次数評価だけで十分である。
+これらの行列の補助多項式次数と、Ginzburg 複体の重みは区別する。
+有限行列から全重みへの推論を担うのは、以下で証明する filtration である。
+
+明示的な正則族との比較も重要である。
+Bocklandt の Gröbner 法\cite{Bocklandt}は豊富な例を作るが、左または右の次数付き辞書式順序で
+二次 Gröbner 基底を持つ正則ポテンシャルは、必ず三重線形判別集合に入る。
+したがって、その外の正則点を得るには別の機構が必要となる。
+他方、可逆な二次関係から作る Ore 拡大は、
+Berger--Pichereau\cite{BergerPichereau}と Berger--Solotar\cite{BergerSolotar}の既知の構造を利用して、
+判別集合内の正則性を具体化する。
+この判定は Huang--Nguyen--Vashaw--Veerapen--Wang\cite{HHNVVW2026}が扱う
+特異三次曲面の族にも適用できる。
+
+\subsection{記法と Koszul filtration の使い方}
+\label{op:notation}
+
+基礎体は標数零の代数閉体とする。
+有限 Frobenius 模型の次数一の矢印空間を $V_i$、$i\in\mathbb Z/3$ と書き、
+\[
+ T:V_0\otimes V_1\otimes V_2\longrightarrow k
+\]
+を三重線形形式として用いる。これはポテンシャルの係数テンソルを双対空間上で評価し、
+頂点を逆順に付け直した記法である。
+そのため、ポテンシャルを $X\otimes Y\otimes Z$ の元として書く記法と、
+以下の次数一の矢印記法とは双対関係にある。
+\[
+ e_iE_1e_{i+1}=V_i,\qquad
+ e_iE_2e_{i+2}=V_{i+2}^{\vee},\qquad e_iE_3e_i=k\omega_i,
+ \qquad E_{\ge4}=0
+\]
+とする。積 $ab\in V_{i+2}^{\vee}$ は $c\mapsto T(a,b,c)$ であり、
+次数一と二の積は評価 pairing である。
+$P_i=e_iE$ と置き、$U\subset V_i$ が生成する右部分加群を $UE$ と書く。
+非零 $U$ に対して $(UE)_3=(P_i)_3$ である。
+また $a\in V_i$ の縮約 $V_{i+1}\to V_{i+2}^{\vee}$ の階数を $r_i(a)$ と書く。
+
+\begin{lemma}[頂点ごとの Koszul filtration]\label{op:filtration}
+各 $P_i$ に次数一で生成される部分加群の族 $\mathcal F_i$ があり、
+$0,\operatorname{rad}P_i\in\mathcal F_i$ とする。
+任意の $0\ne I\in\mathcal F_i$ について、$J\in\mathcal F_i$ と $a\in V_i$ を選び、
+\[
+ I=J+aE,\qquad \dim J_1=\dim I_1-1,
+ \qquad (J:a)=\{v\in P_{i+1}:av\in J\}\in\mathcal F_{i+1}
+\]
+とできるなら、$E$ は Koszul である。族の有限性は不要である。
+\end{lemma}
+\begin{proof}
+$S=E_0$ とする。短完全列
+\[
+ 0\longrightarrow(P_{i+1}/(J:a))(-1)
+ \xrightarrow{a\cdot}P_i/J\longrightarrow P_i/I\longrightarrow0
+\]
+を使い、$\operatorname{Tor}^{E}_p(P_i/I,S)_q=0$ $(q\ne p)$ を、
+まず $p$、次に $\dim I_1$ に関して帰納する。
+$p=0$ では商が次数零で生成され、$I=0$ では射影性から成り立つ。
+一般の場合、Tor の完全列の両隣は、片側で一次生成元が一つ少なく、
+他方で homological degree が一つ低いため消える。
+$I=\operatorname{rad}P_i$ とすればすべての単純加群の線形分解を得る。
+これは\cite[Proposition~2.1]{Piontkovski2003}の議論を半単純な次数零部分について書いたものである。
+\end{proof}
+
+\section{双方向の核の鎖と等辺型の正則開集合}
+\label{op:balanced}
+
+\begin{theorem}[双方向の鎖]\label{op:chain}
+$\dim V_i=n\ge3$ とする。
+ある体拡大上に非零ベクトル $a_m\in V_{m\bmod3}$ $(m\in\mathbb Z)$ が存在して
+\[
+ r(a_m)=n-1,\qquad a_ma_{m+1}=0
+\]
+をすべての $m$ で満たすなら、$E_T$ は Koszul である。
+従って対応する三角ポテンシャルは Ginzburg regular である。
+\end{theorem}
+\begin{proof}
+体拡大上で証明する。$a_m$ の右核と左核は、それぞれ $ka_{m+1}$ と $ka_{m-1}$ である。
+$a_m\in U\subset V_i$ かつ $\dim U\ge2$ なら
+\begin{equation}\label{op:large-product}
+ UE_1=V_{i+2}^{\vee}.
+\end{equation}
+実際、像を消す非零 $c\in V_{i+2}$ があれば、$a_mE_1$ も消すため
+$c\in ka_{m-1}$ である。ところが $a_{m-1}$ の右核は $ka_m$ なので、
+$T(U,V_{i+1},a_{m-1})=0$ は $U\subset ka_m$ を強制する。
+
+$a_m$ の右零化部分加群の次数一、二、三の次元は $(1,n-1,1)$ である。
+結合律による包含 $a_{m+1}E\subset\operatorname{ann}(a_m)$ と次数別次元の一致から
+\begin{equation}\label{op:chain-ann}
+ \operatorname{ann}(a_m)=a_{m+1}E
+\end{equation}
+を得る。
+各 $\mathcal F_i$ を、零、$a_mE$ $(m\equiv i)$、およびある $a_m$ を含む
+次元二以上の $U$ に対する $UE$ からなる族とする。
+式\eqref{op:large-product}は、$E$ が次数一で生成されることも示す。
+
+主イデアルには前段 $0$ を使い、式\eqref{op:chain-ann}を適用する。
+$U=ka_m+ku$ が二次元なら、前段を $a_mE$ とする。
+colon の一次部分は
+\[
+ H=\{b\in V_{i+1}:T(u,b,a_{m-1})=0\}
+\]
+という次元 $n-1$ の超平面である。
+$u\notin ka_m$ なので定義線形形式は非零であり、
+$a_{m-2}a_{m-1}=0$ によって $a_{m-2}\in H$ である。
+$n-1\ge2$ と式\eqref{op:large-product}から $HE_1$ は次数二部分全体を生成する。
+colon の次数二、三は $P_{i+1}$ と一致するので、colon は $HE$ である。
+$\dim U\ge3$ なら、$a_m$ を含む余次元一部分空間を前段に選べば、
+その次数二、三はすでに全体であり、colon は $\operatorname{rad}P_{i+1}$ となる。
+補題\ref{op:filtration}を適用し、最後に Tor の基底変換と忠実平坦性で元の体へ降下する。
+\end{proof}
+
+\begin{remark}
+この定理が必要とするのは一つの双方向の鎖であり、すべての縮約が高階数であることではない。
+負の添字は colon に現れる超平面内の $a_{m-2}$ を確保するために使われる。
+従って片方向の鎖の存在だけを、証明なしに同じ十分条件とみなすことはできない。
+\end{remark}
+
+\subsection{階数層の次元による一様な条件}
+
+\[
+ D_{i,r}(T)=\{[a]\in\mathbb P(V_i):r_i(a)\le r\},
+ \qquad\mathcal P_n=(k^n)^{\otimes3}
+\]
+とする。空集合の次元は $-\infty$ とする。
+
+\begin{theorem}[等辺型の開集合]\label{op:balanced-open}
+$n\ge3$ とする。条件
+\begin{equation}\label{op:Gn}
+ \dim D_{i,r}(T)\le r-2
+ \quad(i\in\mathbb Z/3,\ 1\le r\le n-2)
+\end{equation}
+を満たす集合 $\mathcal O_n$ は、Ginzburg regular なポテンシャルからなる
+非空 Zariski 開集合であり、
+\[
+ \operatorname{codim}_{\mathcal P_n}(\mathcal P_n\setminus\mathcal O_n)\ge2n-4.
+\]
+特に $(4,4,4)$ では、各方向の階数一以下の locus が空で、階数二以下の locus が有限なら正則である。
+その失敗集合の次元は高々六十である。
+\end{theorem}
+\begin{proof}
+各方向の行列式零点集合を $S_i$ とする。
+行列式が零多項式なら $S_i=\mathbb P^{n-1}$、そうでなければ $S_i$ は純次元 $n-2$ の超曲面である。
+式\eqref{op:Gn}によって、各成分の一般点では階数が $n-1$ となる。
+そこで右核を取る有理写像
+\[
+ \kappa_i:S_i\dashrightarrow S_{i+1}
+\]
+を定める。$ab=0$ なら $b$ の左核に $a$ が入るため、像は確かに $S_{i+1}$ に属する。
+像が階数 $r\le n-2$ の点 $[b]$ に入る部分の fiber は、
+$ab=0$ を満たす次元 $n-r-1$ の射影空間に含まれる。
+従って階数ちょうど $r$ の層の逆像の次元は
+\[
+ \dim D_{i+1,r}+(n-r-1)\le n-3
+\]
+である。階数零と一は条件の $r=1$ によって存在しない。
+各 $S_i$ の成分の次元は少なくとも $n-2$ なので、一般点の像も階数 $n-1$ である。
+その像で左核を取れば始点を復元でき、対応する成分上で双有理となる。
+
+$S_i$ の純次元を $d_i\in\{n-2,n-1\}$ とすれば $d_i\le d_{i+1}$ であり、
+三方向の巡回比較から等号となる。ゆえに像の閉包は $S_{i+1}$ の成分である。
+異なる成分は左核によって区別されるから、成分集合上の写像は単射である。
+三つの有限集合を巡回するため、それらは全単射となる。
+一成分 $C\subset S_0$ の関数体 $K=k(C)$ 上の一般点に、
+これらの双有理写像と逆写像を反復する。
+各有限合成は一般点で定義されるので、同じ体 $K$ 上に定理\ref{op:chain}の鎖を得る。
+非可算性を仮定して閉点を選ぶ必要はない。
+
+次に余次元を評価する。
+$F_{i,r}=\{T:\dim D_{i,r}(T)\ge r-1\}$ は、射影的 incidence の fiber 次元の上半連続性
+\cite[Tag~0D4I]{StacksProject}から閉である。
+$r$ 個の線形独立な射影点 $[a_1],\ldots,[a_r]$ ですべての縮約が階数 $r$ 以下となる incidence を $J_{i,r}$ とする。
+これらの点での行列評価は独立な全射であるから
+\[
+ \dim J_{i,r}=n^3-r(n-r)^2+r(n-1).
+\]
+$T\in F_{i,r}$ では、$D_{i,r}$ のある成分の次元は $d\ge r-1$ である。
+その線形包は少なくとも $\mathbb P^{r-1}$ なので、この成分上の線形独立な $r$ 点の組は
+非空開集合をなし、次元は $rd\ge r(r-1)$ となる。
+fiber 次元の定理から
+\[
+ \dim F_{i,r}\le n^3-r(n-r)(n-r-1).
+\]
+$1\le r\le n-2$ なら $r(n-r-1)\ge n-2$ かつ $n-r\ge2$ である。
+有限個の $F_{i,r}$ の合併を取って所望の余次元評価を得る。
+\end{proof}
+
+\begin{remark}\label{op:strong-empty}
+すべての非零縮約の階数が $n-1$ 以上という強い条件は、$n\ge5$ では空である。
+実際、一方向の縮約写像 $V_i\to\operatorname{Mat}_n(k)$ が非単射なら、
+非零の零縮約がある。単射ならその像の射影化は $\mathbb P^{n-1}$ であり、
+$\mathbb P^{n^2-1}$ 内の階数 $n-2$ 以下の決定式多様体は余次元四を持つ。
+$n-1\ge4$ なら射影次元定理によって両者は必ず交わり、やはり強条件に反する。
+一方、定理\ref{op:balanced-open}の階数層の次元条件はすべての $n\ge3$ で非空である。
+大きい等辺型では低階数縮約そのものを排除する代わりに、その集合の次元を制御することが必要となる。
+\end{remark}
+
+\begin{corollary}\label{op:small-residual}
+型 $(4,4,4)$ の非正則点は、余次元四以上の閉集合 $C_{444}$ に含まれる。
+任意の高々三つの超曲面の交わりの各既約成分は、非空な相対開集合上で正則である。
+全正則 locus の開性は、$C_{444}$ 上での相対開性と同値である。
+\end{corollary}
+\begin{proof}
+$C_{444}=\mathcal P_4\setminus\mathcal O_4$ とする。
+$r\le3$ 個の超曲面の交わりの各成分は次元 $64-r\ge61$ を持ち、
+次元高々六十の $C_{444}$ に含まれない。
+最後の同値は、非正則 locus が閉集合 $C_{444}$ に含まれることから従う。
+\end{proof}
+
+\begin{corollary}[非構成可能性を担う閉部分集合]\label{op:localized-nonconstructibility}
+$\mathbb C$ 上、型 $(14,14,14)$ の係数空間には余次元少なくとも二十四の閉集合
+$C_{14}$ があり、全非正則点は $C_{14}$ に含まれる一方、
+$\mathcal R_{14,14,14}\cap C_{14}$ は構成可能でない。
+式\eqref{kz:family14}の直線全体は $C_{14}$ に含まれる。
+\end{corollary}
+\begin{proof}
+$C_{14}=\mathcal P_{14}\setminus\mathcal O_{14}$ とすれば、
+余次元と非正則点の包含は定理\ref{op:balanced-open}から従う。
+もし $\mathcal R_{14,14,14}\cap C_{14}$ が構成可能なら、
+$\mathcal R_{14,14,14}=\mathcal O_{14}\cup(\mathcal R_{14,14,14}\cap C_{14})$
+も構成可能となり、定理\ref{kz:nonconstructible}に反する。
+
+直線の包含は積表から直接分かる。
+$G_t=R_t\ltimes D_3R_t$ の次数一部分は、六次元の $(R_t)_1$ と
+八次元の $H=(R_t)_2^\vee$ の直和である。
+自明拡大の定義により二つの $H$ の元の積は零であり、
+$h\in H$ の三次 trace の縮約は $(R_t)_1\times(R_t)_1$ のブロックにだけ支持される。
+従ってその階数は高々六であり、各方向で
+$\mathbb P(H)\simeq\mathbb P^7\subset D_{i,6}(W_t)$ を得る。
+これは $\mathcal O_{14}$ の要求する $\dim D_{i,6}\le4$ に反するので、
+すべての $t$ について $W_t\in C_{14}$ である。
+\end{proof}
+
+\section{一辺だけ短い型の filtration}
+\label{op:unbalanced}
+
+型 $(3,4,4)$ では、四次元因子の縮約は $3\times4$ 行列になる。
+階数二以下の行列多様体は余次元二であるから、すべての非零縮約に階数三以上を要求する条件は空である。
+ここでは核が直線だけでなく平面にもなることを、filtration に組み込む。
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{op:344}
+$\dim V_0=n$, $\dim V_1=\dim V_2=n+1$、$n\ge3$ とする。
+次の三条件を満たせば $E_T$ は Koszul である。
+\begin{enumerate}
+\item $a\in V_0\setminus0$ なら $r_0(a)\ge n$。
+\item $b\in V_1\setminus0$, $c\in V_2\setminus0$ なら $r_1(b),r_2(c)\ge n-1$。
+\item 二次元部分空間 $B\subset V_1$, $C\subset V_2$ で $T(V_0,B,C)=0$ となるものがない。
+\end{enumerate}
+$n=3,4$ ではこの条件は非空な Zariski 開集合を定める。
+$n=3$ でその補集合の余次元は少なくとも二、$n=4$ では少なくとも一である。
+$n\ge5$ では第一条件を満たすテンソルは存在しない。
+\end{theorem}
+
+\subsection{積と零化部分加群}
+
+三条件を仮定する。
+$U\subset V_0$, $\dim U\ge2$、$H\subset V_1$, $\dim H\ge2$、
+$K\subset V_2$, $\dim K\ge3$ に対して、それぞれ
+\begin{equation}\label{op:344-products}
+ UE_1=V_2^{\vee},\qquad HE_1=V_0^{\vee},\qquad KE_1=V_1^{\vee}
+\end{equation}
+である。像を零化する非零ベクトルを取ると、縮約階数が順に
+$n-2,n-1,n-2$ 以下となって仮定に反するからである。
+
+$r_1(b)=n-1$ のとき $C_b=\ker(b:V_2\to V_0^{\vee})$ は二次元であり、
+\begin{equation}\label{op:Cb-product}
+ C_bE_1=b^{\perp}\subset V_1^{\vee}
+\end{equation}
+となる。包含は結合律で従う。像が $n$ 次元未満なら、像を零化する
+$b$ と独立な $b'$ が存在し、$T(V_0,\langle b,b'\rangle,C_b)=0$ となる。
+これは第三条件に反する。
+これらの積の全射性と完全 pairing から、$E_T$ は次数一で生成される。
+
+最小の階数を持つベクトルの右零化部分加群は
+\begin{equation}\label{op:344-ann}
+ \operatorname{ann}(a)=bE,\qquad
+ \operatorname{ann}(b)=C_bE,\qquad
+ \operatorname{ann}(c)=a'E
+\end{equation}
+という形になる。
+第一式では $r_0(a)=n$ とし、その右核 $kb$ を取る。
+$bE_1\subset a^{\perp}$ と第二条件から $r_1(b)=n-1$ であり、
+零化部分加群の次数別次元 $(1,n-1,1)$ が $bE$ と一致する。
+第二式は式\eqref{op:Cb-product}による。
+第三式では $r_2(c)=n-1$ とし、右核 $ka'\subset V_0$ を取る。
+結合律と第一条件から $r_0(a')=n$ となり、次数別次元 $(1,n,1)$ を比較すればよい。
+
+\subsection{すべての三次元部分空間から選べる前段}
+
+\[
+ \Sigma_1=\{[b]\in\mathbb P(V_1):r_1(b)=n-1\}
+\]
+と置く。第二条件により閉集合である。
+縮約写像は単射で、階数 $n-1$ 以下の $n\times(n+1)$ 行列多様体は余次元二である。
+射影次元定理によって $\dim\Sigma_1\ge n-2\ge1$ となる。
+核束 $C_b$ を用いて
+\[
+ D_2=\bigcup_{[b]\in\Sigma_1}\mathbb P(C_b^{\perp})\subset\mathbb P(V_2^{\vee})
+\]
+を定める。この集合は射影束の固有像なので閉である。
+各 fiber は次元 $n-2$ の線形空間であり、正次元成分上で全 fiber が同じなら
+相異なる二点 $b,b'$ で $C_b=C_{b'}$ となって第三条件に反する。
+従って $\dim D_2\ge n-1$ である。
+
+任意の三次元 $H\subset V_1$ を取る。
+$\mathbb P(H)$ は $\Sigma_1$ と交わるので、$[b]\in\mathbb P(H)\cap\Sigma_1$ を選べる。
+$bE_1$ の零化直線を $ka\subset V_0$ とすれば $r_0(a)=n$、$\ker(a\cdot)=kb$ である。
+従って $\mathbb P(aH)$ は直線であり、次元 $n-1$ 以上の $D_2\subset\mathbb P^n$ と交わる。
+交点を $ab'$ と書くと $b'\in H\setminus kb$ であり、
+\[
+ K=\ker(ab':V_2\to k)
+\]
+は、ある $\widetilde b\in\Sigma_1$ の $C_{\widetilde b}$ を含む $n$ 次元超平面となる。
+
+\subsection{filtration の完成と開性}
+
+零部分加群を含めた次の三族を使う。
+\begin{align*}
+ \mathcal F_0&=\{0\}\cup\{aE:r_0(a)=n\}\cup\{UE:\dim U\ge2\},\\
+ \mathcal F_1&=\{0\}\cup\{bE:r_1(b)=n-1\}\cup\{BE:B\in\mathcal B\}
+                  \cup\{HE:\dim H\ge3\},\\
+ \mathcal F_2&=\{0\}\cup\{cE:r_2(c)=n-1\}\cup\{C_bE:[b]\in\Sigma_1\}\\
+ &\hspace{8mm}\cup\{KE:\dim K\ge3,\ C_b\subset K\text{ for some }[b]\in\Sigma_1\}.
+\end{align*}
+ここで $\mathcal B$ は、$B=\langle b,b'\rangle$ と書け、$r_1(b)=n-1$ かつ
+$(bE:b')_1$ がある $C_{\widetilde b}$ を含む超平面となる二次元部分空間の族である。
+直前の議論によって、任意の三次元 $H\subset V_1$ はそのような $B$ を含む。
+
+主イデアルの前段と colon は式\eqref{op:344-ann}で与えられる。
+$\dim U=2$、$U\subset V_0$ の場合、$\det(a\cdot)$ は $\mathbb P(U)$ 上の次数 $n+1$ の斉次式なので零点を持つ。
+その零点 $a$ は第一条件から階数 $n$ を持つ。
+$U=\langle a,a'\rangle$ とすれば $(aE:a')_1$ は $V_1$ 内の $n$ 次元超平面であり、
+式\eqref{op:344-products}によって colon 全体を生成する。
+三次元以上の $U$ では、二次部分全体を生成する余次元一前段を選べば colon は radical になる。
+
+$B\in\mathcal B$ では、その定義の $bE$ を前段にする。
+$bE_1=a^{\perp}$ と $\ker(a\cdot)=kb$ から $BE_1=V_0^{\vee}$ であり、
+colon は定義に現れる $K$ によって生成される。
+三次元 $H\subset V_1$ では直前の選択で $B\subset H$ を取り、colon は radical となる。
+より大きい $H$ も同じである。
+
+最後に $C_b\subset V_2$ を考える。
+$c\in C_b$ の縮約は $V_0\to b^{\perp}$ という $n\times n$ 行列になる。
+その行列式は $\mathbb P(C_b)$ 上の斉次式であるから、階数 $n-1$ の点 $c$ を選べる。
+$C_b=\langle c,c'\rangle$ とすれば、$cE_1$ と $C_bE_1$ の次元差は一であるため、
+$(cE:c')_1$ は $V_0$ 内の $n-1$ 次元部分空間である。
+$n-1\ge2$ と式\eqref{op:344-products}から、これが colon を生成する。
+$C_b$ を含む三次元 $K$ に一段進む際も、二次部分の次元差が一なので同じ議論が適用できる。
+その先は二次部分が全体になるため、colon は radical である。
+補題\ref{op:filtration}により Koszul 性が証明された。
+
+条件の失敗集合は、射影空間または Grassmann 多様体上の閉 incidence の固有像である。
+$N=n(n+1)^2$ と置くと、それらの次元上界は順に
+\[
+ N+n-5,\qquad N+n-6,\qquad N+n-6,\qquad N-4.
+\]
+第一は $(n+1)\times(n+1)$ 行列の階数 $n-1$ 以下の余次元四を使い、
+第二、第三は $n\times(n+1)$ 行列の階数 $n-2$ 以下の余次元六を使う。
+最後は $\operatorname{Gr}(2,n+1)^2$ の次元 $4(n-1)$ と、$4n$ 個の独立な線形条件から得る。
+これで $n=3,4$ の非空性と余次元評価が従う。
+$n\ge5$ では、単射な縮約の射影像 $\mathbb P^{n-1}$ は余次元四の決定式多様体と必ず交わる。
+非単射なら零縮約があるので、どちらの場合も第一条件は不可能である。\qed
+
+\begin{corollary}\label{op:344-residual}
+型 $(3,4,4)$ の非正則 locus は、次元高々四十六の閉集合 $C_{344}\subset\mathbb A^{48}$ に含まれる。
+従って任意の既約超曲面の一般点は正則である。
+全正則 locus の開性は、$C_{344}$ における相対開性と同値である。
+\end{corollary}
+\begin{proof}
+定理\ref{op:344}の正則開集合の補集合を $C_{344}$ とする。
+各既約超曲面の次元は四十七であり、次元高々四十六の $C_{344}$ に含まれない。
+非正則 locus は $C_{344}$ に含まれるから、その全係数空間内での閉性と
+$C_{344}$ 内での相対閉性は同値である。
+\end{proof}
+
+
+\section{平面四次曲線と有限行列による判定}
+\label{op:finite-matrices}
+
+\subsection{型 $(3,4,4)$ の行列式曲線}
+
+$T$ を $4\times4$ 線形行列 $M_T(x)=x_1M_1+x_2M_2+x_3M_3$ で表す。
+$f_T(x)=\det M_T(x)$ とし、三重線形判別集合を
+\[
+ \mathcal D_{344}=\{T:\exists\,x,y,z\ne0,
+ \ T(x,y,-)=T(x,-,z)=T(-,y,z)=0\}
+\]
+と定める。
+
+\begin{proposition}\label{op:quartic}
+$T\notin\mathcal D_{344}$ であることと、$f_T=0$ が滑らかな平面四次曲線を定めることは同値である。
+この場合 $T$ は定理\ref{op:344}の三条件を満たし、Ginzburg regular である。
+特に $C_{344}\subset\mathcal D_{344}$ と取ることができる。
+\end{proposition}
+\begin{proof}
+$M_T(x)$ の階数が三なら、左右の核の生成元 $y,z$ を使って
+$\operatorname{adj}(M_T(x))$ を非零定数倍の $zy^{\mathsf T}$ と書ける。
+従って
+\[
+ \partial_i f_T(x)=\operatorname{tr}(\operatorname{adj}(M_T(x))M_i)
+                 =\lambda T(e_i,y,z),\qquad\lambda\ne0.
+\]
+四次曲線の特異性は、三重線形臨界点の存在と同じである。
+
+階数二以下なら、すべての一次偏微分は零になる。
+左右の核から二次元部分空間 $B,C$ を取り、$V_0/kx$ の基底を二つ選ぶ。
+残る条件 $T(V_0,y,z)=0$ は $\mathbb P(B)\times\mathbb P(C)$ 上の二つの双線形方程式になる。
+$y$ に関する $2\times2$ 行列として、その行列式は $z$ の斉次二次式である。
+代数閉体上で非零な零点 $z$ を持ち、そこで非零解 $y$ を選べるから、
+この場合も三重線形臨界点がある。
+逆に臨界点があれば階数は三以下であり、同じ随伴行列の式から全偏微分が零になる。
+$f_T$ が恒等的に零の場合も、任意の $x$ で以上の二つの場合の一方が適用される。
+
+滑らかな四次曲線を仮定する。定理\ref{op:344}の第一条件の失敗は、階数二以下の縮約を与え、
+上の議論から曲線の特異点を作る。
+第二条件の失敗なら、適当な基底で $M_T(x)$ の一行または一列は
+$\ell(x)r$（$r$ は定ベクトル）となる。
+$r=0$ なら行列式は恒等的に零であり、そうでなければ行列式は一次式と三次式の積である。
+両曲線は交わるため滑らかではない。
+第三条件が失敗すれば、適合した基底で
+\[
+ M_T(x)=\begin{pmatrix}0&P(x)\\Q(x)&R(x)\end{pmatrix},
+ \qquad P,Q,R\text{ は }2\times2\text{ 行列}
+\]
+となり、$f_T=\det P\det Q$ は二つの二次式の積になる。
+やはり滑らかでない。従って三条件すべてが成立する。
+\end{proof}
+
+\subsection{斉次イデアルの一様な次数評価}
+
+\begin{lemma}\label{op:macaulay-bound}
+$R=k[u_1,\ldots,u_m]$ とし、$I=(f_1,\ldots,f_N)$ の生成元がすべて次数 $d$ の斉次式とする。
+$e=m(d-1)+1$ と置く。
+$f_j$ が射影的共通零点を持たないことは、乗法写像
+\[
+ R_{e-d}^{\oplus N}\longrightarrow R_e,\qquad(g_j)\longmapsto\sum_jg_jf_j
+\]
+が全射であることと同値である。
+\end{lemma}
+\begin{proof}
+共通零点がなければ $I$ の根基は斉次極大イデアルである。
+次数 $d$ の生成元の一般線形結合から、$m$ 個の正則列を順に選べる。
+実際、各段階の有限個の随伴素イデアルを避けて選ぶことができ、
+すべての $f_j$ がその一つに入ることは $\operatorname{ht}I=m$ に反する。
+その完全交叉の Hilbert 級数は $(1+t+\cdots+t^{d-1})^m$ であるから、
+次数 $e$ の部分は零である。商 $R/I$ でも同様である。
+逆に $I_e=R_e$ なら、非零共通零点で非零になる座標の $e$ 乗を考えて矛盾を得る。
+\end{proof}
+
+型 $(3,4,4)$ に対し、三変数多項式環 $R$ 上で
+\[
+ \mathcal J_7(T):R_4^{\oplus3}\longrightarrow R_7,\qquad
+ (h_i)\longmapsto\sum_i h_i\partial_i f_T
+\]
+を作る。その行列は $36\times45$ であり、成分は $T$ の係数の四次式である。
+補題\ref{op:macaulay-bound}と命題\ref{op:quartic}から
+\begin{equation}\label{op:quartic-test}
+ T\notin\mathcal D_{344}\quad\Longleftrightarrow\quad
+ \operatorname{rank}\mathcal J_7(T)=36
+ \quad\Longrightarrow\quad T\text{ は正則}
+\end{equation}
+を得る。
+
+\begin{example}\label{op:quartic-example}
+\[
+ M(u,v,w)=\begin{pmatrix}
+ -w&0&0&-u\\u&u&v-w&0\\w&2w&v&-v\\0&v&-u&w
+ \end{pmatrix}
+\]
+の行列式は
+\[
+ -u^3w-u^2v^2+u^2vw+uv^2w-2uvw^2+v^3w-v^2w^2+2vw^3-2w^4
+\]
+である。
+行を次数七の単項式の辞書式降順、列を $\partial_u f,\partial_v f,\partial_w f$ と
+次数四の単項式の辞書式降順で並べる。
+零始まりの列
+\[
+ \{0,\ldots,22,24,25,26,29,30,31,32,33,34,35,36,37,40\}
+\]
+で作る $36$ 次小行列式は $-23122694635520000$ である。
+従ってこれは十三項の整数係数の正則ポテンシャルを与える。
+この整数は、指定した行列に分数を使わない Bareiss 消去法を適用して検証できる。
+\end{example}
+
+\subsection{型 $(4,4,4)$ の小さい判定行列}
+
+各方向の縮約行列を $M_i(u)\in\operatorname{Mat}_4(k[u_0,u_1,u_2,u_3]_1)$ とし、
+その十六個の三次小行列式を $f_{i,j}$ とする。
+\[
+ \mathcal M_{i,5}(T):R_2^{\oplus16}\longrightarrow R_5,\qquad
+ (h_j)\longmapsto\sum_jh_jf_{i,j}
+\]
+は $56\times160$ 行列である。
+
+\begin{proposition}\label{op:strong-matrix}
+三方向のすべての非零縮約が階数三以上であることは、
+三つの行列 $\mathcal M_{i,5}(T)$ がすべて階数五十六を持つことと同値である。
+これらの条件は正則性を導く。
+\end{proposition}
+\begin{proof}
+一方向を固定し $I=I_3(M_i)$ と置く。
+階数条件は、斉次イデアル $I$ の高さが四であることと同値である。
+多項式環は Cohen--Macaulay なので grade も四である。
+Gulliksen--Neg\aa rd 複体の完全性\cite[Theorem~2.26]{BrunsVetter1988}から
+\[
+ 0\to R(-8)\to R(-5)^{16}\to R(-4)^{30}\to R(-3)^{16}\to R\to R/I\to0
+\]
+を得る。この定理は一般行列という仮定を要しない。
+従って
+\[
+ H_{R/I}(t)=\frac{1-16t^3+30t^4-16t^5+t^8}{(1-t)^4}
+          =1+4t+10t^2+4t^3+t^4.
+\]
+次数五は零なので $\mathcal M_{i,5}$ は全射である。
+逆に全射なら、共通零点で非零になる座標の五乗を使って共通零点を排除できる。
+正則性は定理\ref{op:balanced-open}の $n=4$ から従う。
+\end{proof}
+
+\subsection{有限階数二 locus まで含む判定}
+
+階数一以下を排除するには、三十六個の二次小行列式 $g_{i,j}$ を使う。
+\[
+ \mathcal A_i(T):R_3^{\oplus36}\to R_5,\qquad
+ (h_j)\mapsto\sum_jh_jg_{i,j}
+\]
+は $56\times720$ 行列であり、補題\ref{op:macaulay-bound}から
+$D_{i,1}=\varnothing\Longleftrightarrow\operatorname{rank}\mathcal A_i=56$ である。
+
+四変数三次式で定義される有限な射影的閉集合は、高々二十七点を持つ。
+実際、その三次式の一般線形結合を三つ選べば、その集合を含む
+型 $(3,3,3)$ の零次元完全交叉が得られ、長さは二十七である。
+従って、固定した八十二個の平面
+\[
+ H_j=V(u_0+ju_1+j^2u_2+j^3u_3),\qquad 0\le j\le81
+\]
+の少なくとも一つはその有限集合と交わらない。
+一つの射影点が属せる平面は、$j$ に関する非零の三次以下の多項式の根に対応し、高々三個だからである。
+逆に正次元の射影的閉集合はすべての超平面と交わる。
+
+各 $H_j$ 上に十六個の三次小行列式を制限し、三変数環 $R'$ 上の行列
+\[
+ \mathcal B_{i,j}(T):(R'_4)^{\oplus16}\longrightarrow R'_7
+\]
+を作る。これは $36\times240$ 行列である。
+\begin{corollary}\label{op:finite444}
+型 $(4,4,4)$ の $T$ が $\mathcal O_4$ に属するための必要十分条件は、各 $i$ で
+\[
+ \operatorname{rank}\mathcal A_i(T)=56,\qquad
+ \max_{0\le j\le81}\operatorname{rank}\mathcal B_{i,j}(T)=36
+\]
+となることである。従って、これは正則性の有限行列による十分条件である。
+\end{corollary}
+\begin{proof}
+最初の条件は階数一以下の点がないことに等しい。
+二番目の条件は補題\ref{op:macaulay-bound}によって、ある $H_j$ が $D_{i,2}$ と交わらないことに等しく、
+直前の議論で $D_{i,2}$ の有限性と同値である。
+\end{proof}
+
+例えば $T_{ijk}=\delta_{i=j=k}+1$ に対し、各 $\mathcal A_i$ に行列式 $-1$ の最大正方小行列があり、
+$j=2$ の各 $\mathcal B_{i,2}$ に行列式
+\[
+ 2^{65}3^3 7^{13}=96513486040777157367368094056448
+\]
+の最大正方小行列がある。列集合は付属の証明書に明記する。
+この例の階数二 locus は後述の十点であり、命題\ref{op:strong-matrix}の条件には入らない。
+
+\begin{remark}
+以上の五、七という数字は補助変数の多項式次数である。
+Ginzburg 複体の重み五または七で正則性が判定できるという意味ではない。
+また系\ref{op:finite444}は $\mathcal O_4$ 自体を完全に判定するが、
+全正則 locus $\mathcal R_{444}$ の必要十分条件ではない。
+\end{remark}
+
+\section{完全対称切片の必要十分条件}
+\label{op:symmetric}
+
+$U=k^4$、$L=\operatorname{Sym}^3U\subset U^{\otimes3}$ とする。
+$T\in L$ に対応する三次形式を $f_T(s)=\sum T_{ijk}s_is_js_k$ とし、
+apolar 代数を
+\[
+ R_{f_T}=k[p_1,p_2,p_3,p_4]/\operatorname{Ann}(f_T),\qquad p_i=\partial/\partial s_i
+\]
+と書く。$T$ が concise であれば、この代数は Hilbert 関数 $(1,4,4,1)$ の
+可換 Artinian Gorenstein 代数である。
+
+\begin{lemma}\label{op:symmetric-cover}
+$T\in L$ が concise なら、$E_T$ が Koszul であることと $R_{f_T}$ が Koszul であることは同値である。
+二次性についても同値である。
+\end{lemma}
+\begin{proof}
+一頂点の代数 $G_T=k\oplus U^{\vee}\oplus U\oplus k\tau$ に、
+$T$ による次数一の積と評価 pairing による残りの積を入れる。
+対称性により可換であり、conciseness により次数一で生成される。
+$R_{f_T}$ の最上次数の汎関数を $\ell(D)=D(\partial)f_T/6$ と正規化すると
+$\ell(p_ip_jp_k)=T_{ijk}$ であるから、完全 pairing を用いた次数二の同定により
+$G_T\simeq R_{f_T}$ を得る。
+$E_T$ は $G_T$ の次数を $\mathbb Z/3$ に記録した三周期被覆である。
+正規化 bar 複体で始点と内部次数を固定すれば、終点は一意に決まり、
+その部分複体は $G_T$ の同じ内部次数の bar 複体と一致する。
+従って Tor の対角外消滅は同値である。
+二次関係とそれらの生成するイデアルも同じ始終点対応で一致する。
+\end{proof}
+
+$M_i=(T_{ijk})_{j,k}$ とし、係数について線形な $64\times32$ 行列
+\[
+ \Phi_T:\operatorname{Mat}_4(k)\oplus\operatorname{Mat}_4(k)
+ \longrightarrow\operatorname{Mat}_4(k)^{\oplus4},\qquad
+ (A,B)\longmapsto(AM_i-M_iB)_i
+\]
+を定める。常に $(I,I)\in\ker\Phi_T$ である。
+
+\begin{theorem}\label{op:symmetric-iff}
+任意の完全対称 $T\in\operatorname{Sym}^3(k^4)$ について、次は同値である。
+\begin{enumerate}
+\item $T$ は Ginzburg regular である。
+\item すべての $v\ne0$ で $\operatorname{rank}\operatorname{Hess}(f_T)(v)\ge2$。
+\item $\operatorname{rank}\Phi_T=31$。
+\item $f_T$ は四変数を本質的に含み、$R_{f_T}$ は二次代数である。
+\end{enumerate}
+従って、この二十次元切片における全正則 locus は Zariski 開である。
+\end{theorem}
+\begin{proof}
+まずいずれの条件も conciseness を含む。
+第一条件は $E_T$ の次数一による生成を含む。
+$T$ が concise でなければ対称性によって全 $M_i$ の共通核 $K$ は非零であり、
+その $v\ne0$ に対する Hessian は零となる。
+また $\operatorname{im}B\subset K$ なら $(0,B)\in\ker\Phi_T$ であり、
+これだけで次元は少なくとも四、さらに $(I,I)$ は独立なので第三条件も成立しない。
+
+concise な場合、Conca--Rossi--Valla の定理
+\cite[Theorem~6.15]{CRV2001}、およびその Hessian による記述
+\cite[Theorem~3.4]{Conca2009}は、$R_f$ の二次性、Koszul 性、Hessian の
+二次小行列式のイデアルの余次元が四であることを同値にする。
+最後の条件は射影的共通零点がないことと同じである。
+従って補題\ref{op:symmetric-cover}と Ginzburg--Frobenius 対応により、第一、第二、第四条件は同値である。
+三方向の Kronecker 自己準同型条件は、対称性によってすべて
+$\ker\Phi_T=k(I,I)$ に一致する。二次性の Schur 判定により、第三条件とも同値である。
+最後に、階数三十一は三十一次小行列式の非消滅で表される開条件である。
+\end{proof}
+
+\subsection{一つの直線上の三つの幾何}
+
+\begin{proposition}\label{op:symmetric-line}
+$T^\lambda_{ijk}=\delta_{i=j=k}+\lambda$ とする。
+\begin{enumerate}
+\item $T^\lambda$ は正則であることと $\lambda\ne0$ は同値である。
+\item $\lambda\ne0$ のとき、各方向の階数二以下の縮約の射影 locus は
+\[
+ \{[e_i]:1\le i\le4\}\ \cup\
+ \{[e_i-e_j]:1\le i<j\le4\}
+\]
+という十点であり、すべて階数は二である。特に $T^\lambda\in\mathcal O_4$。
+\item 三重線形判別集合との交わりは、集合として
+\[
+ \{\lambda:T^\lambda\in\mathcal D_{444}\}=\{0,-1/4,-1/16\}
+\]
+である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+縮約行列は $D+\tau J$ であり、$D=\operatorname{diag}(v_1,\ldots,v_4)$、
+$\tau=\lambda\sum v_i$、$J$ は全成分一の行列である。
+$v$ の非零成分の個数を $m$ とする。
+$m\le3$, $\tau\ne0$ なら、零対角成分の行と列を使う行列操作から階数は $m+1$ となる。
+$\tau=0$ なら階数は $m$ である。
+$m=4$ なら階数一の摂動による不等式から階数は少なくとも三である。
+$\lambda\ne0$ では階数一以下はなく、階数二以下は表示した十点に限られる。
+定理\ref{op:balanced-open}または定理\ref{op:symmetric-iff}で正則性が従う。
+$\lambda=0$ では座標点の縮約が階数一となり非正則である。
+
+判別集合について、臨界点を $a,b,c$、各成分の和を $A,B,C$ とすれば、条件は
+\[
+ a_ib_i=-\lambda AB,\quad b_ic_i=-\lambda BC,\quad c_ia_i=-\lambda CA
+ \quad(1\le i\le4)
+\]
+である。$\lambda\ne0$ とする。
+$A,B,C$ のちょうど一つだけが零なら、残り二つのベクトルの全成分が非零となり、
+和が零のベクトル自体が零になって矛盾する。
+少なくとも二つが零なら、三つの台は互いに素であり、和が零の二つの台はそれぞれ二点以上を要する。
+全部で少なくとも五座標が必要となるので不可能である。
+従って $ABC\ne0$ であり、スカラー倍して $A=B=C=1$ とできる。
+各成分は非零で、等式から $a_i=b_i=c_i$、$a_i^2=-\lambda$ を得る。
+$a_i=\varepsilon_i r$, $\varepsilon_i=\pm1$ と書けば $1=r\sum\varepsilon_i$ である。
+四個の符号の非零和は $\pm2,\pm4$ なので、$\lambda=-1/4,-1/16$ に限られる。
+逆に、それぞれ $a=b=c=(1,1,1,-1)$、$(1,1,1,1)$ が臨界点を与える。
+$\lambda=0$ では $a=e_1,b=e_2,c=e_3$ を取ればよい。
+\end{proof}
+
+\begin{corollary}[Clebsch と Fermat の対称ポテンシャル]\label{op:clebsch}
+四変数の対称三次ポテンシャル
+\[
+ f_{\mathrm C}=s_1^3+s_2^3+s_3^3+s_4^3-(s_1+s_2+s_3+s_4)^3,
+ \qquad f_{\mathrm F}=\sum_i s_i^3
+\]
+を考える。$f_{\mathrm C}$ の一頂点 Jacobian 代数は Koszul な三次元 Calabi--Yau 代数であり、
+三周期被覆は Ginzburg regular である。
+$f_{\mathrm F}$ の三周期被覆は非正則であり、その一頂点代数も AS 正則ではない。
+\end{corollary}
+\begin{proof}
+それぞれ命題\ref{op:symmetric-line}の $\lambda=-1,0$ に当たる。
+前者の Frobenius 代数は Koszul かつ対称であり、その二次双対である Jacobian 代数は
+Hilbert 級数 $(1-4t+4t^2-t^3)^{-1}$ の Koszul 代数である。
+\cite[Theorem~1.1]{BergerSolotar}により三次元 Calabi--Yau となる。
+後者の Jacobian 代数は $k\langle s_1,s_2,s_3,s_4\rangle/(s_1^2,s_2^2,s_3^2,s_4^2)$ であり、
+任意に長い単項式重なりを持ち、大域次元が無限である。
+例えば部分代数 $k[s_1]/(s_1^2)$ への射影とその切断があり、その自明加群の bar ホモロジーは
+全次数で非零で、同じ非零クラスが全体にも直和因子として残る。
+\end{proof}
+
+この系は\cite[Example~4.2.7]{HHNVVW2026}の二つの例を直接判定する。
+同論文の Theorem~3.3.5 の規約では、三変数多項式環のポテンシャルに対する
+対応する bi-Galois object は Clebsch の場合に非零、Fermat の場合に零となる。
+これは同論文の構造定理と、ここでの明示的な正則性判定を組み合わせた帰結である。
+
+\begin{remark}\label{op:symmetric-saturation}
+完全対称切片の基底変換による飽和の次元は高々五十である。
+実際、$G=\operatorname{GL}_4^3$ に対する作用射 $G\times L\to(k^4)^{\otimes3}$ の始域は六十八次元である。
+対角的な $\operatorname{GL}_4$ と、積が一となる三つのスカラーからなる二次元核は、
+各 fiber 内に十八次元の族を作る。両者の交わりは有限な $\mu_3$ である。
+従って像の次元は高々 $68-18=50$ であり、対称切片だけから全係数空間の開性は従わない。
+\end{remark}
+
+\section{判別集合と Gröbner 表示の範囲}
+\label{op:pbw}
+
+\subsection{辞書式 PBW 表示が強制する特異点}
+
+任意の型に対し、三重線形判別集合を
+\[
+ \mathcal D_{abc}=\{T:\exists\,\xi,\eta,\zeta\ne0,
+ T(-,\eta,\zeta)=T(\xi,-,\zeta)=T(\xi,\eta,-)=0\}
+\]
+とする。
+この集合は既約閉集合である。
+実際、臨界点を指定した incidence は射影空間の積上のベクトル束であり、
+一点での条件数は $a+b+c-2$、底の次元は $a+b+c-3$ だから、その次元は $abc-1$ である。
+固有射影の像が $\mathcal D_{abc}$ である。
+
+\begin{theorem}\label{op:lex}
+$T$ が Ginzburg regular とする。
+ある順序付き矢印基底に関して、左または右の次数付き辞書式順序で Jacobian ideal が
+二次 Gröbner 基底を持つなら、$T\in\mathcal D_{abc}$ である。
+巡回微分をそのまま基底にする必要はなく、二次関係空間内の行基本変形を許す。
+\end{theorem}
+\begin{proof}
+$A=kQ/(R)$、二次関係空間の先頭語の集合を $P$、単項式代数を $B=kQ/(P)$ とする。
+$A,B$ は同じ Hilbert 行列を持ち、$B$ は二次単項式代数なので Koszul である
+\cite{Priddy}。正則性の Hilbert 公式と Koszul 双対性から、$B^!$ の四次以上は零である。
+これは、
+\[
+ uv,vw,wr\in P\quad\text{を満たす長さ四の道 }uvwr\text{ が存在しない}
+\]
+ことに等しい。
+各頂点から読んだ巡回テンソル $W_v$ は $(V\otimes R)\cap(R\otimes V)$ に入る。
+最初の文字または最後の文字ごとの直和として先頭項を取れば、
+$W_v$ の先頭道の最初と最後の二文字はともに $P$ に入る。
+
+左辞書式順序を考え、各矢印群の最大元を $x_1,y_1,z_1$ とする。
+正則性は conciseness を含むので、$x$ から読む $W_v$ の先頭道は $x_1uv$ と書ける。
+$x_1u,uv\in P$ であるから、$rx_1\in P$ となる語があれば禁じられた四文字鎖が生じる。
+従って $P$ の語は $x_1$ で終わらない。同じ議論は $y_1,z_1$ にも適用できる。
+$T_{i11}\ne0$ なら $\partial_{x_i}W$ の最大語は $y_1z_1$ となり矛盾する。
+ゆえに
+\[
+ T_{i11}=T_{1j1}=T_{11k}=0
+\]
+であり、$(x_1^{\vee},y_1^{\vee},z_1^{\vee})$ は臨界点となる。
+右辞書式順序では最大の最後の文字を用い、最大矢印で始まる語が $P$ にないことを証明すれば同じ結論を得る。
+\end{proof}
+
+\begin{corollary}\label{op:nonpbw-open}
+型 $(3,4,4)$ および $(4,4,4)$ には、すべての点が正則でありながら、
+任意の基底変更後にも左・右次数付き辞書式の二次 Gröbner 基底を持たない非空 Zariski 開集合がある。
+\end{corollary}
+\begin{proof}
+$(3,4,4)$ では $\mathcal P_{344}\setminus\mathcal D_{344}$ を使う。
+非空性は例\ref{op:quartic-example}による。
+$(4,4,4)$ では $\mathcal O_4\setminus\mathcal D_{444}$ を使う。
+命題\ref{op:symmetric-line}の $\lambda=1$ がその非空性を示す。
+判別集合は基底変換で不変なので定理\ref{op:lex}を適用できる。
+\end{proof}
+
+これは任意の admissible monomial order に対する非存在主張ではない。
+一般の重み付き順序では、先頭閉路が最大の第一矢印で始まるという証明の箇所が使えない。
+
+\subsection{型 $(4,4,4)$ の三つの階数退化超曲面}
+
+$B_i=\{T:D_{i,2}(T)\ne\varnothing\}$ とする。
+\begin{proposition}\label{op:degree80}
+$B_0,B_1,B_2$ は互いに異なる既約超曲面であり、それぞれの次数は八十である。
+その合併の外では正則性が成り立つ。
+各 $B_i$、任意の二つの交わり、および三つの交わりの各既約成分の一般点も正則である。
+\end{proposition}
+\begin{proof}
+$\mathcal I_i\subset\mathbb P^3\times\mathbb P^{63}$ を階数二以下の縮約の incidence とする。
+一点での評価は全射で、階数二以下の $4\times4$ 行列の次元は十二であるから、
+$\dim\mathcal I_i=3+(48+12-1)=62$ である。
+異なる二点での評価は独立で、二点を持つ incidence の次元は
+$6+32+12+12-1=61$ である。
+従って一般の fiber は一点で、$\mathbb P(B_i)$ は六十二次元となる。
+
+二つの射影空間の超平面類を $h,H$ とする。
+incidence は $\mathcal O(-1,-1)^4\to\mathcal O^4$ の期待余次元四の階数退化 locus である。
+$u=h+H$ とすると差束の Chern 類は $(1-u)^{-4}$、従って
+$c_1=4u,c_2=10u^2,c_3=20u^3$ である。
+Thom--Porteous の公式\cite[Section~10]{Fulton1992}から
+\[
+ [\mathcal I_i]=c_2^2-c_1c_3=20(h+H)^4.
+\]
+一般の fiber は一点なので押し出して $[\mathbb P(B_i)]=80H$ を得る。
+
+二方向 $i\ne j$ の縮約点を固定する。
+二つの行列が共有する四成分ベクトルを $r$ とすると、$r\ne0$ の場合、
+$r$ の自由度四、指定非零行を持つ階数二以下の行列の自由度八が二つ、残りの自由成分三十六で合計五十六である。
+$r=0$ の場合は二つの $3\times4$ 階数二以下の行列の自由度十が二つと三十六で、同じ五十六となる。
+縮約点の自由度六を加えて $\dim(B_i\cap B_j)\le62$ を得る。
+従って三超曲面は互いに異なる。
+合併の外での正則性は定理\ref{op:balanced-open}による。
+交わりの一般点については系\ref{op:small-residual}を使う。
+\end{proof}
+
+完全対称切片は $B_0\cap B_1\cap B_2$ に含まれる。
+縮約写像が非単射なら零縮約があり、単射ならその像の $\mathbb P^3$ は、
+対称行列空間 $\mathbb P^9$ の六次元の階数二以下の部分多様体と必ず交わるからである。
+この事実と命題\ref{op:symmetric-line}は、三つの次数八十の超曲面自体を非正則 locus と同一視できないことを示す。
+
+\section{Ore 拡大による巡回族と三次曲面への応用}
+\label{op:ore}
+
+$H=kx_1\oplus kx_2\oplus kx_3$、$V=H\oplus kz$ とする。
+三次巡回語の空間を $\operatorname{Cyc}^3(H)$ と書く。
+行列 $Q\in\operatorname{Mat}_3(k)$ と任意の $f\in\operatorname{Cyc}^3(H)$ から
+\[
+ q=x^{\mathsf T}Qx,\qquad w=[zq]+f
+\]
+を定め、巡回平均によって $w$ の巡回不変テンソル $T_w\in(V^{\otimes3})^{\mathbb Z/3}$ を取る。
+
+\begin{theorem}\label{op:ore-theorem}
+$\det Q\ne0$ なら、任意の $f$ に対して一頂点 Jacobian 代数 $A_w$ は
+二次 Gröbner 基底を持つ Koszul な三次元 Calabi--Yau 代数であり、
+\[
+ H_{A_w}(t)=\frac1{(1-t)(1-3t+t^2)}=\frac1{1-4t+4t^2-t^3}.
+\]
+三周期被覆に対応する型 $(4,4,4)$ のポテンシャル $T_w$ は Ginzburg regular である。
+\end{theorem}
+\begin{proof}
+$g_i=\partial_{x_i}f$ とすると関係は
+\[
+ q=0,\qquad Qxz+Q^{\mathsf T}zx+g=0.
+\]
+従って $R=-Q^{-\mathsf T}Q$, $d=-Q^{-\mathsf T}g$ と置けば $zx=Rxz+d$ である。
+自由代数の自己同型 $\sigma(x)=Rx$ と $\sigma$-導分 $\delta(x)=d$ に対して
+\[
+ R^{\mathsf T}QR=Q,\qquad
+ \delta(q)=-g^{\mathsf T}x+x^{\mathsf T}g
+          =\sum_i[x_i,\partial_{x_i}f]=0.
+\]
+最後の恒等式は各巡回語の巡回微分を展開すれば相殺する。
+ゆえに $\sigma,\delta$ は $B=k\langle x_1,x_2,x_3\rangle/(q)$ に降り、
+$A_w\simeq B[z;\sigma,\delta]$ となる。
+
+代数閉体上で二次形式 $v^{\mathsf T}Qv$ の非零等方ベクトルを選び、
+それを第一基底ベクトルにすると $Q_{11}=0$ である。
+第一行は非零なので、$x_1$ を最大とする適当な deglex 順序で $q$ の先頭語を
+$x_1x_j$ $(j\ne1)$ とできる。
+この語は自己重なりを持たず、$B$ は一つの二次関係の Gröbner 基底を持ち、
+$H_B=(1-3t+t^2)^{-1}$ となる。
+さらに $z$ を最大とする順序では、先頭語は
+$x_1x_j,zx_1,zx_2,zx_3$ である。
+唯一の重なり $zx_1x_j$ は
+\[
+ zq\rightsquigarrow\sigma(q)z+\delta(q)=qz\rightsquigarrow0
+\]
+によって解消する。従って二次 Gröbner 基底を得る。
+正規語が $B$ の正規語に $z^m$ を付けたものであることから表示した Hilbert 級数が従う。
+Koszul 性と Hilbert 級数から、\cite[Theorem~1.1]{BergerSolotar}により三次元 Calabi--Yau となる。
+
+三周期被覆との関係も明示する。
+四つの巡回微分は線形独立である。$z$ を含む項を比較すれば、
+$\partial_{x_i}w$ の係数ベクトルは可逆な $Q$ によって零でなければならず、
+残る $\partial_z w=q$ も非零だからである。
+従って $T_w$ は concise であり、その一頂点 Frobenius 模型 $E(w)$ は次数一で生成される。
+二次双対からの全射 $A_w^!\twoheadrightarrow E(w)$ があり、両辺の Hilbert 級数は
+$1+4t+4t^2+t^3$ で一致する。ゆえに同型で、$E(w)$ は Koszul である。
+bar 複体の三周期被覆によって $E_{T_w}$ も Koszul となり、Ginzburg 正則性を得る。
+\end{proof}
+
+この構造の $f=0$ の場合は\cite[Theorem~1.2]{BergerPichereau}に含まれ、
+一般の Ore 拡大に対する Koszul・Calabi--Yau 性は\cite[Corollary~1.2]{BergerSolotar}で扱われる。
+ここでは任意の $f$ について降下を保証する恒等式を明記し、係数による判定と三周期被覆への適用を示した。
+
+\subsection{特異点の二次部分に依存する開条件}
+
+標数零では巡回不変テンソルは $\operatorname{Sym}^3V\oplus\bigwedge^3V$ に分解される。
+$w=zq+f$ の可換化は
+\[
+ \overline w=z\,x^{\mathsf T}Sx+\overline f(x),\qquad S=(Q+Q^{\mathsf T})/2
+\]
+であり、$[0:0:0:1]$ が特異点である。
+逆に可換化に特異点があれば、その点をこの座標点へ移すと、$z^3,z^2x_i$ の係数が消える。
+これらには巡回軌道が一つしかないので、巡回語の側でも係数は零となり、$zq+f$ の形を得る。
+特異点を保つ座標変更 $x\mapsto Ax$, $z\mapsto az+\ell(x)$ の下で
+$Q\mapsto aA^{\mathsf T}QA$ であるから、$Q$ の可逆性は内在的な条件である。
+固定した分解に対して、この族は $9+11=20$ 次元の線形空間をなし、$\det Q\ne0$ は非空開集合である。
+
+\begin{corollary}\label{op:singular-cubic}
+$x=(x_0,x_1,x_2)$ とし、非零の可換二次形式 $f_2=x^{\mathsf T}Sx$ と任意の三次形式 $f_3$ を固定する。
+巡回ポテンシャル
+\[
+ w=a_0w^{(012)}+a_1w^{(023)}+a_2w^{(013)}+a_3w^{(123)}
+       +\lambda\widehat{(zf_2-f_3)}
+\]
+を考える。ここで添字 $3$ は $z$、$\widehat{\ }$ は対称化であり、
+$w^{(ij3)}$ の巡回類は $z[x_i,x_j]$ とする。
+$v=(-a_3,a_1,-a_2)^{\mathsf T}$ と置くと
+\begin{equation}\label{op:singular-det}
+ \lambda^3\det S+\lambda v^{\mathsf T}Sv\ne0
+\end{equation}
+は、$A_w$ の Koszul な三次元 Calabi--Yau 性と、三周期被覆の Ginzburg 正則性の十分条件である。
+この非消滅集合は非空である。特に次の明示的な条件が得られる。
+\[
+\begin{array}{c|c|c}
+ f_2&\det Q&\text{十分条件}\\\hline
+ x_0x_2-x_1^2&\lambda(\lambda^2/4+a_2a_3-a_1^2)&
+ \lambda(\lambda^2+4a_2a_3-4a_1^2)\ne0\\
+ x_0x_1&-\lambda a_1a_3&\lambda a_1a_3\ne0\\
+ x_0^2&\lambda a_3^2&\lambda a_3\ne0
+\end{array}
+\]
+$a_0$ と $f_3$ には追加条件を課さない。
+\end{corollary}
+\begin{proof}
+巡回商で
+\[
+ Q=\lambda S+\begin{pmatrix}0&a_2&a_1\\-a_2&0&a_3\\-a_1&-a_3&0\end{pmatrix}
+\]
+と書けば $w=zx^{\mathsf T}Qx+g(x)$ である。
+対称 $3\times3$ 行列 $S$ と交代行列
+$K(v)=\left(\begin{smallmatrix}0&-v_2&v_1\\v_2&0&-v_0\\-v_1&v_0&0\end{smallmatrix}\right)$ に対して
+$\det(S+K(v))=\det S+v^{\mathsf T}Sv$ という直接展開の恒等式を用いる。
+三つの $f_2$ を代入すれば表を得る。
+$S\ne0$、標数零なので $v^{\mathsf T}Sv$ は零多項式でなく、式\eqref{op:singular-det}の非消滅集合は非空である。
+定理\ref{op:ore-theorem}を適用すればよい。
+\end{proof}
+
+\cite[Table~1, Example~4.2.5]{HHNVVW2026}の二次部分はすべて表の三形式のいずれかである。
+従って、この系は同論文が予想する一般パラメータの正則性について、Table~1 の全族を覆う非空開集合を与える。
+同論文の Example~4.2.3 に既に存在する Ore 拡大の構成との違いは、交代成分を含む判定式を明示した点にある。
+三次錐 $\widetilde E_6$ は $f_2=0$ であり、このとき $Q$ は奇数サイズの交代行列で恒等的に特異である。
+従って、この系は三次錐を扱わず、$\det Q=0$ の一般の場合の非正則性も主張しない。
+
+\section{階数二の例外を通過する正則直線}
+\label{op:regular-line}
+
+次の十五項のテンソルとアフィン直線を考える。
+\begin{align*}
+ T_*={}&x_1(-y_2z_3+y_3z_2-y_4z_2+y_4z_4)
+       +x_2(y_1z_3+y_2z_4+y_3z_1+y_4z_2)\\
+      &+x_3(y_1z_2-y_2z_1-y_2z_3+y_3z_3)
+       +x_4(-y_1z_4-y_2z_2-y_4z_1),\\
+ T(s)={}&T_*+sx_1y_1z_1.
+\end{align*}
+表示した $T_*$ の支持は後述の $L_{444}$ の許容支持に入り、
+$P_{444}$ の九つの指定係数は全て非零である。
+従って命題\ref{op:pbw-family}により、$T_*$ 自身は二次 PBW 表示も持つ。
+
+\begin{theorem}\label{op:regular-line-all}
+すべての $s\in k$ について $T(s)$ は Ginzburg regular である。
+三方向の全非零縮約が階数三以上となる条件は
+$Q_X(s)Q_Y(s)Q_Z(s)\ne0$ である。ここで
+\begin{align*}
+ Q_X(s)&=1024s^7-3632s^6-6161s^5+11721s^4
+            +22045s^3+21701s^2+11974s+4387,\\
+ Q_Y(s)&=s^5+2s^4+s^3+4s^2+1,\\
+ Q_Z(s)&=1024s^5+1088s^4+1648s^3-208s^2+200s-481.
+\end{align*}
+これらは平方因子を持たず、互いに素である。
+従って階数三条件が失敗するのはちょうど十七個のパラメータであり、各々で一方向にだけ一つの射影的階数二点がある。
+階数一以下の非零縮約は、どのパラメータでも存在しない。
+\end{theorem}
+\begin{proof}
+縮約座標を $[a:b:c:d]$ とすると、三つの行列は
+\[
+\begin{split}
+ M_X&=\begin{pmatrix}as&c&b&-d\\-c&-d&-a-c&b\\b&a&c&0\\-d&-a+b&0&a\end{pmatrix},\qquad
+ M_Y=\begin{pmatrix}as&c&-b&-d\\c-d&d&a&-b\\-b&a&-b+c&0\\d&b&0&-a\end{pmatrix},\\
+ M_Z&=\begin{pmatrix}as&-c&b&-b+d\\c&d&a&b\\b&-a-c&c&0\\-d&-b&0&-a\end{pmatrix}.
+\end{split}
+\]
+$a=0$ では $s$ が消える。
+$T_*$ の三つの Macaulay 行列に、それぞれ行列式 $4387,1,-481$ の最大正方小行列があるので、
+この超平面には階数二以下の点はない。
+従って $a=1$ としてよい。
+右下の $2\times2$ ブロックは順に $\operatorname{diag}(c,1)$、
+$\operatorname{diag}(c-b,-1)$、$\operatorname{diag}(c,-1)$ である。
+対応する $c,c-b,c$ が零なら、行列の第二、三、四行・列からなる小行列式は順に $1,1,-1$ となる。
+ゆえに階数二以下の点ではこれらのブロックは可逆であり、階数一以下も排除される。
+
+$2\times2$ ブロック表示 $M=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ に対し、
+階数二は Schur complement $A-BD^{-1}C=0$ と同値である。
+その四式を分母払いすると、$X$ 方向では
+\[
+ cs-b^2-cd^2,\quad c^2-b+cd(b-1),\quad -c^2+b+bc+bcd,\quad
+ 1+c-cd-bc(b-1)
+\]
+がすべて零となる。
+中間二式の和から $b(2d+1)=d$ を得る。
+$t=d$, $Q=2t+1$, $G=4t^3-t^2-4t-1$ とすれば、全解は
+\[
+ b=\frac tQ,\quad c=\frac{Q^2}G,\quad
+ s=\frac{t^3(16t^3+36t^2+23t+4)}{Q^4},\quad H_X(t)=0
+\]
+である。ただし
+\[
+ H_X(t)=32t^7+20t^6-67t^5-117t^4-91t^3-41t^2-10t-1.
+\]
+分母の非消滅と残る等式は、$Q^5-t(t+1)Q^2G-tG^2=-H_X$ と代入によって確かめられる。
+
+$Y$ 方向で $r=c-b$ と置けば四式は
+\[
+ r(s-d^2)-b^2,\quad r(c-bd)+b,\quad r(c-d-bd)+b,\quad r(d-b^2)-1.
+\]
+その差から $d=0$、最後の式から $r=-b^{-2}$ となる。
+全解は
+\[
+ t^5-t^3+1=0,\qquad (b,c,d)=(t,t-t^{-2},0),\qquad s=-t^4
+\]
+で与えられる。
+
+$Z$ 方向の四式は
+\[
+ c(s-d^2+bd)-b^2,\quad -c^2+b+bc+b^2c-bcd,\quad
+ c^2-b-bcd,\quad c(d-b^2+1)+1.
+\]
+第三式から $b\ne0$、中間二式の和から $b=2d-1$ である。
+全解は $t=d$ を使って
+\begin{align*}
+ H_Z(t)&=32t^5-88t^4+76t^3-20t^2-1=0,\\
+ b&=2t-1,\qquad c=\frac1{t(4t-5)},\qquad
+ s=16t^4-36t^3+23t^2-4t
+\end{align*}
+と書ける。
+$H_Z=4t^2(2t-1)(t-1)(4t-5)-1$ は分母が零にならないことも示す。
+
+各方向で $s=S_i(t)$ と書き、分母を払ったグラフ方程式を $F_i(t,s)$ とする。
+上の明示式に対する終結式は
+\[
+ \operatorname{Res}_t(H_X,F_X)=256Q_X(s),\quad
+ \operatorname{Res}_t(t^5-t^3+1,F_Y)=Q_Y(s),\quad
+ \operatorname{Res}_t(H_Z,F_Z)=1024Q_Z(s)
+\]
+である。
+これらの恒等式、および各 $H_i$ とその導関数、各 $Q_i$ とその導関数、
+異なる $Q_i,Q_j$ の最大公約数が一であることは有理数上の Euclid 算法で検証できる。
+再現用コードは終結式とすべての Bézout 恒等式を出力する。
+各方向の次数はそれぞれ七、五、五で一致し、分母は $H_i$ と互いに素である。
+従って各例外パラメータの fiber は一点で、異なる方向の例外は重ならない。
+すべての $s$ が定理\ref{op:balanced-open}の有限階数二条件を満たすので、正則性を得る。
+\end{proof}
+
+$T_*$ には座標臨界点 $([e_1],[e_1],[e_1])$ があり、
+その局所三重線形方程式の九変数 Hessian の行列式は $-8$ である。
+従って $T(s)$ は、その非退化な二次特異点を平滑化する方向を含む正則直線である。
+これは選んだ局所特異点についての主張であり、大域的な特異点の一意性や判別集合の滑らかさを仮定しない。
+さらに、十七個の階数二点における各行列式四次曲面の三変数 Hessian も非退化であり、
+これらは通常二重点である。この最後の事実は全パラメータ正則性には不要であるが、
+縮約の退化と正則性の関係を具体的に示す。
+
+\section{低次の非退化性では正則性を判定できない}
+\label{op:counterexamples}
+
+次の二条件を区別する。
+(G) は三方向の任意の非零縮約の階数が二以上であること、
+(S) は conciseness と三方向の Kronecker 表現の自己準同型環がすべて $k$ であること、とする。
+(S) は有限 Frobenius 模型の二次性を保証するが、次の例はその後の Koszul 性を別に調べる必要を示す。
+
+\begin{theorem}\label{op:GS}
+\begin{align*}
+ T_{344}={}&x_1(y_1z_1+y_2z_2+y_3z_3+y_4z_4)
+       +x_2(y_1z_1+y_1z_2+y_3z_4)\\
+       &+x_3(y_2z_1+y_4z_3+y_1z_4),\\
+ T_{444}={}&x_1(y_1z_1+y_3z_3)
+       +x_2(y_1z_1+y_1z_2+y_3z_4)\\
+       &+x_3(y_2z_1+y_4z_3+y_1z_4)+x_4(y_2z_2+y_4z_4)
+\end{align*}
+は (G) と (S) をともに満たすが非正則である。
+$T_{344}$ では重み五以下の負コホモロジーはすべて零であり、
+$\dim H^{-1}(\Gamma_{T_{344}})_{6,2\to2}=4$ である。
+$T_{444}$ では $\dim H^{-1}(\Gamma_{T_{444}})_{4,1\to2}=1$ である。
+\end{theorem}
+
+\subsection{縮約の全称条件}
+
+$T_{444}$ の三方向の縮約は
+\[
+\begin{split}
+ M_X(\xi)&=\begin{pmatrix}
+ \xi_1+\xi_2&\xi_2&0&\xi_3\\\xi_3&\xi_4&0&0\\
+ 0&0&\xi_1&\xi_2\\0&0&\xi_3&\xi_4
+ \end{pmatrix},\\
+ M_Y(p,q,r,s)&=\begin{pmatrix}p&0&r&0\\p&p&0&r\\q&0&s&p\\0&q&0&s\end{pmatrix},\qquad
+ M_Z(u,v,w,z)=\begin{pmatrix}u&0&w&0\\u+v&0&z&0\\z&u&0&w\\0&v&0&z\end{pmatrix}.
+\end{split}
+\]
+$M_X$ は二つの非零な $2\times2$ 対角ブロックを持つ上三角ブロック行列なので階数は二以上である。
+$M_Y$ は $(p,q)\ne0$ なら第一、二列が独立で、$(p,q)=0$ なら第三、四列が独立である。
+$M_Z$ も $(u,v)\ne0$ と $(u,v)=0$ に分けて同様である。
+$T_{344}$ の $X$ 方向は $\xi_4=\xi_1$ の制限であり、残りの二方向は
+\[
+ \begin{pmatrix}p&q&r&s\\p&p&0&r\\q&0&s&p\end{pmatrix},\qquad
+ \begin{pmatrix}u&v&w&z\\u+v&0&z&0\\z&u&0&w\end{pmatrix}
+\]
+である。第一の二次小行列式がすべて零なら
+$-pq=p^2-pq=-q^2=r^2=rp-s^2=0$ から全成分が零となる。
+第二では $-z^2=w^2=u^2-vz=-v(u+v)=0$ から同じ結論を得る。
+これで代数閉包上のすべての非零縮約に対する (G) が証明された。
+
+\subsection{三方向の Schur 条件}
+
+$T_{344}$ の $X$-slice の空間は
+\[
+ K=\langle I,B,C\rangle,\quad
+ B=E_{11}+E_{12}+E_{34},\quad C=E_{21}+E_{43}+E_{14}
+\]
+である。$C$ は単一の四次冪零 Jordan block と相似で、
+$C^2=E_{24}+E_{13}$、$C^3=E_{23}$ である。
+その中心化環の元 $aI+bC+cC^2+dC^3$ を $B$ と可換にすると $b=c=d=0$ を得る。
+$I\in K$ なので、$X$ 方向の intertwiner はスカラーだけである。
+他の方向は $K$ の左右の乗数代数である。
+$KQ\subset K$ なら $Q=aI+bB+cC$ であり、
+$CQ\in K$ と $CB=E_{21}+E_{22}+E_{44}$、$C^2=E_{24}+E_{13}$ の比較から $c=b=0$ となる。
+$QK\subset K$ も $BC=E_{11}+E_{33}+E_{14}$ を用いて同様である。
+
+$T_{444}$ の $X$ 方向では第一、四 slice の和が $I$ である。
+座標を $(1,3\mid2,4)$ の順にすると、第一 slice は $\operatorname{diag}(I_2,0)$、
+第二、三 slice は
+\[
+ \begin{pmatrix}D&I_2\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&N\\I_2&0\end{pmatrix},\qquad D=E_{11},\quad N=E_{12}
+\]
+となる。中心化環は $\operatorname{diag}(P,P)$ で $P$ が $D,N$ と可換なもの、すなわちスカラーに限られる。
+元の順序 $(1,2\mid3,4)$ に戻し、$Y$ 方向を第一、四 slice の和で左正規化すると、
+最初の三行列は
+\[
+ \begin{pmatrix}I_2&0\\0&N\end{pmatrix},\qquad
+ \begin{pmatrix}0&0\\U&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&L\\0&0\end{pmatrix},\qquad U=I_2-N,\quad L=I_2-E_{21}.
+\]
+第一行列の二乗から中心化環の元は $\operatorname{diag}(P,Q)$ となり、
+$QN=NQ$, $QU=UP$, $PL=LQ$ を満たす。
+従って $Q=aI+bN$ は $UL$ と可換で、$(UL)_{21}=-1$ から $b=0$ となる。
+$Z$ 方向も同じ正規化で最初の三行列を
+\[
+ \begin{pmatrix}L&0\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&0\\I_2&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&L\\0&-D\end{pmatrix}
+\]
+とできる。第一行列 $F$ に対し $2F-F^2=\operatorname{diag}(I_2,0)$ なので
+中心化環の元はブロック対角で、第二行列から二ブロックは等しく、残りから $L,D$ と可換となる。
+よってスカラーである。
+独立な厳密行列計算でも、自己準同型判定行列の階数は
+$T_{344}$ で $(31,24,24)$、$T_{444}$ で $(31,31,31)$ となる。
+
+\subsection{明示的な非境界サイクルと重み六の計算}
+
+$T_{444}$ に対する元
+\begin{align*}
+ \theta={}&y_1y_2^*y_2+y_3z_3z_1^*-y_3z_3z_2^*+y_3z_4z_2^*
+             -y_3y_3^*y_1\\
+           &-x_1^*x_3y_2+x_1^*x_4y_2-x_2^*x_4y_2
+\end{align*}
+は重み四、次数 $-1$、始終点 $1\to2$ にある。
+巡回微分を代入すれば $d\theta=0$ となる。
+道の係数を取る汎関数
+\[
+ \ell=\operatorname{coeff}(y_1z_3z_3^*)+
+       \operatorname{coeff}(y_1y_2^*y_2)
+\]
+に対して $\ell(\theta)=1$ である。
+この重み・始終点の次数 $-2$ の基底は $x_i^*z_j^*,t_1y_j,y_jt_2$ で尽くされる。
+最初の微分への値は $\partial_{x_i}T_{444}$ に $y_1z_3$ がないため零、二番目は該当語がなく零である。
+三番目は $j=1$ の場合だけ二つの語が現れ、それらの符号が相殺する。
+従って $\ell d=0$ であり、$\theta$ は境界でない。
+四次 Jacobian 関係行列の有理数上の階数は $(168,167,168)$、列数は各々二百五十六である。
+商次元は $(88,89,88)$ となる。
+重み三の Schur 条件と合わせて、表示した $H^{-1}$ の次元は一となる。
+
+$T_{344}$ の始点別 Jacobian 次元は次表である。
+\[
+\begin{array}{c|c|c}
+ q&\text{実際の次元}&\text{正則性が要求する次元}\\\hline
+ 0&(1,1,1)&(1,1,1)\\
+ 1&(3,4,4)&(3,4,4)\\
+ 2&(8,13,8)&(8,13,8)\\
+ 3&(24,24,17)&(24,24,17)\\
+ 4&(43,48,48)&(43,48,48)\\
+ 5&(84,133,84)&(84,133,84)\\
+ 6&(231,231,165)&(231,231,161)
+\end{array}
+\]
+右列は $(I-Mt+M^{\mathsf T}t^2-It^3)^{-1}$ の係数である。
+表の左列は、各次数で全関係部分空間による商を有理数上で取って計算する。
+重み六・始点二の Ginzburg 複体の次数 $-4,-3,-2,-1,0$ の項の次元は
+\[
+ (1,144,1504,3504,2304)
+\]
+であり、法 $65521$ の四微分の階数は $(1,143,1361,2139)$ である。
+整数上で $d^2=0$ なので、この階数下界は有理数上で次数 $-2$ 以下の完全性を証明する。
+同じ検証は重み五以下のすべての負次数で完全性を示す。
+Euler 特性は $2304-3504+1504-144+1=161$ であり、
+独立な有理数上の $H^0$ の次元が百六十五なので、$\dim H^{-1}=4$ を得る。\qed
+
+\subsection{重み八で初めて現れる障害}
+
+\begin{proposition}\label{op:weight8}
+\begin{align*}
+ D={}&x_1(y_3z_1-y_2z_1+y_4z_3+y_2z_4)\\
+ &+x_2(-y_1z_2-2y_3z_3+y_3z_4-y_4z_1)
+  +x_3(y_1z_2+y_2z_3-y_4z_2+y_3z_4),\\
+ D^+={}&D+x_4(y_1-y_2)z_3
+\end{align*}
+を、それぞれ型 $(3,4,4)$、$(4,4,4)$ のポテンシャルとする。
+両者とも重み七以下の負コホモロジーはすべて零であるが、重み八で非零となる。
+従って、一様有限重み判定がこれらの型で存在するなら、その重み上界は少なくとも八である。
+型 $(3,4,4)$ では、重み八の負コホモロジーは
+$H^{-1}_{2\to1}$ の四次元だけである。
+\end{proposition}
+\begin{proof}[有限行列による証明]
+有限 Frobenius 模型の三単純加群の線形分解を法 $1009$ で作り、内部重み七までの完全性を確認する。
+用いる圧縮手続きは、既に計算した核の一次生成元を列に取り、次の乗法による核と像を比較するものである。
+その結果を有限自由な整数 bar 複体に戻せば、$d^2=0$ と法 $1009$ の階数下界から
+有理数上でも同じ完全性が従う。
+
+非消滅は有限体上の階数低下から推論しない。
+有理数上で全 Jacobian 関係による商を逐次計算すると、重み七までは必要 Hilbert 行列に一致し、
+重み八では
+\[
+\begin{array}{c|c|c}
+ \text{型}&\text{実際の始点別次元}&\text{必要次元}\\\hline
+ (3,4,4)&(760,1200,764)&(760,1200,760)\\
+ (4,4,4)&(4184,4180,4180)&(4180,4180,4180)
+\end{array}
+\]
+となる。固定重みの Euler 特性はポテンシャルによらず右列に等しいので、負コホモロジーが非零となる。
+
+$(3,4,4)$ について重み八まで線形複体を調べると、一つの単純加群の次数七の線形微分だけで
+像の次元八百三十六、直前の核の次元八百四十という差が現れる。
+それ以外の負次数完全性は法 $1009$ 上で成り立つ。
+従って次数 $-2$ 以下の消滅は有理数上へ持ち上がり、Euler 特性との差 $764-760=4$ から
+主張した $H^{-1}$ の次元を得る。
+各行列の構成、厳密階数、可逆な基底変換は付属の独立実行可能な証明書で指定する。
+\end{proof}
+
+$D$ は $\partial_{y_1}D=z_2(x_3-x_2)$、$D^+$ は
+$\partial_{x_4}D^+=(y_1-y_2)z_3$ という階数一の縮約を持つ。
+従って、命題\ref{op:weight8}は (G) を課した領域での重み八という下界を主張してはいない。
+(G) と (S) を同時に課す場合に上で証明した下界は、それぞれ六と四である。
+
+\subsection{障害が全パラメータに残る直線}
+
+$D$ の $-2x_2y_3z_3$ を $-qx_2y_3z_3$ に置き換えた族を $D_q$、
+$D_q^+=D_q+x_4(y_1-y_2)z_3$ とする。
+
+\begin{proposition}\label{op:nonregular-line}
+すべての $q\in k$ で $D_q,D_q^+$ は非正則であり、重み八の負コホモロジーが非零である。
+より正確には
+\[
+ \dim(A_{D_q})_{8,2\to1}=
+ \begin{cases}800&q=-1,\\784&q=1,\\764&q\ne\pm1,
+ \end{cases}
+ \qquad
+ \dim(A_{D_q^+})_{8,0\to2}\ge4184.
+\]
+\end{proposition}
+\begin{proof}
+まず $\mathbb Q(q)$ 上で、各次数の全関係による商を逐次計算する。
+$D_q$ の始点二について、次数二から八の圧縮行列の
+行数・列数・階数・商次元は
+\[
+\begin{array}{c|r|r|r|r}
+ q'&\text{行数}&\text{列数}&\text{階数}&\text{商次元}\\\hline
+ 2&4&12&4&8\\3&16&32&15&17\\4&24&68&20&48\\
+ 5&68&144&60&84\\6&192&336&175&161\\
+ 7&252&644&204&440\\8&644&1320&556&764
+\end{array}
+\]
+である。ここで $q'$ は内部次数であり、パラメータ $q$ と区別した。
+消去中のすべての pivot の分子と分母の非定数因子は
+$q,q-1,q+1,2q+1,q+2$ に限られる。
+この主張は各 pivot 多項式をこれらで割って定数が残ることにより検証する。
+従ってこれらが零でない点では同じ消去を特殊化できる。
+例外パラメータ $0,1,-1,-1/2,-2$ を有理数上で別に計算すると、
+商次元は順に $764,784,800,764,764$ となり、完全な公式を得る。
+
+$D_q^+$ の始点零では、次数零から八の次元列は
+\[
+ (1,4,12,33,88,232,609,1596,4184)
+\]
+であり、次数八の圧縮行列は $2436\times6384$、階数二千二百である。
+一般パラメータでのこの次元は、圧縮前の $\mathbb Q[q]$ 上の全関係行列の余核の次元である。
+特殊化で行列の階数は増えないため、全パラメータで次元は少なくとも四千百八十四となる。
+この推論では、pivot の分母が消える点でも圧縮基底が使えるとは仮定しない。
+必要 Hilbert 次元はそれぞれ七百六十、四千百八十なので、Euler 特性によって重み八の負コホモロジーが残る。
+\end{proof}
+
+$q=2$ を含む非空開集合では、$D_q$ の重み七以下は消滅し、重み八の負コホモロジーは
+$H^{-1}_{2\to1}$ の四次元だけである。
+これは有限個の重みのコホモロジー次元の上半連続性と、上の次元公式から従う。
+各特殊点で最初の障害が現れる重みをすべて分類したという意味ではない。
+また、これらの直線は任意に遅い障害を作る族にはならない。
+重み八より大きい一様上界の存在も、小型の全正則 locus の開性も、以上の反例だけでは決まらない。
+
+\section{明示的な正則族の飽和次元}
+\label{op:family-dimensions}
+
+十分条件の数を増やすだけでは、それらが係数空間のどの部分を覆うかは分からない。
+ここでは固定先頭項の二族と巡回 Ore 族について、基底変換による飽和の次元を決める。
+これらは全正則 locus の次元計算ではなく、指定した族の幾何である。
+
+\subsection{固定先頭項の二族}
+
+各矢印群を添字の小さい順に大きく取り、左 deglex 順序を使う。
+支持
+\begin{align*}
+ P_{344}&=\{124,132,143,214,231,313,322,341\},\\
+ P_{444}&=\{123,132,144,213,231,312,321,414,441\}
+\end{align*}
+を考える。$ijk$ は $x_iy_jz_k$ を表す。
+各巡回微分の先頭対は次表で与えられる。
+\[
+\begin{array}{c|c|c}
+ &(3,4,4)&(4,4,4)\\\hline
+ \partial_x\ (yz)&(24,14,13)&(23,13,12,14)\\
+ \partial_y\ (zx)&(33,23,12,13)&(23,13,12,14)\\
+ \partial_z\ (xy)&(23,13,14,12)&(23,13,12,14)
+\end{array}
+\]
+三つの巡回対がすべて対応する表の対以上となる添字三つ組を許容支持とする。
+ここで「以上」は通常の添字の辞書式順序であり、道の順序では先頭項以下を意味する。
+許容支持で張られる線形空間を $L_{344},L_{444}$、元の支持 $P$ の係数がすべて非零の部分を $L^{\circ}$ とする。
+許容支持の個数はそれぞれ二十九、四十五である。
+
+\begin{proposition}\label{op:pbw-family}
+両族の $L^{\circ}$ の全点は Ginzburg regular である。
+対応する基底変換群を $G$ とすれば
+\[
+ \dim\overline{G\cdot L_{344}^{\circ}}=45,\qquad
+ \overline{G\cdot L_{444}^{\circ}}=\mathcal D_{444},\quad\dim\mathcal D_{444}=63.
+\]
+また $\dim\mathcal D_{344}=47$ であるため、第一の閉包の判別集合内の余次元は二である。
+これらの閉包は、それぞれ正則点からなる非空相対開集合を含む。
+\end{proposition}
+\begin{proof}
+許容支持の定義と指定係数の非消滅により、表の先頭対はすべて保たれる。
+先頭対は相異なり、その重なりは型 $(3,4,4)$ で
+$x_1y_2z_4,y_1z_3x_3,z_1x_2y_3$、型 $(4,4,4)$ で
+$x_1y_2z_3,y_1z_2x_3,z_1x_2y_3$ のみである。
+各頂点に一つずつの先頭閉路であり、先頭対の末尾に $x_1,y_1,z_1$ はない。
+Bocklandt の十分条件\cite[Lemma~5.1]{Bocklandt}により potential 複体は完全となる。
+同補題の重なりの解消は
+$\sum_{s(a)=v}a\partial_aW=\sum_{t(b)=v}(\partial_bW)b$
+を使うので、係数をすべて一に正規化する必要はない。
+従って $L^{\circ}$ の全点で正則性が成り立つ。
+
+すべての許容支持では、二つ以上の添字が一になる係数は零である。
+従って $G\cdot L\subset\mathcal D$ である。
+$T_0$ を $P_{444}$ の係数をすべて一としたテンソルとする。
+作用射 $G\times L_{444}\to\mathcal P_{444}$ の微分は $64\times93$ 行列であり、
+指定した $63$ 次小行列式は $-32$ となる。
+その構成は、行をテンソル座標、群方向の列を三因子の行列単位、残りを許容支持の座標ベクトルとする。
+像の閉包の次元は少なくとも六十三であり、既約な判別集合の次元上界も六十三なので両者は一致する。
+
+$(3,4,4)$ では $\dim G=41$、$\dim L=29$ である。
+群作用の列を $\mathcal P/L$ で見ると、次の二十四列は恒等的に零になる。
+\[
+\begin{array}{c|l}
+ X&11,21,22,31,32,33\\
+ Y&11,21,22,31,32,33,41,42,44\\
+ Z&11,21,22,31,33,41,42,43,44
+\end{array}
+\]
+残る十七列のうち
+$E^Y_{34}T\equiv T_{143}e_{133}$、$E^Z_{32}T\equiv T_{132}e_{133}$ なので、その階数は高々十六である。
+従って微分の階数は全点で高々四十五である。
+$P_{344}$ の係数をすべて一とした $T_0$ で $48\times70$ 行列の $45$ 次小行列式は $-1$ となる。
+標数零の一般階数定理により像の次元は四十五である。
+
+$\mathcal D_{344}$ の次元の下界には $T_0+x_1y_4z_2$ を取る。
+座標臨界点の局所 Hessian は
+\[
+ H=\begin{pmatrix}0&C&B\\C^{\mathsf T}&0&A\\B^{\mathsf T}&A^{\mathsf T}&0\end{pmatrix},\qquad
+ A=\begin{pmatrix}0&0&1\\1&0&0\\1&1&0\end{pmatrix},\quad
+ B=\begin{pmatrix}0&0&1\\0&1&0\end{pmatrix},\quad
+ C=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix}
+\]
+であり、$\det H=1$ である。
+incidence 射影の微分の核は、テンソルを固定した臨界点の一次変形、すなわちこの Hessian の核である。
+従って微分は単射で、四十七次元の incidence の像の次元も四十七となる。
+
+すべての整数小行列式と恒等的な列関係は、付属の標準 Python による証明書で厳密に検証できる。
+最後に、$G\cdot L^{\circ}$ は正則点からなる稠密構成可能集合なので、Chevalley の定理により閉包の非空相対開集合を含む。
+\end{proof}
+
+\subsection{巡回 Ore 族}
+
+定理\ref{op:ore-theorem}の二十次元線形空間を $L_{\mathrm{Ore}}$、
+$\det Q\ne0$ の部分を $L_{\mathrm{Ore}}^{\times}$ とする。
+\begin{proposition}\label{op:ore-dimension}
+$\overline{\operatorname{GL}_4^3\cdot L_{\mathrm{Ore}}}$ は五十三次元既約閉集合であり、
+その中に正則点からなる非空相対開集合が存在する。
+この閉集合は $\mathcal D_{444}$ に含まれる。
+\end{proposition}
+\begin{proof}
+作用射の始域の次元は $48+20=68$ である。
+$H\subset V$ を保つ十三次元放物部分群 $P$ は $L_{\mathrm{Ore}}$ を保つ。
+対角 $P$ と二次元のスカラー作用核の交わりは有限なので、各 fiber は十五次元の自由軌道を含む。
+従って像の次元は高々五十三である。
+下界のため、ここでは添字を $0,1,2,3$ とし、
+\[
+ T_{iii}=1,\qquad T_{3ii}=T_{i3i}=T_{ii3}=1\quad(0\le i\le2)
+\]
+で、他を零とする。このテンソルは $Q=3I$ に対応する。
+作用射の $64\times68$ 微分行列に、行列式 $-192$ の $53$ 次小行列がある。
+行と列の取り方は、テンソル座標の辞書式順序、三因子の行列単位、
+$z$ を二つ以上含まない巡回軌道和の辞書式基底によって完全に指定できる。
+従って次元は五十三である。
+$L_{\mathrm{Ore}}^{\times}$ の像は正則点からなる稠密構成可能集合なので、閉包内に非空開集合を含む。
+$z^3,z^2x_i$ の係数が零なので $(z^{\vee},z^{\vee},z^{\vee})$ は臨界点となり、判別集合への包含も従う。
+\end{proof}
+
+\section{整数および有理関数による証明書}
+\label{op:certificates}
+
+計算を含む結果には、入力テンソル、行列の構成、主張に必要な階数または恒等式を本文中に指定した。
+付属の \path{code/coefficient} にあるプログラムは、そのデータから証明書を作り、
+\path{data/coefficient} に整数小行列式、列集合、有限複体の階数などを出力する。
+乱数による候補探索は入力に用いない。
+
+\begin{longtable}{@{}p{0.36\textwidth}p{0.59\textwidth}@{}}
+\toprule
+検証する内容 & 実行プログラム\\\midrule
+\endhead
+滑らかな行列式四次曲線 & \path{verify_smooth_quartic_344.py}\\
+階数二 locus の有限行列判定 & \path{finite_locus_certificate.py}\\
+正則直線の全縮約点と十七の節点 & \path{verify_line_schur.py}\newline \path{verify_line_boundary.py}\\
+十五項例の三方向の整数小行列式 & \path{verify_nodal_pbw_strongrank.py}\\
+PBW 族と Ore 族の飽和次元 & \path{verify_pbw_geometry.py}\newline \path{verify_saturation_dimensions.py}\\
+三次曲面族の巡回正規化と行列式 & \path{verify_determinants.py}\\
+縮約階数・Schur 条件を満たす非正則例 & \path{verify_GS.py}\\
+重み八の障害とその精密化 & \path{verify_weight8_witnesses.py}\newline \path{verify_344_weight8_refined.py}\\
+非正則直線の有理関数体上の計算 & \path{verify_parameter_lines.py}\\
+\bottomrule
+\end{longtable}
+
+多項式の係数と小行列式は整数または有理数で計算し、近似的な固有値や数値零点判定を使わない。
+有限体は列選択と有限重みでの完全性の証明にだけ用いる。
+非消滅は有理数上の Hilbert 差または明示的な非境界サイクルから得る。
+このため、どの計算が全次数の結論を支えるかは本文の filtration、Ore、または Gröbner の定理にまで遡って確認できる。
+
+\section{小型の全正則 locus に残る問題}
+\label{op:open-problems}
+
+以上は正則な開集合を構成し、種々の切片では必要十分条件も与える。
+型 $(3,4,4)$ および $(4,4,4)$ の全正則 locus 自体が開であるかは未解決である。
+得られた正則開集合の補集合には、なお正則点が存在する可能性があるためである。
+
+肯定方向では、残余閉集合 $C_{344},C_{444}$ の各正則点を含む局所的な有限証明を作ることが自然である。
+型 $(4,4,4)$ では、一つの双方向の高階数核鎖を用いた定理\ref{op:chain}が、
+退化 locus の次元条件より広い範囲に適用できる。
+その条件が係数変形の下でどのように保たれるかが次の問題となる。
+型 $(3,4,4)$ では、行列式四次曲線の特異化のうち、
+零の $3\times2\times2$ 部分テンソルを伴わない場合を個別に解析する余地がある。
+
+否定方向で必要なのは、同じ型の中で最初の障害の重みを任意に遅らせる族である。
+命題\ref{op:weight8}は有限上界があれば八以上であることを示すが、任意の遅延を証明するものではない。
+命題\ref{op:nonregular-line}の直線では全パラメータに重み八の障害が残るため、
+この直線の特殊化だけで非開性を導くことはできない。
+正則 locus の開性、一つの正則開集合の存在、特定の族上の相対開性は、別々に扱う必要がある。
