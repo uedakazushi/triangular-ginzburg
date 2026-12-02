@@ -24,6 +24,8 @@
  \renewcommand{\sectionmark}[1]{}%
  \newtheorem{theorem}{定理}[chapter]
  \numberwithin{equation}{chapter}
+ % The contents are read before \appendix; change their prefix locally at A.
+ \newcommand{\thesisappendixtoc}{\def\@chapapp{\appendixname}\def\@chappos{}}
 }
 \makeatother
 \newtheorem{proposition}[theorem]{命題}
