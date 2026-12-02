@@ -1,6 +1,6 @@
 # 楕円 helix・算術条件・Calabi–Yau completion の先行研究監査
 
-資料確認日: 2026-12-02。版: 1。対象: 現行主原稿の `papers/sections/numerical_geometry.tex`、主として `ng:lattice`–`ng:completion`、ならびに特異曲線と White 曲面の既知入力。これは全原稿の完全検証報告ではなく、この範囲の一次資料比較と証明の点検である。
+資料確認日: 2026-12-02。版: 1。対象: 現行主原稿の `papers/triangular-ginzburg.tex`、主として `ng:lattice`–`ng:completion`、ならびに特異曲線と White 曲面の既知入力。これは全原稿の完全検証報告ではなく、この範囲の一次資料比較と証明の点検である。
 
 ## 1. 結論と新規性の境界
 
@@ -109,7 +109,7 @@ CN26 は、三周期楕円 helix の noetherian 性、多項式増大、scaled M
 
 ## 6. White 曲面の比較
 
-FMMR, *Hilbert squares of degeneracy loci*, arXiv:2204.00437v1 の Example 6.2（printed p.15）は、$m=b-3$ とすると、一般の $3\times b$ 線形行列の階数2 locus $\mathcal S\subset\mathbb P^b$ が $\binom{b+1}{2}$ 点での $\mathbb P^2$ の吹き上げであることを明記する。$b=3$ の三次曲面、$b=4$ の Bordiga 曲面も同じ箇所にある。従って現行論文IIIの「幾何学的構成そのものを新しい結果とはしない」という帰属は正しい。
+FMMR, *Hilbert squares of degeneracy loci*, arXiv:2204.00437v1 の Example 6.2（printed p.15）は、$m=b-3$ とすると、一般の $3\times b$ 線形行列の階数2 locus $\mathcal S\subset\mathbb P^b$ が $\binom{b+1}{2}$ 点での $\mathbb P^2$ の吹き上げであることを明記する。$b=3$ の三次曲面、$b=4$ の Bordiga 曲面も同じ箇所にある。従って博士論文第8章の「幾何学的構成そのものを新しい結果とはしない」という帰属は正しい。
 
 この既知の White 曲面上で finite Frobenius algebra の零化イデアル・線形表示・後続 syzygy を一様に記述する部分は、別の数学的主張である。本報告はその新規性及び全証明を検証していない。
 

@@ -1,96 +1,97 @@
 paper,label,scope,topic,source,proof_status,novelty_status,status_date
-I,ng:main,存在の主定理,数値的必要条件・PBW・楕円実現の全体像,papers/triangular-ginzburg.tex,主要部分の文献・論証を今回点検。全主張の独立再証明・形式検証は未実施,既知結果と新規性候補の統合。Markov分類・原始格子条件は既知、334障害・PBW境界・正値錐は候補,2026-12-02
-I,ng:hilbert,必要条件,Hilbert行列とC≤0,papers/triangular-ginzburg.tex,本文の数値的論証を読解点検。行列式因数分解・334逆行列分子を記号計算で照合,Bocklandt Theorem 4.6 の三角型への適用と数値的帰結。Hilbert公式自体は既知,2026-12-02
-I,ng:mutation,構造定理,変異不変性と最小代表,papers/triangular-ginzburg.tex,Keller–Yang Theorem 6.2 の0次集中保存と完備版・通常版の橋渡しを点検,変異の一般理論・BBHの最小代表は既知。正則性への適用を明示したもの,2026-12-02
-I,ng:growth,全次数,Cによる多項式増大と指数増大,papers/triangular-ginzburg.tex,本文の極と増大の論証を点検。一般理論の一次資料と適用範囲を照合,Markov型の存在・GK次元3分類はGaddis–Rogalski Proposition 2.4で既知。指数増大率は既知Hilbert公式の具体的帰結,2026-12-02
-I,ng:334,非存在,334型の全係数非正則性,papers/triangular-ginzburg.tex,全係数の六点配置・30元の独立性・半連続性・Euler特性の証明を今回読解点検。形式検証は未実施,新規性候補。確認した一次資料に同一の普遍非存在は未発見。単一テンソルの計算だけに依存しない,2026-12-02
-I,ng:positivity,全次数,334型における数値的正値性,papers/triangular-ginzburg.tex,全次数の係数評価を読解点検。I1–I3の分子行列を独立な厳密記号計算で照合,ng:334と合わせた新規性候補。Bocklandt Remark 5.6の未証明の十分性の見通しへの反例,2026-12-02
-I,ng:334-exact,有限段階,334型の重み五の厳密階数,papers/triangular-ginzburg.tex,本文の開性の論証と保存済み有理数階数証明書あり。今回の再実行範囲はresearch/verification.md参照,334普遍障害の精密化として新規性候補。有限重み・特定端点の主張,2026-12-02
-I,ng:pbw,必要十分条件,任意基底・項順序での最適PBW境界,papers/triangular-ginzburg.tex,任意基底・項順序での必要性と構成の主要論証を今回読解点検。全パラメータの形式検証は未実施,新規性候補。Bocklandt Lemma 5.1の十分条件を用い、三角型の正確な数値境界を必要性も含め決定,2026-12-02
-I,ng:pbw-step,構成,自由な末尾による同時拡大,papers/triangular-ginzburg.tex,先頭項・新しい重なりが生じない理由を今回読解点検,PBW構成の補題として新規性候補。正則性の判定法自体はBocklandtによる,2026-12-02
-I,ng:rectangle,構成,矩形支持によるPBWテンソル,papers/triangular-ginzburg.tex,先頭項表・重なり・未使用末尾とパラメータ範囲の論証を今回読解点検,PBW境界を埋める明示構成として新規性候補。一般の判定法は既知,2026-12-02
-I,ng:pbw-orbit,必要十分条件,変異軌道上のPBW存在,papers/triangular-ginzburg.tex,降下でPBW範囲が保たれる不等式と最小代表への帰着を今回点検,ng:pbwと既知の変異降下の帰結。正則性自体の必要十分条件ではない,2026-12-02
-I,ng:lattice,必要十分条件,原始格子三類のgcd・2進条件,papers/triangular-ginzburg.tex,Öztürk Proposition 2.3(i)・Corollary 2.4と条件・CRT証明を照合,既知結果の正確な書換え。原始格子三類のgcd・2進判定を独立の新規成果としない,2026-12-02
-I,ng:two-period,必要十分条件,階数固定の二周期算術,papers/triangular-ginzburg.tex,原始ベクトル三類への書換えと一次Diophantine方程式の証明を点検,Öztürkの既知判定の直接の帰結。Chan–Nymanの奇数gcd条件との比較として扱う,2026-12-02
-I,ng:cone,必要十分条件,全方向の階数正値錐,papers/triangular-ginzburg.tex,固有ベクトル・不変平面・中間階数・整数境界排除を読解点検し主要恒等式を厳密記号計算で確認,新規性候補。Chan–Nymanの既知三周期変換と十分条件を踏まえ、全方向正値性を必要十分に判定,2026-12-02
-I,ng:elliptic,必要十分条件,指定Weierstrass曲線上の楕円helix,papers/triangular-ginzburg.tex,既知の単純束・評価写像・twistの適用範囲と正値錐からの構成を今回点検。形式検証は未実施,指定矢印数・指定Weierstrass曲線での必要十分性が新規性候補。格子判定・安定束理論は既知,2026-12-02
-I,ng:completion,構成,非巡回球面helixからGinzburg正則性,papers/triangular-ginzburg.tex,Okawa–Ueda Theorem 5とKeller Theorem 6.10の適用、関係生成条件、変形パラメータ0と二つの訂正を点検,既知completion理論の適用。新しい同定定理ではなくng:ellipticからの具体的存在帰結,2026-12-02
-I,ng:line-family,全次数,"直線束初期値と(a,b,ab-a-b)型",papers/triangular-ginzburg.tex,本文の初期値・正値錐による全方向の論証を点検。恒等式の再実行範囲はresearch/verification.md参照,既知の直線束・helix機構を用いる明示族。独立の初出は未確認,2026-12-02
-I,ng:primitive-curves,構造定理,特異種数一曲線の原始数値類,papers/triangular-ginzburg.tex,Burban–Kreußler・Bodnarchuk–Drozd–Greuel・Opperの参照箇所と曲線別の適用範囲を照合,既知の分類・推移性からの帰結。曲線の範囲を拡張して引用しない,2026-12-02
-I,ng:surface,必要条件,反標準制限による充満埋め込み障害,papers/triangular-ginzburg.tex,本文に証明あり。原始性など既知入力は照合、埋め込み障害全体の独立再検証は未実施,既知の反標準制限・原始格子判定の具体的応用。独立の先行例との一致は未確認,2026-12-02
-I,ng:nonembedding,非存在,3nn cutの指定曲面への埋め込み排除,papers/triangular-ginzburg.tex,本文に証明あり。PBW存在とgcd不一致は点検、依存する曲面障害の全再検証は未実施,ng:surfaceとPBW構成の具体的帰結。新規性の独立確定は未実施,2026-12-02
-I,ng:orbifold,必要条件,有効DM曲線の球面三対象のgcd条件,papers/triangular-ginzburg.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-I,fp:no-full-geometry,非存在,Serreスペクトルによる全導来同値の排除,papers/triangular-ginzburg.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-I,fp:no-finite-center,全次数,指数増大と有限中心性の障害,papers/triangular-ginzburg.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-I,ng:affine-twists,必要条件,共通translation構造の単独twist障害,papers/triangular-ginzburg.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-I,ng:affine-product,必要条件,twist積とone-cylinder障害,papers/triangular-ginzburg.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:equivalence,必要十分条件,有限Frobenius模型のKoszul性とGinzburg正則性,papers/regular-locus.tex,全Wの積表・barとcobarの符号および証明を今回点検。通常版・重み完備版の規約を明記,標準bar–cobar/Koszul双対性の三角型への明示化。新しい一般双対性定理ではない,2026-12-02
-II,kz:quadratic,必要十分条件,三方向のKronecker自己準同型環による二次性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:generic-quadratic,開集合,C≤0型の一般点の二次性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:constructible-equivalence,必要十分条件,構成可能性・開性・一様有限cutoff,papers/regular-locus.tex,非可算代数閉体・固定箙の有限型多項式族という仮定の下で位相的証明を今回点検,初等的な位相的補題・形式的帰結。一般のKoszul locus非構成可能性とは区別,2026-12-02
-II,kz:nonconstructible,全次数,固定14型の非構成可能性と内部重みの任意遅延,papers/regular-locus.tex,Roos族・trivial extension・Z/3被覆を経由する証明を今回点検。遅延するのは内部重みであり負コホモロジー次数ではない,Roos1993・McCullough–Seceleanu2020 Theorem 5.1の固定三角型への帰結。同一のfixed14定式化の先行論文は未確認,2026-12-02
-II,kz:finite-powers-insufficient,全次数,有限個の逆双対化冪では十分でない,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:binary-theorem,明示族,二元形式族の二次性と非正則性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:no-flag,必要条件,Koszul flagの障害と正則対照例,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:compressed,有限証明原理,線形syzygyによる圧縮検証,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:bounded-open,有限段階,346重み8・447重み6・356重み5の非空開集合,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,kz:second-purity,有限段階,346の全cutの第二冪純性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:chain,十分条件,双方向の核鎖による全次数Koszul性,papers/regular-locus.tex,双方向核鎖からのfiltrationの主要論証を今回点検。形式検証は未実施,新規性候補。方法はConca–Rossi–Valla・Conca・PiontkovskiのKoszul filtration理論の発展,2026-12-02
-II,op:balanced-open,開集合,等辺型の階数層条件と余次元2n-4,papers/regular-locus.tex,次元条件と双方向鎖・filtrationへの適用の主要論証を今回点検,新規性候補。既知Koszul filtration理論に基づく三角係数空間の具体的開集合,2026-12-02
-II,op:strong-empty,非存在,n≥5における強い全縮約階数条件の空性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:localized-nonconstructibility,係数空間の帰結,余次元24以上の例外集合内の非構成可能性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:344,十分条件,一辺だけ短い型のKoszul filtration,papers/regular-locus.tex,三条件とfiltrationによる十分性の証明を今回点検,新規性候補。既知Koszul filtration理論の非等辺三角型への適用,2026-12-02
-II,op:344-residual,開集合,344型の余次元二の残余集合,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:quartic,十分条件,滑らかな行列式四次曲線から正則性,papers/regular-locus.tex,滑らかさから三条件・filtrationへ進む証明を今回点検,新規性候補。四次曲線の幾何そのものと正則性への適用を区別,2026-12-02
-II,op:strong-matrix,有限判定,444型の強い縮約条件の行列証明書,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:finite444,有限判定,有限個の階数二点まで含む正則開集合,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:symmetric-iff,必要十分条件,完全対称444切片の64×32階数31判定,papers/regular-locus.tex,既知可換判定・三角被覆・Schur行列による判定の依存関係を今回点検,Conca–Rossi–Valla2001 Theorem 6.15の既知可換判定を三角被覆と64×32行列へ具体化した帰結,2026-12-02
-II,op:symmetric-line,明示族,対称直線上の三種類の幾何,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:clebsch,具体例への応用,ClebschとFermatおよびbi-Galois object,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:lex,必要条件,辞書式PBW表示と三重線形判別集合,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:degree80,構造定理,444型の三つの階数退化超曲面,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:ore-theorem,全次数,可逆二次形式からの巡回Ore族,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:singular-cubic,具体例への応用,特異三次曲面の二次部分による正則性,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:regular-line-all,全次数,17個の階数例外を通る全点正則直線,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:GS,反例,全縮約階数二以上かつ三方向Schurでも非正則,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:weight8,有限段階,344・444型の最初の重み八障害,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:nonregular-line,明示族,全特殊化で非正則なパラメータ直線,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:pbw-family,構造定理,固定先頭項族と飽和次元45・63,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-II,op:ore-dimension,構造定理,Ore族の飽和次元53,papers/regular-locus.tex,本文に証明あり・今回の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
-III,sg:main,構造定理,White曲面と線形syzygyの主結果,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:white-geometry,既知幾何の具体化,White曲面の決定式・吹き上げ表示,papers/white-surface-syzygies.tex,FMMR Example 6.2と次数・点数・吹き上げ表示を一次資料で照合。後続syzygy定理まで検証したものではない,既知幾何の具体化。White曲面そのものの発見を新規性としない,2026-12-02
-III,sg:curves,構造定理,補間曲線と核写像,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:two-generators,必要十分条件,二生成元イデアルの線形表示,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:flags,構造定理,曲線で記述される線形flag,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:annihilators-theorem,全点一様,曲面上の零化イデアルの連鎖,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:cubic-boundary,境界の構造,三次曲面の場合の境界,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:exceptional,全点一様,例外方向の二生成元表示,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:uniform-theorem,全点一様,b≥5におけるK_zEの線形表示,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:first-test,有限証明原理,Kronecker埋め込みからの加群,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:trace,有限証明原理,次の表示とtrace評価,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:cycle,必要十分条件,三段階syzygyの反復条件,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:surface-trace,構造定理,曲面族での評価条件の簡約,papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-III,sg:fifth-theorem,有限段階,"356型の五つの線形項(1,1,3,4,10)",papers/white-surface-syzygies.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有理数評価写像の証明書を2026-12-02再実行。全証明の形式検証ではない,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
-IV,en:weight4,障害,分解可能関係による重み四の非境界サイクル,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:two-point-theorem,障害,二つの入射点による重み七のクラス,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:product,障害,二つの射影像の直積という禁止領域,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:symmetric-all,全選択,対称336型の全ての同時拡大が非正則,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:weight5,障害,入射回避後の重み五の非境界クラス,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:parity,構造定理,偶奇分解からの平方零退化,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-IV,en:relative-cobar,構造定理,相対cobarと二項両側加群複体,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-IV,en:kernel-injection,障害,二つの乗法核から二因子Torへの単射,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:abstract-squarezero,障害,平方零退化の抽象的非Koszul条件,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:corner-description,全次数,Sklyanin型のcorner表示,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:old-regular,全次数,旧Sklyanin型三角代数の正則性,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-IV,en:uniform,全選択,Sklyanin235型の平方零退化は常に非Koszul,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-IV,en:one-sided,構造定理,片側線形性と融合積の平坦性,papers/enlargement-obstructions.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-V,fp:finite-certificate,十分条件,有限filtrationによる全逆Serre冪の純性,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-V,fp:prefix-rigidity,障害,有限個の既知の冪の拡大閉包では進めない,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-V,fp:pd-obstruction,必要条件,補助加群の射影次元二の必要性,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-V,fp:standard-obstruction,必要条件,標準高次部分圏に対する補助加群障害,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-V,fp:minimal-bound,必要条件,一般346型での頂点零成分の下限二,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-V,fp:exceptionals,構成,21個の退化点と例外加群N_K,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-V,fp:extension-main,構成,"次元(2,5,8)の拡張と最初の前進純性",papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-V,fp:first-purity-open,有限段階,同じ有理関係行列でのFΛの純性,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
-V,fp:outside,条件付き構造,2-RIの下での標準部分圏からの離脱,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
-V,fp:beilinson-certificate,全次数の例,実際に閉じる三つの補助加群,papers/finite-purity.tex,本文に証明あり・今回の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+第1章,conj:existence-classification,主予想・未証明,正則例の存在 iff C≤0かつC≠−2,papers/sections/thesis_introduction.tex,未証明。必要性と部分的十分条件の所在を明示。2026-12-03に正整数・基礎体・reduced版・有限判定との量化を点検。完全分類を証明したものではない,本論文の主予想として定式化。予想そのものの先取性は未確定,2026-12-03
+第2章,ng:main,存在の主定理,数値的必要条件・PBW・楕円実現の全体像,papers/chapters/02-numerics.tex,主要部分の文献・論証を2026-12-02に点検。全主張の独立再証明・形式検証は未実施,既知結果と新規性候補の統合。Markov分類・原始格子条件は既知、334障害・PBW境界・正値錐は候補,2026-12-02
+第2章,ng:hilbert,必要条件,Hilbert行列とC≤0,papers/chapters/02-numerics.tex,本文の数値的論証を読解点検。行列式因数分解・334逆行列分子を記号計算で照合,Bocklandt Theorem 4.6 の三角型への適用と数値的帰結。Hilbert公式自体は既知,2026-12-02
+第2章,ng:mutation,構造定理,変異不変性と最小代表,papers/chapters/02-numerics.tex,Keller–Yang Theorem 6.2 の0次集中保存と完備版・通常版の橋渡しを点検,変異の一般理論・BBHの最小代表は既知。正則性への適用を明示したもの,2026-12-02
+第2章,ng:growth,全次数,Cによる多項式増大と指数増大,papers/chapters/02-numerics.tex,本文の極と増大の論証を点検。一般理論の一次資料と適用範囲を照合,Markov型の存在・GK次元3分類はGaddis–Rogalski Proposition 2.4で既知。指数増大率は既知Hilbert公式の具体的帰結,2026-12-02
+第3章,ng:334,非存在,334型の全係数非正則性,papers/chapters/03-segre-obstruction.tex,全係数の六点配置・30元の独立性・半連続性・Euler特性の証明を2026-12-02に読解点検。形式検証は未実施,新規性候補。確認した一次資料に同一の普遍非存在は未発見。単一テンソルの計算だけに依存しない,2026-12-02
+第3章,ng:positivity,全次数,334型における数値的正値性,papers/chapters/03-segre-obstruction.tex,全次数の係数評価を読解点検。I1–I3の分子行列を独立な厳密記号計算で照合,ng:334と合わせた新規性候補。Bocklandt Remark 5.6の未証明の十分性の見通しへの反例,2026-12-02
+第3章,ng:334-exact,有限段階,334型の重み五の厳密階数,papers/chapters/03-segre-obstruction.tex,本文の開性の論証と保存済み有理数階数証明書あり。2026-12-02の再実行範囲はresearch/verification.md参照,334普遍障害の精密化として新規性候補。有限重み・特定端点の主張,2026-12-02
+第4章,ng:pbw,必要十分条件,任意基底・項順序での最適PBW境界,papers/chapters/04-pbw.tex,任意基底・項順序での必要性と構成の主要論証を2026-12-02に読解点検。全パラメータの形式検証は未実施,新規性候補。Bocklandt Lemma 5.1の十分条件を用い、三角型の正確な数値境界を必要性も含め決定,2026-12-02
+第4章,ng:pbw-step,構成,自由な末尾による同時拡大,papers/chapters/04-pbw.tex,先頭項・新しい重なりが生じない理由を2026-12-02に読解点検,PBW構成の補題として新規性候補。正則性の判定法自体はBocklandtによる,2026-12-02
+第4章,ng:rectangle,構成,矩形支持によるPBWテンソル,papers/chapters/04-pbw.tex,先頭項表・重なり・未使用末尾とパラメータ範囲の論証を2026-12-02に読解点検,PBW境界を埋める明示構成として新規性候補。一般の判定法は既知,2026-12-02
+第4章,ng:pbw-orbit,必要十分条件,変異軌道上のPBW存在,papers/chapters/04-pbw.tex,降下でPBW範囲が保たれる不等式と最小代表への帰着を2026-12-02に点検,ng:pbwと既知の変異降下の帰結。正則性自体の必要十分条件ではない,2026-12-02
+第5章,ng:lattice,必要十分条件,原始格子三類のgcd・2進条件,papers/chapters/05-elliptic-helix.tex,Öztürk Proposition 2.3(i)・Corollary 2.4と条件・CRT証明を照合,既知結果の正確な書換え。原始格子三類のgcd・2進判定を独立の新規成果としない,2026-12-02
+第5章,ng:two-period,必要十分条件,階数固定の二周期算術,papers/chapters/05-elliptic-helix.tex,原始ベクトル三類への書換えと一次Diophantine方程式の証明を点検,Öztürkの既知判定の直接の帰結。Chan–Nymanの奇数gcd条件との比較として扱う,2026-12-02
+第5章,ng:cone,必要十分条件,全方向の階数正値錐,papers/chapters/05-elliptic-helix.tex,固有ベクトル・不変平面・中間階数・整数境界排除を読解点検し主要恒等式を厳密記号計算で確認,新規性候補。Chan–Nymanの既知三周期変換と十分条件を踏まえ、全方向正値性を必要十分に判定,2026-12-02
+第5章,ng:elliptic,必要十分条件,指定Weierstrass曲線上の楕円helix,papers/chapters/05-elliptic-helix.tex,既知の単純束・評価写像・twistの適用範囲と正値錐からの構成を2026-12-02に点検。形式検証は未実施,指定矢印数・指定Weierstrass曲線での必要十分性が新規性候補。格子判定・安定束理論は既知,2026-12-02
+第5章,ng:completion,構成,非巡回球面helixからGinzburg正則性,papers/chapters/05-elliptic-helix.tex,Okawa–Ueda Theorem 5とKeller Theorem 6.10の適用、関係生成条件、変形パラメータ0と二つの訂正を点検,既知completion理論の適用。新しい同定定理ではなくng:ellipticからの具体的存在帰結,2026-12-02
+第5章,ng:line-family,全次数,"直線束初期値と(a,b,ab-a-b)型",papers/chapters/05-elliptic-helix.tex,本文の初期値・正値錐による全方向の論証を点検。恒等式の再実行範囲はresearch/verification.md参照,既知の直線束・helix機構を用いる明示族。独立の初出は未確認,2026-12-02
+第5章,ng:primitive-curves,構造定理,特異種数一曲線の原始数値類,papers/chapters/05-elliptic-helix.tex,Burban–Kreußler・Bodnarchuk–Drozd–Greuel・Opperの参照箇所と曲線別の適用範囲を照合,既知の分類・推移性からの帰結。曲線の範囲を拡張して引用しない,2026-12-02
+第5章,ng:surface,必要条件,反標準制限による充満埋め込み障害,papers/chapters/05-elliptic-helix.tex,本文に証明あり。原始性など既知入力は照合、埋め込み障害全体の独立再検証は未実施,既知の反標準制限・原始格子判定の具体的応用。独立の先行例との一致は未確認,2026-12-02
+第5章,ng:nonembedding,非存在,3nn cutの指定曲面への埋め込み排除,papers/chapters/05-elliptic-helix.tex,本文に証明あり。PBW存在とgcd不一致は点検、依存する曲面障害の全再検証は未実施,ng:surfaceとPBW構成の具体的帰結。新規性の独立確定は未実施,2026-12-02
+第5章,ng:orbifold,必要条件,有効DM曲線の球面三対象のgcd条件,papers/chapters/05-elliptic-helix.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第5章,fp:no-full-geometry,非存在,Serreスペクトルによる全導来同値の排除,papers/chapters/05-elliptic-helix.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第5章,fp:no-finite-center,全次数,指数増大と有限中心性の障害,papers/chapters/05-elliptic-helix.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第5章,ng:affine-twists,必要条件,共通translation構造の単独twist障害,papers/chapters/05-elliptic-helix.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第5章,ng:affine-product,必要条件,twist積とone-cylinder障害,papers/chapters/05-elliptic-helix.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第6章,kz:equivalence,必要十分条件,有限Frobenius模型のKoszul性とGinzburg正則性,papers/chapters/06-frobenius.tex,全Wの積表・barとcobarの符号および証明を2026-12-02に点検。通常版・重み完備版の規約を明記,標準bar–cobar/Koszul双対性の三角型への明示化。新しい一般双対性定理ではない,2026-12-02
+第6章,kz:quadratic,必要十分条件,三方向のKronecker自己準同型環による二次性,papers/chapters/06-frobenius.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第6章,kz:generic-quadratic,開集合,C≤0型の一般点の二次性,papers/chapters/06-frobenius.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,kz:constructible-equivalence,必要十分条件,構成可能性・開性・一様有限cutoff,papers/chapters/07-regular-locus.tex,非可算代数閉体・固定箙の有限型多項式族という仮定の下で位相的証明を2026-12-02に点検,初等的な位相的補題・形式的帰結。一般のKoszul locus非構成可能性とは区別,2026-12-02
+第7章,kz:nonconstructible,全次数,固定14型の非構成可能性と内部重みの任意遅延,papers/chapters/07-regular-locus.tex,Roos族・trivial extension・Z/3被覆を経由する証明を2026-12-02に点検。遅延するのは内部重みであり負コホモロジー次数ではない,Roos1993・McCullough–Seceleanu2020 Theorem 5.1の固定三角型への帰結。同一のfixed14定式化の先行論文は未確認,2026-12-02
+第7章,kz:finite-powers-insufficient,全次数,有限個の逆双対化冪では十分でない,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,kz:binary-theorem,明示族,二元形式族の二次性と非正則性,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,kz:no-flag,必要条件,Koszul flagの障害と正則対照例,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,kz:compressed,有限証明原理,線形syzygyによる圧縮検証,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,kz:bounded-open,有限段階,346重み8・447重み6・356重み5の非空開集合,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,kz:second-purity,有限段階,346の全cutの第二冪純性,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:chain,十分条件,双方向の核鎖による全次数Koszul性,papers/chapters/07-regular-locus.tex,双方向核鎖からのfiltrationの主要論証を2026-12-02に点検。形式検証は未実施,新規性候補。方法はConca–Rossi–Valla・Conca・PiontkovskiのKoszul filtration理論の発展,2026-12-02
+第7章,op:balanced-open,開集合,等辺型の階数層条件と余次元2n-4,papers/chapters/07-regular-locus.tex,次元条件と双方向鎖・filtrationへの適用の主要論証を2026-12-02に点検,新規性候補。既知Koszul filtration理論に基づく三角係数空間の具体的開集合,2026-12-02
+第7章,op:strong-empty,非存在,n≥5における強い全縮約階数条件の空性,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:localized-nonconstructibility,係数空間の帰結,余次元24以上の例外集合内の非構成可能性,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:344,十分条件,一辺だけ短い型のKoszul filtration,papers/chapters/07-regular-locus.tex,三条件とfiltrationによる十分性の証明を2026-12-02に点検,新規性候補。既知Koszul filtration理論の非等辺三角型への適用,2026-12-02
+第7章,op:344-residual,開集合,344型の余次元二の残余集合,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:quartic,十分条件,滑らかな行列式四次曲線から正則性,papers/chapters/07-regular-locus.tex,滑らかさから三条件・filtrationへ進む証明を2026-12-02に点検,新規性候補。四次曲線の幾何そのものと正則性への適用を区別,2026-12-02
+第7章,op:strong-matrix,有限判定,444型の強い縮約条件の行列証明書,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:finite444,有限判定,有限個の階数二点まで含む正則開集合,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:symmetric-iff,必要十分条件,完全対称444切片の64×32階数31判定,papers/chapters/07-regular-locus.tex,既知可換判定・三角被覆・Schur行列による判定の依存関係を2026-12-02に点検,Conca–Rossi–Valla2001 Theorem 6.15の既知可換判定を三角被覆と64×32行列へ具体化した帰結,2026-12-02
+第7章,op:symmetric-line,明示族,対称直線上の三種類の幾何,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:clebsch,具体例への応用,ClebschとFermatおよびbi-Galois object,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:lex,必要条件,辞書式PBW表示と三重線形判別集合,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:degree80,構造定理,444型の三つの階数退化超曲面,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:ore-theorem,全次数,可逆二次形式からの巡回Ore族,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:singular-cubic,具体例への応用,特異三次曲面の二次部分による正則性,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:regular-line-all,全次数,17個の階数例外を通る全点正則直線,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:GS,反例,全縮約階数二以上かつ三方向Schurでも非正則,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:weight8,有限段階,344・444型の最初の重み八障害,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:nonregular-line,明示族,全特殊化で非正則なパラメータ直線,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:pbw-family,構造定理,固定先頭項族と飽和次元45・63,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第7章,op:ore-dimension,構造定理,Ore族の飽和次元53,papers/chapters/07-regular-locus.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,research/literature-review.mdで分類。未記載の細部は未確認,2026-12-02
+第8章,sg:main,構造定理,White曲面と線形syzygyの主結果,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:white-geometry,既知幾何の具体化,White曲面の決定式・吹き上げ表示,papers/chapters/08-syzygy.tex,FMMR Example 6.2と次数・点数・吹き上げ表示を一次資料で照合。後続syzygy定理まで検証したものではない,既知幾何の具体化。White曲面そのものの発見を新規性としない,2026-12-02
+第8章,sg:curves,構造定理,補間曲線と核写像,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:two-generators,必要十分条件,二生成元イデアルの線形表示,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:flags,構造定理,曲線で記述される線形flag,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:annihilators-theorem,全点一様,曲面上の零化イデアルの連鎖,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:cubic-boundary,境界の構造,三次曲面の場合の境界,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:exceptional,全点一様,例外方向の二生成元表示,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:uniform-theorem,全点一様,b≥5におけるK_zEの線形表示,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:first-test,有限証明原理,Kronecker埋め込みからの加群,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:trace,有限証明原理,次の表示とtrace評価,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:cycle,必要十分条件,三段階syzygyの反復条件,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:surface-trace,構造定理,曲面族での評価条件の簡約,papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+第8章,sg:fifth-theorem,有限段階,"356型の五つの線形項(1,1,3,4,10)",papers/chapters/08-syzygy.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有理数評価写像の証明書を2026-12-02再実行。全証明の形式検証ではない,テンソル依存Frobenius代数上の具体的syzygyの新規性候補。既知White幾何・Ulrich・外積BGGと区別。全優先性未確定。research/literature/syzygy.md参照,2026-12-02
+付録A,en:weight4,障害,分解可能関係による重み四の非境界サイクル,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:two-point-theorem,障害,二つの入射点による重み七のクラス,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:product,障害,二つの射影像の直積という禁止領域,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:symmetric-all,全選択,対称336型の全ての同時拡大が非正則,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:weight5,障害,入射回避後の重み五の非境界クラス,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:parity,構造定理,偶奇分解からの平方零退化,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:relative-cobar,構造定理,相対cobarと二項両側加群複体,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:kernel-injection,障害,二つの乗法核から二因子Torへの単射,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:abstract-squarezero,障害,平方零退化の抽象的非Koszul条件,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:corner-description,全次数,Sklyanin型のcorner表示,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:old-regular,全次数,旧Sklyanin型三角代数の正則性,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:uniform,全選択,Sklyanin235型の平方零退化は常に非Koszul,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録A,en:one-sided,構造定理,片側線形性と融合積の平坦性,papers/appendices/enlargement.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:finite-certificate,十分条件,有限filtrationによる全逆Serre冪の純性,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:prefix-rigidity,障害,有限個の既知の冪の拡大閉包では進めない,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:pd-obstruction,必要条件,補助加群の射影次元二の必要性,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:standard-obstruction,必要条件,標準高次部分圏に対する補助加群障害,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:minimal-bound,必要条件,一般346型での頂点零成分の下限二,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:exceptionals,構成,21個の退化点と例外加群N_K,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:extension-main,構成,"次元(2,5,8)の拡張と最初の前進純性",papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:first-purity-open,有限段階,同じ有理関係行列でのFΛの純性,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施；関連する有限有理数/整数証明書を2026-12-02再実行。全証明の形式検証ではない,具体的加群・サイクル・核単射の新規性候補。同一結果の先行定理は未確認。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:outside,条件付き構造,2-RIの下での標準部分圏からの離脱,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02
+付録B,fp:beilinson-certificate,全次数の例,実際に閉じる三つの補助加群,papers/appendices/purity.tex,本文に証明あり・2026-12-02の全証明再検証は未実施,既知の高次表現理論・双対性・Tor帰納の具体的帰結。research/literature/auxiliary.md参照,2026-12-02

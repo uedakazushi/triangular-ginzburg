@@ -1,6 +1,12 @@
-% !TeX root = ../finite-purity.tex
-\section{序論：有限の補助加群から逆 Serre 冪を制御する}
+% !TeX root = ../triangular-ginzburg.tex
+\section{有限の補助加群から逆 Serre 冪を制御する}
 \label{fp:introduction}
+
+本付録は第\ref{ch:syzygy}章の未解決型 $(3,4,6)$ に対する帰納的な存在証明の候補を詳述する。
+有限 filtration による一般的な十分条件と、三・四・六型で構成した補助加群の性質を分けて示す。
+主予想\ref{conj:existence-classification}に必要な全冪の純性へ進むには、
+後者の加群について前者の閉性条件を満たす写像を作る問題が残る。
+
 
 基礎体 $k$ は標数零の代数閉体とする。加群は有限次元右加群である。
 大域次元二の有限次元代数 $\Lambda$ に対し、
@@ -16,7 +22,7 @@ Haugland--Sand\o y\cite[Theorem 5.2, Corollaries 5.7 and 5.12]{HauglandSandoy202
 そこでの degree-zero 代数に関する $(n+1)$-Koszul 性は、
 半単純な次数零部分と通常の内部重みを用いる本研究の有限模型の Koszul 性とは区別する。
 
-本稿は、無限個の純性を有限個の加群と写像から証明する方法、およびその方法に必要な補助加群の性質を扱う。
+本付録は、無限個の純性を有限個の加群と写像から証明する方法、およびその方法に必要な補助加群の性質を扱う。
 既知の有限個の純粋な $F^r\Lambda$ を通常の拡大で閉じるだけでは先へ進めない。
 一方、適切な補助加群が存在し、その有限 filtration が $F$ で保存されれば、全冪の純性を結論できる。
 この十分条件は、単なる有限次数の消滅検査とは異なり、帰納を支える具体的な閉性を要求する。
@@ -40,12 +46,12 @@ Thom--Porteous 公式については Pragacz \cite{Pragacz1988} を用いる。
 また標準的な高次 Auslander--Reiten 部分圏との比較には
 \cite[Theorem 4.17]{HIO2014} を用いる。
 有限 filtration の十分条件自体は Tor の長完全列と filtration 長による帰納の整理である。
-本稿で重点を置くのは、退化軌跡からの具体的な加群構成、その一段純性と下限の達成、および有限 filtration 法との関係である。
+本付録で重点を置くのは、退化軌跡からの具体的な加群構成、その一段純性と下限の達成、および有限 filtration 法との関係である。
 Chan \cite{ChanWeighted2017} の幾何的な $2$-hereditary 条件とは、純性を保証する入力の種類が異なる。
 
-本稿の構成した加群について、全ての前進像が純粋であるとは主張しない。
+本付録の構成した加群について、全ての前進像が純粋であるとは主張しない。
 $F(G_{K,w})$ を有限個の補助加群で filtration する写像の構成は未解決であり、
-一般の $(3,4,6)$ cut の $2$-representation infinite 性も本稿の結論には含まれない。
+一般の $(3,4,6)$ cut の $2$-representation infinite 性も本付録の結論には含まれない。
 この区別の下で、以下の有限構造定理と明示的な加群族は独立した結論である。
 
 \section{有限 filtration による十分条件}

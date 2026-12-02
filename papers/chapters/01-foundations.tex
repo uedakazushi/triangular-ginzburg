@@ -1,0 +1,122 @@
+% !TeX root = ../triangular-ginzburg.tex
+% 2026-12-03 / v2.0
+\section{Ginzburg dg 代数と二つの次数}\label{sec:ginzburg-conventions}
+
+$X=k^a:0\to1$, $Y=k^b:1\to2$, $Z=k^c:2\to0$ とし、
+道は移動する順に左から右へ書く。
+\[
+ W=\sum T_{ijk}x_i y_j z_k\in X\otimes Y\otimes Z,
+ \qquad A_W=kQ/(\partial_\alpha W)
+\]
+とおく。Ginzburg dg 代数 $\Gamma_W$ の生成元は通常矢印、逆矢印、頂点ループであり、
+コホモロジー次数と補助重みはそれぞれ
+\[
+ (|\alpha|,|\alpha^*|,|t_i|)=(0,-1,-2),\qquad
+ (\wt\alpha,\wt\alpha^*,\wt t_i)=(1,2,3).
+\]
+微分は $d\alpha=0$, $d\alpha^*=\partial_\alpha W$,
+\[
+ dt_i=\sum_{s(\alpha)=i}\alpha\alpha^*
+      -\sum_{t(\alpha)=i}\alpha^*\alpha
+\]
+である。$W$ が \emph{正則} とは $H^j(\Gamma_W)=0$ $(j<0)$ であることとする。
+
+\begin{lemma}\label{ng:generality}
+完備版と非完備版の正則性は同値である。各重み $q$ までの負コホモロジー消滅は
+係数空間の Zariski 開条件である。さらに基礎体が非可算で、一つの正則点があれば、
+very general な点が正則である。
+\end{lemma}
+\begin{proof}
+重みは正で微分に保存され、固定重みの複体は有限次元である。
+道長と重みは相互に定数倍で比較できるため完備化の位相は等しい。
+直和と直積の各重みコホモロジーは同じであり、ベクトル空間の直積の完全性が
+完備化の主張を与える。固定重みの微分行列は係数に多項式的に依存する。
+複体の完全性は隣接する二つの階数の和が中央の次元に等しいという開条件である。
+全重みについての可算交叉を取れば最後の主張を得る。
+\end{proof}
+
+
+正則性は各 flattening、例えば $Z^\vee\to X\otimes Y$ の単射性を強制する。
+核の非零元は、重み2の逆矢印の非境界サイクルを与えるからである。
+また標準 potential 余代数の cobar は $\Gamma_W$ である。
+従って正則なら $A_W$ は Koszul であり、標準の線形 potential 複体は完全である。
+逆にこの複体の完全性から cobar の比較によって正則性が従う。
+この対応は Gr\"obner 構成で用いる \cite[Lemma~5.1]{Bocklandt} の判定と
+本稿の正則性を結びつける。
+
+\section{Calabi--Yau 性、線形分解と AS 正則性}
+
+本論文では、まず微分付き代数 $\Gamma_W$ と、その0次コホモロジー
+$A_W=H^0(\Gamma_W)$ を区別する。$\Gamma_W$ の Calabi--Yau 構造だけから、
+$A_W$ の有限大域次元は結論できない。必要なのは、自然な射
+$\Gamma_W\to A_W$ が擬同型（quasi-isomorphism）となることであり、本論文の正則性はまさにその条件である。
+この場合の線形 potential 複体、3-Calabi--Yau 性およびポテンシャル表示の対応には
+Bocklandt \cite[Theorems~4.3 and 4.6]{Bocklandt} の理論を用いる。
+その複体の Euler 特性が第\ref{ch:numerics}章の Hilbert 行列を与え、
+複体の完全性を証明する構成法が第\ref{ch:pbw}章以降の課題となる。
+
+次数0の半単純代数を $S=ke_0\oplus ke_1\oplus ke_2$ とする。
+ここでの Koszul 性は、単純加群 $S$ が内部次数に関して線形な射影分解を持つことをいう。
+第\ref{ch:frobenius}章では有限対称 Frobenius 代数 $E_W$ を構成し、
+その bar 複体を使って、正則性を $E_W$ の Koszul 性と同値な条件に書き直す。
+Jacobian 代数 $A_W$ と有限代数 $E_W$ は異なる代数であり、
+両者の間の比較にはコホモロジー次数と内部次数の対応が必要である。
+
+AS 正則性については用語の違いに注意する。
+有限大域次元と AS--Gorenstein 型の双対性に加え、有限 GK 次元を定義に含める規約では、
+後で現れる指数増大の例を AS 正則とは呼べない。
+これに対して次数付き twisted Calabi--Yau 性と generalized AS-regular 性の比較は
+Reyes--Rogalski \cite[Theorem~5.15]{ReyesRogalskiAS2022} による。
+本論文では $S=k^3$ が分離的であることを踏まえ、この一般理論を必要な範囲で用いる。
+主予想\ref{conj:existence-classification}は増大条件を課さない Ginzburg 正則性についての予想である。
+多項式増大の部分は第\ref{ch:numerics}章で独立に記述する。
+
+\section{存在問題の先行研究と本論文の位置}
+
+Bocklandt \cite{Bocklandt} は次数付き3-Calabi--Yau 代数のポテンシャル表示、
+標準複体、Hilbert 行列および Gr\"obner 基底による十分条件を与えた。
+第\ref{ch:pbw}章ではこの一般理論を三角箙に適用し、二次 Gr\"obner 基底による
+構成の限界を任意の基底・項順序に対して決定する。
+同論文 Theorem~5.5 は $k$ 頂点の巡回箙上で次数 $d=\ell k$, $\ell\ge2$ を扱い、
+ここで問題にする三頂点・三次の場合 $\ell=1$ は含まない。
+また、同論文 Remark~5.6 の末尾で述べられた、未証明の数値的正値性の十分性の見通しに対し、
+$(3,3,4)$ が反例になることを全次数の正値性計算とともに示す。
+これは同論文の証明済みの定理に対する反例という意味ではない。
+
+不変量 $C$ と三頂点箙の変異降下は Beineke--Br\"ustle--Hille
+\cite{BBH} の Markov 方程式による研究と共通する。
+正則性の変異不変性には、単なる導来同値より強い
+Keller--Yang \cite[Theorem~6.2]{KY} の0次集中保存定理を用いる。
+Gaddis--Rogalski \cite[Proposition~2.4]{GR} は、まさに本稿の有向三角箙について、
+GK 次元3の三次 Calabi--Yau ポテンシャルが存在する条件を $C=0$ と決定している。
+この Markov 型の存在分類は本稿の新しい結果ではない。
+増大の判定には Reyes--Rogalski \cite[Proposition~2.8 and Theorem~1.3]{ReyesRogalskiGrowth2019}
+の一般的な行列 Hilbert 級数の理論もある。
+本稿の主たる対象は、多項式増大の仮定を外した領域である。
+
+楕円曲線からの非可換射影平面の構成は Artin--Tate--Van den Bergh
+および Bondal--Polishchuk に始まる \cite{ATV1990,BondalPolishchuk1993}。
+Chan--Nyman \cite{CN} は安定束の評価写像と楕円 helix の理論を発展させた。
+さらに \cite{CN26} は非等生成の三周期の場合の Hilbert 級数、階数漸化式、
+noetherian 性と増大の関係を扱う。原始格子類の三つの行列式の実現条件は、
+\"Ozt\"urk \cite[Proposition~2.3(i) and Corollary~2.4]{Ozturk2025} の
+トーラス上の三曲線の交点数判定と同値であり、中国剰余定理による証明も既知である。
+本稿で加えるのは、三周期漸化式の行列式平面上で全階数の正値錐を正確に求め、
+この既知の算術判定を、指定した Weierstra\ss\ 曲線上の非常に強い helix の存在と
+通常の Ginzburg 正則ポテンシャルへ結び付けることである。
+二周期の補題は同じ既知の整数格子判定の直接の帰結として、
+Chan--Nyman \cite[Propositions~6.2--6.3]{CNTwo} の奇数 gcd の十分条件との比較のために記す。
+
+球面 helix から directed category の非巡回 helix への移行には
+大川--植田 \cite[Theorem~5]{OU}、そこから通常の Ginzburg dg 代数への同定には
+Keller \cite[Theorem~6.10]{KellerCompletion} を用いる。
+必要なのは前向き Hom の0次集中である。
+AS-regular という名称に増大条件を含める文献もあるため、指数増大の領域では
+成長条件を課さない Ginzburg 正則性を一貫して用いる。
+次数付き twisted Calabi--Yau 性と generalized AS-regular 性の対応は、
+\cite[Theorem~5.15]{ReyesRogalskiAS2022} による。ここでは次数0の代数 $k^3$ が分離的なので
+同定に必要な仮定を満たす。
+特異種数一曲線の拡張では Burban--Kreu\ss ler \cite{BKsingular}、
+Bodnarchuk--Drozd--Greuel \cite{BDG}、Kodaira cycle における原始性には
+Opper \cite{Opper} の分類・推移性を用いる。
+これらの既知の構造定理と、本稿で証明する数値判定・障害とを区別する。

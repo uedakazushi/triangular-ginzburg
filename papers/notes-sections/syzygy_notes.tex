@@ -1,9 +1,11 @@
 % !TeX root = ../research-notes.tex
+% 2026-12-03 / v2.0
 \section{シジジーと純性を進めるための研究ノート}
 \label{sn:scope}
 
-本ノートは、White 曲面による線形表示と有限 filtration による純性の二つの論文を補う。
-各論文で証明した有限構造と、全次数の Koszul 性または全逆 Serre 冪の純性との間に残る問題を明確にする。
+本ノートは、博士論文第\ref{ch:syzygy}章の White 曲面による線形表示と、
+付録\ref{app:purity}の有限 filtration による純性を補う。
+それらで証明した有限構造と、全次数の Koszul 性または全逆 Serre 冪の純性との間に残る問題を明確にする。
 数値上の閉性、明示的な補間例、次に構成すべき写像を記す。
 未解決の反復条件を、有限個の階数計算から結論しない。
 
@@ -79,8 +81,8 @@ $b=3$ の特定の主イデアルには対角外 Tor があるが、
 \]
 である。退化スキームの長さは十二なので、既に与えた十二個の相異なる点だけを切り出す。
 入力、四次形式、二次シジジー、行列式を
-\path{verify_356_interpolation.py} と
-\path{interpolation_356.json} に収録する。
+\path{code/syzygy/verify_356_interpolation.py} と
+\path{data/syzygy/interpolation_356.json} に収録する。
 
 この具体例は平面補間の非空性を証明する。
 同一の十二点がテンソルに関する全ての一般性条件を満たすと主張するものではない。
@@ -204,17 +206,17 @@ almost Fano 曲面上の直線束の直和である tilting bundle に対し、
 
 \subsection{再現計算と主張の境界}
 
-出版論文に必要な計算証明書は、次の三つである。
+博士論文第\ref{ch:syzygy}章と付録\ref{app:purity}の有限計算を支える主要な証明書は、次の三つである。
 \begin{enumerate}
-\item \path{verify_kronecker_syzygy_cycle.py}：
+\item \path{code/syzygy/verify_kronecker_syzygy_cycle.py}：
 三本の整数行列から Kronecker 評価を作り、一般の三・五・六型の第五の線形項の非空開条件を検証する。
-\item \path{verify_minimal_auxiliaries_346.py}：
+\item \path{code/syzygy/verify_minimal_auxiliaries_346.py}：
 六本の関係式から加群、接写像、Hom 複体、拡張を構成し、表に掲げた階数を有理数上で検証する。
-\item \path{verify_first_purity_346.py}：
+\item \path{code/syzygy/verify_first_purity_346.py}：
 同じ関係式に対し九組の injective--projective 複体を検証し、
 $F\Lambda$ の一段純性を確認する。直前のスクリプトの複体構成を利用する。
 \end{enumerate}
-補足の \path{verify_356_interpolation.py} は十二点補間の明示的な例を再現する。
+補足の \path{code/syzygy/verify_356_interpolation.py} は十二点補間の明示的な例を再現する。
 必要な外部 Python パッケージは \path{sympy} と \path{python-flint} である。
 全ての記載した階数は有理数または整数で検証し、浮動小数点の閾値に依存しない。
 一般性の結論には、本文で証明した既約性・開性・有限射の議論を併用する。

@@ -1,0 +1,183 @@
+% !TeX root = ../triangular-ginzburg.tex
+% 2026-12-03 / v2.0
+\section{二次 Gr\"obner 基底による構成の正確な境界}
+
+本章は主予想\ref{conj:existence-classification}の十分性を、PBW 構成が可能な範囲で証明する。
+ここで完全に決定するのは、ある矢印基底と admissible な道の項順序について
+二次 Gr\"obner 基底を持つ正則例の存在範囲である。
+この範囲から外れる型の一般的な非存在は主張しない。
+第\ref{ch:helix}章の楕円構成は、実際にこの境界を越える正則例を与える。
+
+\subsection{禁止二文字のグラフによる必要条件}
+
+\begin{theorem}\label{ng:pbw}
+正の整数 $a\le b\le c$ に対して、ある矢印基底と admissible な道の項順序で
+Jacobian ideal が二次 Gr\"obner 基底を持つ Ginzburg 正則ポテンシャルが存在するための
+必要十分条件は $3\le a$ および $c\le(a-2)(b-2)+2$ である。
+Gr\"obner 基底が元の巡回微分そのものであることは仮定しない。
+\end{theorem}
+\begin{proof}[必要性の証明]
+必要性を示す。正則性より三つの flattening は単射なので、
+$XY,YZ,ZX$ 型の関係空間の次元はそれぞれ $c,a,b$ である。
+従って reduced quadratic Gr\"obner basis の先頭単項式の集合を
+\[
+ F_{XY}\subset\mathcal X\times\mathcal Y,\quad
+ F_{YZ}\subset\mathcal Y\times\mathcal Z,\quad
+ F_{ZX}\subset\mathcal Z\times\mathcal X
+\]
+と書くと、その要素数はそれぞれ $c,a,b$ である。
+ここで $\mathcal X,\mathcal Y,\mathcal Z$ は選んだ矢印基底である。
+
+これらの基底記号を頂点、先頭二文字を辺とする有向グラフを考える。
+これは元の三頂点の箙とは異なるグラフである。
+記号 $u$ の入次数と出次数を $d^-(u),d^+(u)$ とし、
+\[
+ O_Y=\sum_{y\in\mathcal Y}d^-(y)d^+(y)
+\]
+とおく。これは $XY$ 型と $YZ$ 型の先頭項の重なりの個数である。
+商代数の基底は、禁止された二文字を含まない道からなるので、包除原理により
+\[
+ \dim(A_W)_{3,00}=abc-c^2-a^2+O_Y.
+\]
+一方、命題\ref{ng:hilbert}の Hilbert 行列の $t^3$ の係数は
+\[
+ M^3-MM^{\mathsf T}-M^{\mathsf T}M+I
+\]
+であり、その $(0,0)$ 成分は $abc-a^2-c^2+1$ である。
+従って $O_Y=1$ となる。巡回置換も合わせると
+\begin{equation}\label{ng:pbw-overlap}
+ \sum_{x\in\mathcal X}d^-(x)d^+(x)
+ =\sum_{y\in\mathcal Y}d^-(y)d^+(y)
+ =\sum_{z\in\mathcal Z}d^-(z)d^+(z)=1.
+\end{equation}
+
+各和の項は非負整数である。従って各矢印群には入次数と出次数がともに正の記号が
+ちょうど一つだけあり、その入次数・出次数はともに1である。
+これを混合記号と呼ぶ。他の記号は、入次数0の始点、出次数0の終点、孤立点のいずれかである。
+
+命題\ref{ng:hilbert}の $C\le0$ から $a,b,c\geq3$ である。
+$\mathcal X$ には $b$ 本の辺が入り、混合記号に入るのは1本だけなので、
+純粋な終点が少なくとも一つある。従って純粋な始点の数は高々 $a-2$ である。
+同様に $\mathcal Y$ には純粋な始点が少なくとも一つあり、
+純粋な終点の数は高々 $b-2$ である。
+
+$F_{XY}$ の辺は、純粋な始点から純粋な終点に向かう辺、
+$\mathcal X$ の混合記号から出る唯一の辺、
+$\mathcal Y$ の混合記号に入る唯一の辺のいずれかである。
+最後の二種類で同じ辺を重複して数えても上界には影響しない。
+よって
+\[
+ c=|F_{XY}|\leq(a-2)(b-2)+2
+\]
+が必要である。
+\end{proof}
+
+\subsection{先頭項を保つ二つの操作}
+
+構成には次の形の Bocklandt の判定 \cite[Lemma~5.1]{Bocklandt} を使う。
+巡回微分の先頭項が相異なり、二文字の重なりが頂点ごとに一つで、
+それが当該頂点から読んだポテンシャルの先頭閉路に等しいとする。
+さらに各矢印方向に、どの先頭二文字の末尾にもならない矢印が存在するとする。
+このとき巡回微分の標準恒等式が全 ambiguity を解消し、
+標準 potential 複体の最後の写像の単射性を未使用の末尾矢印で確認できる。
+従ってポテンシャルは正則である。
+
+\begin{lemma}\label{ng:pbw-step}
+上の条件を満たす $W$ と、末尾に使われない矢印 $x,y,z$ に対し、
+新しい三方向の矢印 $X,Y,Z$ を加えた
+\[
+ W^+=W+xYZ+XyZ+XYz
+\]
+も同じ条件を満たす。
+\end{lemma}
+\begin{proof}
+新矢印を同方向の全ての旧矢印より小さくする。
+旧微分の先頭項は変わらず、新微分の先頭項は $yZ,zX,xY$ となる。
+新しい末尾は新矢印で、全先頭項の先頭は旧矢印であるため、
+新しい先頭項を左に置く重なりはない。
+旧先頭項は $x,y,z$ で終わらないため、右に置く重なりもない。
+旧先頭閉路と未使用の末尾矢印は保たれるので判定が使える。
+\end{proof}
+
+種となる $(3,n,n)$ 型を、添字1から
+\begin{align*}
+ U_n={}&x_1y_2z_n+\sum_{j=3}^n x_1y_jz_{j-1}
+ +x_2y_3z_1+x_2y_1z_n\\
+ &+x_3y_1z_{n-1}+x_3y_2z_{n-2}
+ +\sum_{j=4}^n x_3y_jz_{j-3}
+\end{align*}
+で与える。各方向で添字の小さい矢印を大きくする deglex 順序に関し、
+先頭項は
+\[
+\begin{array}{c|l}
+\partial_{x_1},\partial_{x_2},\partial_{x_3}&y_2z_n, y_1z_n, y_1z_{n-1}\\
+\partial_{y_1},\partial_{y_2},\partial_{y_3}&z_{n-1}x_3, z_{n-2}x_3, z_1x_2\\
+\partial_{y_j}, j\ge4&z_{j-3}x_3\\
+\partial_{z_1},\partial_{z_n}&x_2y_3, x_1y_2\\
+\partial_{z_k}, 2\le k\le n-1&x_1y_{k+1}
+\end{array}
+\]
+である。重なりは $x_1y_2z_n,y_1z_{n-1}x_3,z_1x_2y_3$ だけであり、
+末尾に $x_1,y_1,z_1$ は現れない。
+$n=b-a+3$ と取り、補題\ref{ng:pbw-step}を $a-3$ 回適用すれば、
+全ての $(a,b,b)$ $(3\le a\le b)$ を得る。
+
+\begin{lemma}\label{ng:rectangle}
+$a,b\ge4$, $a+b-3\le c\le(a-2)(b-2)+2$ なら、上の判定を満たすポテンシャルがある。
+\end{lemma}
+\begin{proof}
+$p=a-2,q=b-2$ とし、$p\times q$ 長方形から $c-2$ 個のセルを選んだ集合 $D$ を取る。
+ただし第1行全体、第1列の最初の $p-1$ 個、最後のセル $(p,q)$ を含める。
+指定セルは $p+q-1$ 個なので仮定はちょうどこの選択を可能にする。
+矢印を $(H_1,\ldots,H_p,m,t)$, $(S,\eta,L_1,\ldots,L_q)$,
+$(h,v,z_{ij}:(i,j)\in D)$ と名づけ、
+\begin{align*}
+ W_D={}&\sum_D H_iL_jz_{ij}+H_1\eta v+mL_qh
+ +\sum_{i=2}^pH_iSz_{i-1,1}\\
+ &+mSv+tSz_{p,q}+t\eta h+\sum_{j=1}^{q-1}tL_jz_{1,j+1}
+\end{align*}
+とする。第1、第2方向は表示順に大きくし、第3方向は
+$h>z_{p,q}>v>$ 残り、残りは列番号が大きい順とする。
+先頭項の全一覧は
+\[
+\begin{array}{c|l}
+\partial_{H_1},\partial_{H_i} (i\ge2)&\eta v, Sz_{i-1,1}\\
+\partial_m,\partial_t&Sv, Sz_{p,q}\\
+\partial_S,\partial_\eta&z_{p,q}t, ht\\
+\partial_{L_j} (j<q),\partial_{L_q}&z_{1,j+1}t, hm\\
+\partial_h,\partial_v,\partial_{z_{ij}}&mL_q, H_1\eta, H_iL_j
+\end{array}
+\]
+である。重なりは $H_1\eta v,Sz_{p,q}t,hmL_q$ の三つだけであり、
+各始点の先頭閉路に等しい。末尾 $H_1,S,h$ は使われない。
+従って判定を適用できる。
+\end{proof}
+
+\begin{proof}[定理\ref{ng:pbw}の十分性の証明]
+$c=b$ は既に扱った。$c>b$ なら $a\ge4$ である。
+$d=c-b\ge1$, $k=\max(0,a+b-c-3)$ とする。
+$k=0$ なら補題\ref{ng:rectangle}を直接適用する。
+$k>0$ なら
+\[
+(a',b',c')=(a-k,b-k,c-k)=(d+3,b-a+d+3,b-a+2d+3)
+\]
+は $a',b'\ge4$, $c'=a'+b'-3$ と
+$(a'-2)(b'-2)+2-c'=d(b-a)+d^2\ge0$ を満たす。
+この型の構成に同時拡大を $k$ 回施せばよい。
+\end{proof}
+
+\begin{corollary}\label{ng:pbw-orbit}
+$C\le0$ の変異軌道内のどこかに二次 Gr\"obner 基底を持つ正則ポテンシャルが
+存在することは、その唯一の最小代表が定理\ref{ng:pbw}の不等式を満たすことと同値である。
+\end{corollary}
+\begin{proof}
+十分性は自明である。必要性には PBW 領域が降下で閉じることを見ればよい。
+$c\le ab-2a-2b+6$ と $2c>ab$ のもとで
+$h=ab-c\ge2a+2b-6\ge b$ かつ $h<c$。
+従って降下先も昇順で同じ PBW 上界を満たす。
+\end{proof}
+
+Gaddis--Rogalski \cite[Proposition~2.4]{GR} の $C=0$ の存在証明も、この変異法による。
+最小代表 $(3,3,3)$ では三変数多項式環の三周期被覆、すなわち
+$W=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma)x_{\sigma(0)}y_{\sigma(1)}z_{\sigma(2)}$
+を用いてもよい。この例と変異で全ての Markov 等号型の存在を得る。

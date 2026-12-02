@@ -15,8 +15,17 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \fancyhead[L]{\small\nouppercase{\leftmark}}
-\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
-\newtheorem{theorem}{定理}[section]
+\makeatletter
+\@ifundefined{chapter}{%
+ \renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}%
+ \newtheorem{theorem}{定理}[section]
+}{%
+ \renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}%
+ \renewcommand{\sectionmark}[1]{}%
+ \newtheorem{theorem}{定理}[chapter]
+ \numberwithin{equation}{chapter}
+}
+\makeatother
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
 \newtheorem{corollary}[theorem]{系}
@@ -26,6 +35,7 @@
 \newtheorem{remark}[theorem]{注意}
 \newtheorem{question}[theorem]{問題}
 \newtheorem{conjecture}[theorem]{予想}
+\newtheorem{mainconjecture}{主予想}
 \renewcommand{\proofname}{証明}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\CC}{\mathbb C}

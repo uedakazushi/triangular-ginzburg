@@ -1,6 +1,11 @@
 % !TeX root = ../research-notes.tex
+% 2026-12-03 / v2.0
 \section{有限重みの証明書と、残る全次数の問題}
 \label{kn:finite-certificates}
+
+博士論文第\ref{ch:frobenius}章の模型と第\ref{ch:locus}章の有限判定を用いる。
+以下は保存された証明書の数学的な範囲であり、文書の更新日と計算の実行日を区別する。
+実行日・検証範囲は \path{research/verification.md} を参照する。
 
 有限 Frobenius 模型の線形 syzygy 検査により、次の各型には表示した重みまで
 負 Ginzburg コホモロジーが消える非空開集合がある。
@@ -17,8 +22,8 @@
 合成零の検査を証明書に記し、元の整数 Ginzburg 複体の特殊化の rank 不等式によって
 標数零での完全性を得る。全重みの正則性は、この表からは結論できない。
 
-再現には \path{verify_compressed_koszul.py} を用いる。
-各テンソルの全係数は \path{integer_tensors.json} と対応する結果 JSON に記録する。
+再現には \path{code/koszul/verify_compressed_koszul.py} を用いる。
+各テンソルの全係数は \path{code/koszul/integer_tensors.json} と対応する結果 JSON に記録する。
 素数は $1000003$。各頂点単純を必ず検査し、線形核の包含に加えて、
 内部次数がホモロジー次数より二および三大きい成分の全射性を確認する。
 augmentation 段階の次数二・三の生成性を省くと、不正確な証明書になる。

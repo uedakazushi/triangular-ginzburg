@@ -1,0 +1,183 @@
+% !TeX root = ../triangular-ginzburg.tex
+% 2026-12-03 / v2.0
+\section{証明される存在範囲と必要条件}\label{sec:numerical-summary}
+
+\begin{theorem}[本論文で証明・整理する数値的結果]\label{ng:main}
+標数0の代数閉体上で、有向三角箙 $Q(a,b,c)$ を考える。
+\begin{enumerate}
+\item Ginzburg 正則な三次ポテンシャルが存在するなら、$C=0$ または $C\leq-7$ である。
+特に $C=-2$ の変異軌道には一つも存在しない。
+\item $a\leq b\leq c$ と並べると、ある矢印基底と項順序について
+二次 Gr\"obner 基底を持つ正則ポテンシャルが存在する必要十分条件は
+\[
+ 3\leq a,\qquad c\leq(a-2)(b-2)+2
+\]
+である。この判定は変異軌道の最小代表にも適用できる。
+\item $C<0$ のとき、任意に指定した滑らかな楕円曲線、節点三次曲線、
+またはカスプ三次曲線上に、単純ベクトル束からなる非常に強い3周期
+球面 helix で隣接 Hom 次元が $(a,b,c)$ となるものが存在する必要十分条件は
+\begin{equation}\label{ng:arithmetic-main}
+ \gcd(a,b)=\gcd(b,c)=\gcd(c,a),\qquad
+ \neg\bigl(v_2(a)=v_2(b)=v_2(c)>0\bigr)
+\end{equation}
+である。この場合には正則な三次ポテンシャルが存在する。
+\item $C=0$ の全ての型には正則ポテンシャルが存在する。
+正則ポテンシャルの Jacobian 代数が多項式増大することと $C=0$ は同値であり、
+このとき $\GKdim=3$ である。$C<0$ なら指数増大する。
+\end{enumerate}
+一つの正則ポテンシャルが存在する型では、非可算な基礎体上の very general な
+ポテンシャルが正則である。
+\end{theorem}
+
+第4項の $C=0$ における存在と多項式増大の分類は、
+Gaddis--Rogalski \cite[Proposition~2.4]{GR} の既知結果である。
+本章では比較の基準として再掲し、Hilbert 行列から増大率も明示する。
+第1項の普遍的な $(3,3,4)$ 障害と第2項の二次 Gr\"obner 基底による正確な境界を、
+増大仮定を外した存在問題の中心として扱う。
+
+主予想\ref{conj:existence-classification}の十分性は、この定理では完結しない。
+また、この定理は全ての正則テンソルの係数分類を述べるものでもない。
+例えば $(3,4,4)$ は二次 Gr\"obner 基底によって存在が分かるが
+\eqref{ng:arithmetic-main} を満たさない。
+$(3,4,5)$ は逆に楕円 helix で実現できるが、その変異軌道のどこにも
+二次 Gr\"obner 基底を持つ正則ポテンシャルはない。
+$(3,4,6),(3,5,6),(4,4,7)$ の存在は、本稿の定理からは決まらない。
+
+本章で Hilbert 行列、変異の基本領域、増大度を扱い、
+第\ref{ch:segre}章で数値的正値性だけでは捉えられない六点配置の障害を証明する。
+第\ref{ch:pbw}章と第\ref{ch:helix}章は、PBW 構成と楕円 helix という二つの存在機構を与える。
+楕円構成では無限に多くの mutation の階数正値性を一つの整数二次不等式にまとめ、
+同じ算術が幾何的実現に与える制約も明記する。
+
+\section{Hilbert 行列から得られる必要条件}
+
+\begin{proposition}\label{ng:hilbert}
+正則なら、隣接行列 $M$ と Hilbert 行列は
+\begin{gather*}
+ M=\begin{pmatrix}0&a&0\\0&0&b\\c&0&0\end{pmatrix},\qquad
+ H_{A_W}(t)=(I-Mt+M^{\mathsf T}t^2-It^3)^{-1},\\
+ \det(I-Mt+M^{\mathsf T}t^2-It^3)
+ =(1-s)(1+(C-2)s+s^2),\qquad s=t^3
+\end{gather*}
+を満たす。特に $C\leq0$ である。
+\end{proposition}
+\begin{proof}
+最初の等式は Bocklandt \cite[Theorem~4.6]{Bocklandt} の Hilbert 行列の公式であり、
+本稿の正則性のもとでは固定重みの Euler 特性からも得られる。
+分母を $D(s)$ と書けば、代表成分は
+\begin{equation}\label{ng:inverse-entries}
+ H_{00}=\frac{1+(b^2-2)s+s^2}{D(s)},\quad
+ H_{01}=\frac{t(a+(bc-a)s)}{D(s)},\quad
+ H_{02}=\frac{t^2(ab-c+cs)}{D(s)}.
+\end{equation}
+他の成分は巡回置換で得られる。
+
+$C>4$ なら $1+(C-2)s+s^2$ は $(-1,0)$ に根を持つ。
+逆行列の少なくとも一成分に絶対値1未満の極があり、正実軸の同じ半径には極がない。
+非負係数の級数についての Pringsheim の定理に反する。
+$C=4$ の場合、$S=a^2+b^2+c^2$ とおくと
+\[
+ \tr H=\frac{3+(S-6)s+3s^2}{(1-s)(1+s)^2}.
+\]
+$S\ne12$ では $s=-1$ の二重極から非零の $(-1)^n n$ 項が生じ、
+$s=1$ の単純極ではこれを補えない。$S=12$ の正整数解は $(2,2,2)$ だけである。
+一般の $2\times2\times2$ テンソルは二つの行列を同時対角化して
+$x_0y_0z_0+x_1y_1z_1$ にできる。このとき $0$ から始まる三文字の商の次元は2であり、
+Hilbert 行列が要求する1に反する。上半連続性により特殊なテンソルでも次元は減らない。
+
+$0<C<4$ とし $a\le b\le c$ とする。$a=1$ なら
+$C=1+(b-c)^2+bc$ から唯一の解は $(1,1,1)$、$a=2$ なら $C=4+(b-c)^2\ge4$。
+$a\ge3$ かつ $2c\le ab$ なら
+\begin{equation}\label{ng:reduced-bound}
+ C\le a^2-(a-2)b^2\le a^2(3-a)\le0
+\end{equation}
+で矛盾する。それ以外は $c'=ab-c=(a^2+b^2-C)/c$ により
+正の整数の和を減らして降下できる。しかし $(1,1,1)$ のどの変異も0を含むので、
+そこへ非自明な正整数の降下辺は入らない。
+最後の $(1,1,1)$ は $W=xyz$ でも $W=0$ でも Hilbert 式を満たさない。
+\end{proof}
+
+\section{Markov 型変異と増大度}
+
+\begin{proposition}\label{ng:mutation}
+正則ポテンシャルの存在は置換と $(a,b,c)\mapsto(a,b,ab-c)$ に関して不変である。
+$C\le0$ の各軌道には、置換を除き
+\[
+ 3\le a\le b\le c,\qquad 2c\le ab
+\]
+を満たす唯一の最小代表がある。
+\end{proposition}
+\begin{proof}
+Keller--Yang の0次集中保存定理 \cite[Theorem~6.2]{KY} を完備版に適用する。
+単射 flattening の像を $R\subset X\otimes Y$ とすると、premutation の二次項が
+$Z$ と $R$ を非退化に対にする。これを除くと次元 $ab-c$ の矢印空間と
+三次ポテンシャルが残る。逆の変異も同じ操作であり、
+補題\ref{ng:generality}によって非完備版に戻る。反転には反対代数を取る。
+
+$C\le0$ では全成分は3以上である。$2c>ab$ なら $0<ab-c<c$ で和が減る。
+昇順の三つ組で最大成分以外を変異すると和は増えるので、下向き辺は高々一本である。
+異なる二つの最小代表を結ぶ単純な道の最高点には二本の下向き辺が必要となり、矛盾する。
+\end{proof}
+
+\begin{proposition}[既知の Hilbert 公式からの増大判定]\label{ng:growth}
+正則性のもとで、多項式増大は $C=0$ と同値である。
+$C=0$ なら $\GKdim A_W=3$、$C<0$ なら
+\[
+ \lambda=\frac{2-C+\sqrt{C(C-4)}}2>1
+\]
+に対し、各固定頂点の道長 $3m$ の次元は正の定数倍の $\lambda^m$ に漸近する。
+\end{proposition}
+\begin{proof}
+$C=0$ では $D(s)=(1-s)^3$ で、対角分子の $s=1$ における値は正である。
+次数別次元は二次、累積次元は三次に増大する。
+$C<0$ では最も小さい正の極 $s=\lambda^{-1}$ が単純であり、
+\eqref{ng:inverse-entries}の対角分子はそこで正である。部分分数分解が漸近式を与える。
+\end{proof}
+
+\section{主予想に残る正確な領域}\label{sec:remaining-types}
+
+最小代表 $3\le a\le b\le c\le ab/2$ に対し、
+PBW と楕円構成は次の範囲を未判定として残す。
+\begin{center}
+\begin{tabular}{c p{11cm}}
+\toprule
+最小成分&未判定の型\\\midrule
+$a=3$&$b\ge4$, $b<c\le\lfloor3b/2\rfloor$ で pairwise gcd が一致しないもの。\\
+$a=4$&$(4,b,2b-1)$（偶数 $b\ge4$）と $(4,b,2b)$（$b\ge5$）。\\
+$a=5$&$(5,5,12),(5,6,15)$。\\
+$a\ge6$&なし。\\\bottomrule
+\end{tabular}
+\end{center}
+
+この記述は有限実験からの推測ではない。
+$a\ge6$ なら $(a-2)(b-2)+2-ab/2=((a-4)(b-4)-4)/2\ge0$。
+$a=5$ は $c\le3b-4$ と比較して上の二型だけを残す。
+$a=4$ の PBW 境界外は最後の二列であり、$b$ が奇数の $(4,b,2b-1)$ と
+$(4,4,8)$ には楕円条件が成り立つ。それ以外は gcd 不一致である。
+$a=3$ では2進例外がないので gcd 条件だけで楕円構成の適否が分かる。
+$C=-2$ の唯一の最小代表 $(3,3,4)$ は非存在として除く。
+
+例えば $c\le20$ の有限窓では989型のうち存在940、非存在1、未判定48となる。
+この窓は問題を有限個に帰着するものではなく、無限集合における密度の主張でもない。
+$(4,b,2b)$ $(b\ge5)$ だけでも $C=16-3b^2$ が互いに異なる無限の未判定軌道を与える。
+
+主予想\ref{conj:existence-classification}の未解決方向は、
+$C\le-7$ の全ての正整数型に正則ポテンシャルが存在するという主張である。
+上の表は、PBW 構成と楕円構成を適用した後に、その主張をなお証明する必要がある領域を表す。
+
+この問題に対し、数値的 Hilbert 正値性、楕円実現の不可能性、
+特定の拡大構成の失敗は、それぞれ異なる情報である。
+本稿の結果は、存在を示す二つの大きな領域と、
+そのどちらにも入らない正確な残余領域を与える。
+
+
+\begin{remark}[大きい最小成分の意味]\label{ng:large-minimum-scope}
+$a\ge6$ から存在を結論するためには、reduced 条件 $2c\le ab$ が必要である。
+昇順という条件だけでは十分でない。実際、
+\[
+ (3,3,4)\longmapsto(3,4,9)\longmapsto(4,9,33)
+ \longmapsto(9,33,293)
+\]
+は置換を伴う変異列であり、全て $C=-2$ を満たす。
+第\ref{ch:segre}章の普遍障害と変異不変性により、最後の型にも正則ポテンシャルは存在しない。
+\end{remark}

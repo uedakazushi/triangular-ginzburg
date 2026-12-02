@@ -1,6 +1,6 @@
 # White 曲面と線形シジジーの先行研究比較
 
-資料確認日：2026年12月2日（Asia/Tokyo）。対象：`papers/sections/syzygy_geometry.tex`、論文 III `papers/white-surface-syzygies.tex`。
+資料確認日：2026年12月2日（Asia/Tokyo）。対象：`papers/chapters/08-syzygy.tex`、博士論文第8章 `papers/chapters/08-syzygy.tex`。
 
 ## 結論と確認範囲
 

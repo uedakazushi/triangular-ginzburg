@@ -1,10 +1,11 @@
 # 有限 Frobenius 模型と有限重みの証明書
 
-2026-12-02 / v1.0
+2026-12-03 / v2.0
 
-`papers/regular-locus.tex` の有限 Frobenius 模型・二次性・二元形式族と、
+博士論文の [第6章](../../papers/chapters/06-frobenius.tex) の有限 Frobenius 模型・二次性と、
+[第7章](../../papers/chapters/07-regular-locus.tex) の二元形式族、
 研究ノートの有限重み消滅・cut の最初の二冪を再現する。
-`results/` は保存済み証明書である。今回どのコマンドを再実行したかは
+`results/` は保存済み証明書である。どのコマンドをいつ再実行したかは
 [検証状態](../../research/verification.md) に記し、保存された `PASS` と区別する。
 
 ## 環境・入力

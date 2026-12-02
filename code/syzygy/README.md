@@ -1,11 +1,12 @@
 # White 曲面・syzygy・有限純性の検証コード
 
-2026-12-02 / v1.0
+2026-12-03 / v2.0
 
-`papers/white-surface-syzygies.tex`、`papers/finite-purity.tex` と研究ノートに対応する。
+博士論文の [第8章](../../papers/chapters/08-syzygy.tex)・
+[付録B](../../papers/appendices/purity.tex) と研究ノートに対応する。
 有理数・整数上の行列や多項式を扱い、浮動小数点の閾値による階数判定は使わない。
 `data/syzygy/` に保存された証明書と今回の再実行は区別する。
-**今回確認したコマンド・環境・結果は [検証状態](../../research/verification.md) を参照する。**
+**実際に確認したコマンド・環境・結果は [検証状態](../../research/verification.md) を参照する。**
 保存された各証明書が記述する成功範囲を、今回の全計算の再実行記録として読まない。
 
 ## 再現手順
@@ -33,7 +34,7 @@ python code/syzygy/verify_356_interpolation.py --output data/syzygy/interpolatio
 | `verify_first_purity_346.py` | 同じ入力で FΛ の一段純性を支える九つの injective–projective 複体 |
 | `verify_356_interpolation.py` | 研究ノートの十二点における四次・七次補間 |
 
-公表用原稿の有限計算の主要な証明書は最初の三つである。
+博士論文の有限計算を支える主要な証明書は最初の三つである。
 補間のコードは、研究ノートの具体例を再生成する入力と手順を保持する。
 一般性・全曲面点についての結論には、本文の既約性・開性・層の論証を併用する。
 

@@ -1,19 +1,93 @@
 \RequirePackage{fix-cm}
-\documentclass[a4paper,10pt]{ltjsarticle}
+\documentclass[a4paper,11pt,oneside,openany]{ltjsreport}
 \input{shared/preamble}
 
-\title{三角箙の正則ポテンシャル\\数値的境界、PBW 構成と楕円 helix}
+\title{三角箙上の正則ポテンシャルの存在問題\\[0.6em]
+\large ホモロジー代数的・幾何学的構造}
 \author{}
-\date{2026年12月2日\quad v1.0}
+\date{博士論文草稿\\2026年12月3日\quad v2.0}
+\hypersetup{pdftitle={三角箙上の正則ポテンシャルの存在問題},
+ pdfsubject={存在分類予想を中心とする博士論文草稿}}
+\setcounter{tocdepth}{1}
 \begin{document}
+\hypersetup{pageanchor=false}
 \maketitle
-\begin{abstract}
-三角箙の三次ポテンシャルについて、Ginzburg dg 代数の負コホモロジーが消える係数の存在を矢印数から調べる。Markov 型不変量による必要条件を与え、$(3,3,4)$ 型の全係数での非存在を六点配置から証明する。二次 Gröbner 基底を持つ正則ポテンシャルの存在範囲を任意の矢印基底・項順序について決定し、楕円 helix の存在を pairwise gcd と2進付値による算術条件で特徴づける。全 mutation の階数正値性を二次形式の開錐で記述し、特異種数一曲線、幾何的埋め込み、二周期の算術へ応用する。
-\end{abstract}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{要旨}
+\addcontentsline{toc}{chapter}{要旨}
+本論文は、標数0の代数閉体上の有向三角箙
+$Q(a,b,c):0\xrightarrow{a}1\xrightarrow{b}2\xrightarrow{c}0$ に対し、
+Ginzburg dg 代数の負コホモロジーが消える三次ポテンシャルの存在を研究する。
+多項式増大は正則性の定義に課さない。
+$C=a^2+b^2+c^2-abc$ とおき、正の整数型に対する存在条件が
+$C\le0$ かつ $C\ne-2$ であるという存在分類予想を中心に据える。
+この主予想の十分性は未解決である。
+
+数値的必要条件と変異降下を整理し、$(3,3,4)$ 型の全係数に共通する
+重み5の障害を Segre 幾何から証明する。
+二次 Gr\"obner 基底を持つ正則例の範囲を任意の矢印基底・項順序について決定し、
+楕円 helix の全方向の正値錐を用いて別の存在領域を与える。
+Markov 型の多項式増大分類と原始格子三類の算術条件は、既知の結果として明示する。
+
+後半では有限対称 Frobenius 代数による模型を通じて、存在問題を Koszul 性へ移す。
+縮約の階数層から正則係数空間の開領域を構成する一方、既知の非 Koszul 族を移すことにより、
+固定 $(14,14,14)$ 型でも単一の有限重み検査が正則性を判定しないことを示す。
+White 曲面上の零化イデアル、Kronecker 表現の評価写像、逆 Serre 冪の純性を調べ、
+残る小さい型で全次数の正則性を証明するための問題を特定する。
+同時拡大の障害と有限補助加群の詳しい証明は二つの付録に収める。
+有限段階の消滅、構成法の障害、全係数の非存在を区別し、
+既知結果・新規性候補・未証明の主予想をそれぞれの仮定とともに記述する。
+
 \tableofcontents
-\medskip
-\input{sections/numerical_geometry}
-\medskip
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Ginzburg正則性、AS正則性と3-Calabi--Yau代数}
+\label{ch:foundations}
+\input{sections/thesis_introduction}
+\input{chapters/01-foundations}
+
+\chapter{数値的必要条件、Markov型変異と増大度}
+\label{ch:numerics}
+\input{chapters/02-numerics}
+
+\chapter{\texorpdfstring{$(3,3,4)$}{(3,3,4)}の普遍障害とSegre幾何}
+\label{ch:segre}
+\input{chapters/03-segre-obstruction}
+
+\chapter{PBW正則ポテンシャルの存在範囲}
+\label{ch:pbw}
+\input{chapters/04-pbw}
+
+\chapter{楕円helixによる正則ポテンシャルの構成}
+\label{ch:helix}
+\input{chapters/05-elliptic-helix}
+
+\chapter{有限次元Frobenius代数とKoszul双対性}
+\label{ch:frobenius}
+\input{chapters/06-frobenius}
+
+\chapter{正則係数空間の幾何と有限判定の限界}
+\label{ch:locus}
+\input{chapters/07-regular-locus}
+
+\chapter{White曲面、syzygyと残された存在問題}
+\label{ch:syzygy}
+\input{chapters/08-syzygy}
+
+\appendix
+\chapter{同時拡大と導来テンソルによる障害}
+\label{app:enlargement}
+\input{appendices/enlargement}
+
+\chapter{有限補助加群と逆Serre冪の純性}
+\label{app:purity}
+\input{appendices/purity}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
 \bibliographystyle{amsalpha}
 \bibliography{references}
 \end{document}

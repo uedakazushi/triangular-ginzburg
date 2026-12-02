@@ -1,8 +1,9 @@
 # 同時拡大と平方零退化の厳密証明書
 
-2026-12-02 / v1.0
+2026-12-03 / v2.0
 
-`papers/enlargement-obstructions.tex` の入射サイクル、対称型の一様障害、二点障害、
+博士論文の [付録A](../../papers/appendices/enlargement.tex) の入射サイクル、
+対称型の一様障害、二点障害、
 Sklyanin corner、形式的 adjugate、二因子の核単射と、研究ノートの行列正規形・検出汎関数を扱う。
 `results/` の七つの JSON は保存済み証明書である。その存在や `PASS` 表示は、今回全てを再実行した
 という意味ではない。実際の再実行範囲は [検証状態](../../research/verification.md) に記す。

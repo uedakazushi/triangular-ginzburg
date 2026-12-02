@@ -1,9 +1,11 @@
 # 数値的存在領域と恒等式の再現
 
-2026-12-02 / v1.0
+2026-12-03 / v2.0
 
-対応原稿は `papers/triangular-ginzburg.tex` である。
-以下は再現手順と保存済み証明書の内容であり、今回の再実行範囲は
+対応する本文は、博士論文の [第2章](../../papers/chapters/02-numerics.tex)・
+[第3章](../../papers/chapters/03-segre-obstruction.tex)・[第4章](../../papers/chapters/04-pbw.tex)・
+[第5章](../../papers/chapters/05-elliptic-helix.tex) である。
+以下は再現手順と保存済み証明書の内容であり、実際の計算実行日・再実行範囲は
 [検証状態](../../research/verification.md) を参照する。
 
 ## 型の判定
@@ -11,6 +13,9 @@
 `classify_types.py` は本文の必要条件・十分条件を実装する。標準ライブラリだけで動く。
 `YES` は本文に存在証明があること、`NO` は本文に非存在証明があること、
 `OPEN` は現在の定理では未判定であることを表す。`OPEN` は非存在を意味しない。
+主予想 `conj:existence-classification` は `C≤0, C≠−2` の全型の存在を予想するが、
+その未証明部分を分類器に実装して `OPEN` を `YES` へ変更してはならない。
+残余族は第2章 `sec:remaining-types`、全次数への構造上の課題は第8章を参照する。
 
 リポジトリ直下から実行する。
 

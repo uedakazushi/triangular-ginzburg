@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build current Japanese LuaLaTeX papers, then externally referencing notes.
+"""Build the Japanese LuaLaTeX thesis, then externally referencing notes.
 
 Run at the repository root: python code/build_pdfs.py
 Select stems if needed: python code/build_pdfs.py triangular-ginzburg
@@ -10,12 +10,11 @@ import argparse
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-STEMS = ['triangular-ginzburg', 'regular-locus', 'white-surface-syzygies',
-         'enlargement-obstructions', 'finite-purity', 'research-notes']
+STEMS = ['triangular-ginzburg', 'research-notes']
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stems', nargs='*', help='Document stems; default: all six')
+    parser.add_argument('stems', nargs='*', help='Document stems; default: thesis and notes')
     args = parser.parse_args()
     unknown = set(args.stems) - set(STEMS)
     if unknown:

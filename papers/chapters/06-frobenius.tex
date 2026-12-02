@@ -1,0 +1,246 @@
+% !TeX root = ../triangular-ginzburg.tex
+\section{有限 Frobenius 代数による正則性の記述}
+\label{kz:foundation}
+
+第\ref{ch:pbw}章と第\ref{ch:helix}章は正則ポテンシャルを具体的に構成した。
+残る存在問題には、係数を固定したまま全次数の正則性を調べる言葉が必要である。
+本章では有限次元代数 $E_W$ を作り、その Koszul 性と Ginzburg 正則性を同定する。
+主予想\ref{conj:existence-classification}は、この模型を通すと、所定の矢印数を持つ
+積表の中に Koszul なものが存在するかという問題になる。
+
+
+本節では、無限次元の微分次数付き代数の消滅問題を、有限次元の積表の
+Koszul 性として記述する。この帰着は有限回の計算による判定を意味しない。
+有限次元模型を得ることと、その単純加群の分解を全次数で制御することを
+分けるのが、係数空間の研究の出発点である。
+
+積表と bar 複体の同定は標数零の任意の基礎体上で成り立つ。
+係数空間の幾何を述べるときは $k$ を代数閉体とし、可算交叉について述べる箇所では
+さらに非可算とする。$S=ke_0\oplus ke_1\oplus ke_2$ とし、
+通常矢印の空間を
+\[
+ X:0\longrightarrow1,\qquad Y:1\longrightarrow2,\qquad
+ Z:2\longrightarrow0,\qquad(\dim X,\dim Y,\dim Z)=(a,b,c)
+\]
+と書く。道は移動順に左から右へ掛ける。$V=X\oplus Y\oplus Z$ とし、
+両側加群双対 $V^\vee$ は向きを反転する。ポテンシャル
+$W=\sum T_{ijk}x_i y_j z_k$ の Ginzburg dga $\Gamma_W$ は、
+通常矢印 $u$、逆矢印 $u^*$、頂点ループ $t_i$ を持ち、それぞれの
+コホモロジー次数は $0,-1,-2$、内部重みは $1,2,3$ である。微分は
+\[
+ d(u)=0,\quad d(u^*)=\partial_uW,\quad
+ d(t_i)=\sum_{s(u)=i}uu^*-\sum_{t(u)=i}u^*u.
+\]
+ここでは $\Gamma_W$ を内部重みに関する直和を持つ非完備な tensor dga とする。
+本章で正則性とは $H^{<0}(\Gamma_W)=0$ のみを意味する。
+内部次数 $q$ を付した $\operatorname{Ext}^{p,q}$ は、最小分解の第 $p$ 項の
+生成元の次数が $q$ である成分を表す。
+
+\subsection{積表と bar--Ginzburg 比較}
+
+\begin{definition}\label{kz:finite-model}
+次数付き $S$ 代数 $E_W$ の斉次成分を
+\[
+ (E_W)_0=S,\quad(E_W)_1=V^\vee,\quad(E_W)_2=V,
+ \quad(E_W)_3=\bigoplus_i k\tau_i,\quad(E_W)_{\ge4}=0
+\]
+とする。次数一の積は
+\[
+ y_j^\vee x_i^\vee=\sum_kT_{ijk}z_k,\quad
+ z_k^\vee y_j^\vee=\sum_iT_{ijk}x_i,\quad
+ x_i^\vee z_k^\vee=\sum_jT_{ijk}y_j.
+\]
+通常矢印 $u:i\to j$ と、$u$ が属する矢印空間の双対元 $f$ について
+$uf=f(u)\tau_i$、$fu=f(u)\tau_j$ と定める。
+単位元とこれらの式から指定されない正次数の積は零とする。
+\end{definition}
+
+\begin{theorem}\label{kz:equivalence}
+任意の $W$ に対し $E_W$ は次元 $6+2(a+b+c)$ の対称 Frobenius 代数である。
+内部次数を $q$、bar 次数を $p$ とすると、頂点の双対化に伴う対応の下で
+\begin{equation}\label{kz:bar-identity}
+ H^{p-q}(\Gamma_W)_q\simeq\operatorname{Ext}_{E_W}^{p,q}(S,S).
+\end{equation}
+$S_i=e_iE_W/e_i(E_W)_{>0}$ を右単純加群とする規約では、左辺の $i\to j$
+corner が $\operatorname{Ext}_{E_W}^{p,q}(S_j,S_i)$ に対応する。
+特に $W$ が Ginzburg 正則であることと $E_W$ が Koszul であることは同値である。
+\end{theorem}
+
+\begin{proof}
+正次数の三元の積で結合律を確認する。総次数三の場合、唯一非自明な条件は
+三つの次数一元についての条件であり、両辺とも $T_{ijk}\tau_l$ となる。
+総次数四以上では両辺が零である。したがって積は結合的である。
+$\operatorname{tr}(\tau_i)=1$、他の斉次成分では零、と定めると
+$\operatorname{tr}(ab)=\operatorname{tr}(ba)$ である。次数零と三、
+次数一と二の評価ペアリングがともに完全なので Frobenius 性を得る。
+この議論には flattening の単射性は不要である。
+
+正規化 bar 分解の双対を取り、$(E_W)_n$ の双対に総次数 $1-n$ と重み $n$
+を与える。得られる tensor dga の生成元は、重み一で次数零、重み二で
+次数 $-1$、重み三で次数 $-2$ にある。符号の規約を明示すると、
+積 $(E_W)_s\otimes_S(E_W)_r\to(E_W)_{r+s}$ の双対を語順を反転して
+$\Delta^{\mathrm{rev}}_{r,s}$ と書き、
+$\Delta^{\mathrm{rev}}_{r,s}(\xi)=\sum\xi_r\otimes\xi_s$ に対して
+\[
+ d\xi=\sum_{r+s=n}(-1)^{r-1}\sum\xi_r\xi_s,
+ \qquad \xi\in(E_W)_n^\vee
+\]
+とする。これは bar 次数と内部次数の再次数付けに伴う通常の符号である。
+重み二ではこの式が巡回微分 $\partial_uW$ となる。
+重み三では $(r,s)=(1,2),(2,1)$ の符号が反対になり、評価積の双対は
+各頂点で出る矢印の $uu^*$ と入る矢印の $-u^*u$ の和になる。
+従ってこの tensor dga は表示した $\Gamma_W$ そのものである。
+bar 次数 $p$ の内部次数 $q$ の項の総次数は $p-q$ であるから
+\eqref{kz:bar-identity} が従う。固定重みではすべて有限次元であり、
+この比較には無限積による totalization は現れない。
+正規化 bar 複体では $p\le q$ なので、Koszul 性を定義する Ext の対角集中が、
+正確に $H^{<0}$ の消滅となる。
+\end{proof}
+
+\begin{remark}[完備化と次数の区別]
+内部重み完備化は各コホモロジー次数で
+$\widehat\Gamma_W^d=\prod_{q\ge0}(\Gamma_W^d)_q$ となる。
+微分が重みを保存するため
+$H^d(\widehat\Gamma_W)=\prod_q H^d(\Gamma_W)_q$ であり、
+この斉次の場合の負コホモロジー消滅は非完備版と同値である。
+これは両 dga 自体を同一視する主張ではない。
+また式\eqref{kz:bar-identity}の $q$ と $p-q$ は異なる次数であり、
+内部重みでの障害の遅延からコホモロジー次数での遅延を結論してはならない。
+\end{remark}
+
+この模型の位置付けを明確にしておく。$Z^\vee\to X\otimes Y$ が単射で、
+その像を $R$ とすると、cut 代数
+\[
+ \Lambda=T_S(X\oplus Y)/(R)
+\]
+には長さ三の道がない。二次関係を行簡約すると leading word 間の overlap
+がなく、$\Lambda$ は Koszul である。$R\ne0$ なら大域次元は二となる。
+$D_3B$ を $(D_3B)_j=(B_{3-j})^\vee$ と定めれば、積表から
+\begin{equation}\label{kz:zigzag}
+ E_W\simeq\Lambda^!\ltimes D_3(\Lambda^!)
+\end{equation}
+を得る。右辺は Grant の三次高次 zigzag 代数であり、この次元では符号 twist
+は自明である\cite[Definitions 2.3, 2.5]{GrantZigzag}。
+高次 preprojective 代数の二次双対と自明拡大の比較は
+Grant--Iyama\cite[Theorem 5.2]{GrantIyama}、dg Koszul 双対と
+Calabi--Yau completion の一般的な対応は
+Han--Liu--Wang\cite[Theorem 6]{HanLiuWang}に属する。
+式\eqref{kz:bar-identity} は、この対応を三角テンソルに対して符号と内部重みを
+含めて具体化したものであり、新たな一般双対性を主張するものではない。
+なお Grant--Iyama の定理で通常の二次双対と自明拡大の間に得られるのは、
+一般には自然な準同型である。その全射性には最高次数と両側 socle の一致、
+同型性にはさらに自明拡大の二次性が必要である。
+ここで全 $W$ に対して用いるのは導来的な bar 比較であり、
+$E_W$ が二次でない場合に通常の二次双対と同一視しているわけではない。
+
+\subsection{二次性を測る三つの自己準同型環}
+
+三つの flattening が単射のとき $W$ を concise と呼ぶ。
+この条件は $E_W$ が次数一で生成されることと同値である。
+$W$ を $b$ 個の $a\times c$ 行列と見た Kronecker 表現を $\rho_Y(W)$
+と書き、$\rho_X(W)$、$\rho_Z(W)$ も巡回的に定める。
+
+\begin{proposition}\label{kz:quadratic}
+$a,b,c\ge2$、$W$ は concise とする。次は同値である。
+\begin{enumerate}
+\item $E_W$ は二次代数である。
+\item $\operatorname{End}(\rho_X(W))=\operatorname{End}(\rho_Y(W))
+ =\operatorname{End}(\rho_Z(W))=k$。
+\item すべての頂点 $i$ について $H^{-1}(\Gamma_W)_{3,ii}=0$。
+\end{enumerate}
+対応する巡回添字で、より正確に
+\[
+ \dim H^{-1}(\Gamma_W)_{3,ii}
+ =\dim\operatorname{End}(\rho(W))-1
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$B$ を $E_W$ の二次閉包とする。ある頂点の $(B_3)^\vee$ は
+\[
+ (\operatorname{im}\partial_ZW\otimes Z)
+ \cap(X\otimes\operatorname{im}\partial_XW)
+ \subset X\otimes Y\otimes Z
+\]
+である。conciseness により、左の空間の元は $Z$ 因子への自己準同型、
+右の空間の元は $X$ 因子への自己準同型として一意に書ける。
+両表示の一致は、$Y$ によるすべての行列 slice $A_j$ に対する
+$PA_j=A_jQ$ と同値である。従って $(B_3)^\vee$ の次元は対応する
+Kronecker 自己準同型環の次元である。三頂点で同じ議論が使える。
+
+各成分が一次元なら $B_3=\bigoplus_i k\tau_i$ で、次数一と二の積は
+評価ペアリングとなる。$U:i\to j$ を $B_1$ の矢印空間、
+$f\in U^*\subset B_2$ とすると、結合律は
+\[
+ f(u)\tau_i u'=f(u')u\tau_j
+\]
+を与える。$\dim U\ge2$ なので、任意の $u'\ne0$ に対し
+$f(u)=1,f(u')=0$ となる $u,f$ を取れて $\tau_i u'=0$。
+反対側も同様に零になる。従って $B_4=0$、以降も零であり $B=E_W$ である。
+逆向きは明らかである。
+
+重み三の Ginzburg 複体では、次数 $-1$ の微分の核が上記の intersection
+に一致する。次数 $-2$ の頂点ループの像は、共通のスカラー自己準同型に
+対応する非零の一次元部分空間である。その商を取れば最後の公式が従う。
+\end{proof}
+
+\begin{lemma}\label{kz:schur}
+$m,p,q>0$、$p^2+q^2-mpq<0$ とする。一般の $m$ 本の写像
+$k^p\to k^q$ が定める Kronecker 表現は自己準同型環 $k$ を持つ。
+\end{lemma}
+
+\begin{proof}
+部分表現の次元を $(s,t)$ とし、その weight を $qs-pt$ とする。
+不安定化する対は $s>0$、$t\le qs/p$ を満たす。固定した部分空間の組を
+保つ写像の incidence の像の余次元は少なくとも
+\[
+ f(s,t)=ms(q-t)-s(p-s)-t(q-t)
+\]
+である。$q<mp$ を使うと、許された範囲で
+$\partial f/\partial t=2t-ms-q<0$。
+$0<s<p$ では
+\[
+ f(s,t)\ge f(s,qs/p)
+ =\frac{s}{p}\left(1-\frac{s}{p}\right)(mpq-p^2-q^2)>0.
+\]
+$s=p,t<q$ の場合も $f(p,t)=(q-t)(mp-t)>0$ である。
+Grassmannian の properness と次元ベクトルの有限性により、これらの
+不安定部分表現を持たない非空開集合が得られる。
+そこで非スカラー自己準同型から固有値を引くと、非零の核と像が真部分表現
+となり、ともに weight が負になる。その和は全表現の weight 零に等しいので矛盾する。
+\end{proof}
+
+この一般的 Schur 根の事実は既知である
+\cite[Proposition 6.1(1)]{DerksenMakam}。ここでは必要な安定性を
+入射の次元計算から証明した。
+
+\begin{corollary}\label{kz:generic-quadratic}
+$C=a^2+b^2+c^2-abc\le0$ なら、テンソル空間の非空開集合上で $E_W$ は二次で、
+$\operatorname{Jac}(Q,W)=E_W^!$ である。
+\end{corollary}
+\begin{proof}
+三つの Kronecker Tits 形式は $C-a^2,C-b^2,C-c^2<0$ である。
+補題の三つの非空開集合と concise locus を交わらせる。
+$C\le0$ は $a,b,c\ge3$ と $a<bc,b<ca,c<ab$ を含意するので、
+concise locus も非空であり、命題\ref{kz:quadratic}が適用できる。
+二次双対の関係は巡回微分そのものである。
+\end{proof}
+
+
+\section{存在問題への帰着と次章への接続}
+\label{kz:existence-bridge}
+
+定理\ref{kz:equivalence}により、主予想\ref{conj:existence-classification}の十分性は、
+許される各型で対称 Frobenius 代数 $E_W$ が Koszul となる積表を一つ構成する問題に移る。
+系\ref{kz:generic-quadratic}は $C\le0$ の全型で二次性が一般に成立することを保証する。
+しかし型 $(3,3,4)$ にもこの系は適用でき、そこでの非正則性は
+第\ref{ch:segre}章の普遍障害によって証明されている。
+したがって二次性から Koszul 性へ進むには、後続の syzygy を制御する追加の構造が要る。
+
+第\ref{ch:locus}章では、その構造を縮約の核と Koszul filtration に求め、
+同時に有限重みの検査だけでは扱えない係数族を示す。
+第\ref{ch:syzygy}章では小さい未解決型に関係する幾何を使い、
+syzygy の反復を具体的な評価写像の条件として記述する。
+これらの方法は主予想の検討に共通の模型を与えるが、
+本章の双対性そのものは未解決の存在主張を仮定していない。

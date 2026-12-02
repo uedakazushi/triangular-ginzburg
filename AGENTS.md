@@ -1,6 +1,6 @@
 # triangular-ginzburg の研究・編集指示
 
-2026-12-02 / v1.0
+2026-12-03 / v2.0
 
 ## 最初に読む資料
 
@@ -17,6 +17,13 @@
   通常矢印 `(0,1)`、逆矢印 `(-1,2)`、頂点ループ `(-2,3)`。
 - `a>=6` の存在帰結は reduced representative `a<=b<=c, 2c<=ab` に対するもの。
   `C=a^2+b^2+c^2-abc<=0` だけを十分条件にしてはならない。
+- 主予想は、任意の標数0代数閉体・正整数型について、正則三次ポテンシャルの存在が
+  `C<=0 and C!=-2` と同値であるという**未証明の存在分類予想**。
+  `papers/sections/thesis_introduction.tex` の `conj:existence-classification` を正本とする。
+  予想を導入しただけで計算表・分類器の `OPEN` を `YES` に変更しない。
+- 非可算体上の可算交叉の存在論と、任意の標数0代数閉体上の存在を区別する。
+  一つの係数の有限重み検査は全次数正則性を保証しない。
+  非可算体で全ての有限重み開集合の非空性を証明できれば、可算交叉から存在を得られる。
 - 本文に証明があること、今回論理を点検したこと、厳密計算を実行したこと、
   Lean等で形式検証したことを区別する。有限重みの消滅を全次数の正則性に格上げしない。
 - 既知結果・既知定理の帰結・新規性候補・仮定付き・証明未完成・予想を区別する。
@@ -30,9 +37,11 @@
 ## 現行研究一式
 
 - 主原稿は必ず `papers/triangular-ginzburg.tex` とする。本文のある主原稿を保持し、索引で代用しない。
-- 独立した四稿は `papers/regular-locus.tex`、`papers/white-surface-syzygies.tex`、
-  `papers/enlargement-obstructions.tex`、`papers/finite-purity.tex`。
-  役割はREADMEと研究方針に記載する。定理を無理に一稿へ統合したり本文を複製したりしない。
+- 主原稿は八章と付録A/Bからなる博士論文草稿。本文は `papers/chapters/`、
+  主予想と総論は `papers/sections/thesis_introduction.tex`、技術的証明は `papers/appendices/`。
+  存在問題・係数空間・White曲面・拡大障害・有限純性の有効な内容をこの一稿に統合している。
+  独立の投稿原稿を作る場合は役割をREADMEと方針に明記し、同じ本文の二重管理を避ける。
+  博士論文草稿という構成は、主予想の解決・優先性・学位審査・投稿の完了を意味しない。
 - 研究ノートは `papers/research-notes.tex`。有用な着想・反例・障害・未完成の写像・具体的入力を
   現在有効な知識として整理し、研究日誌や会話履歴を蓄積しない。
 - 原稿は特に指示がなければ日本語LuaLaTeX。著者表示・投稿先・投稿を推測で確定しない。
@@ -59,7 +68,7 @@
 
 - research-hubの `papers/paper-template.tex`、`papers/README.md`、`.latexmkrc`、
   `.vscode/settings.json`、`.vscode/extensions.json` を参照した構成を維持する。
-- rootから `latexmk`、全六文書と外部定理参照の確実な再生成には `python code/build_pdfs.py`。
+- rootから `latexmk`、博士論文と外部定理参照を持つ研究ノートの再生成には `python code/build_pdfs.py`。
   主原稿は `papers/`、分割稿はその下、出力PDFとSyncTeXは `build/` に置く。
 - 改名・移動時はinput・文献・外部参照・root指定・README・方針・ビルド設定を同時に直す。
 - 計算のコマンド・入力・基礎体・証明に対する役割は `research/verification.md` と各コード群のREADMEに記す。

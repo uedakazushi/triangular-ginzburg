@@ -1,11 +1,12 @@
 # 再現計算の入口
 
-2026-12-02 / v1.0
+2026-12-03 / v2.0
 
 ここには現行原稿の有限行列、整数テンソル、恒等式、明示サイクルを再現するコードを置く。
-保存済みの JSON 証明書と、この作業で実際に再実行した範囲は区別する。
-**今回の実行結果・未実行項目・組版状況の正本は [検証状態](../research/verification.md) である。**
+保存済みの JSON 証明書と、日付を付して記録した計算の実行結果は区別する。
+**実際の実行結果・未実行項目・組版状況の正本は [検証状態](../research/verification.md) である。**
 各 README のコマンドは再現手順であり、一覧の全コマンドを今回完走したという意味ではない。
+文書の日付更新だけで、計算結果を再検証済みとはしない。
 
 ## 環境と実行場所
 
@@ -36,13 +37,20 @@ python code/verify_core.py
 
 | コード群 | 主な対象 | 入出力と手順 |
 |---|---|---|
-| [numerical](numerical/README.md) | 数値的存在領域、Hilbert・正値錐の恒等式、334重み5複体 | 出力は `data/numerical/` |
-| [koszul](koszul/README.md) | 有限 Frobenius 模型、有限重みの完全性、対照テンソル | 入力は `integer_tensors.json`、保存済み証明書は同ディレクトリの `results/` |
-| [coefficient](coefficient/README.md) | 正則開集合、明示族、行列式・Schur・重み8の証明書 | 出力は `data/coefficient/` |
-| [enlargement](enlargement/README.md) | 入射障害、同時拡大、平方零退化と二因子 Tor | 保存済み証明書は同ディレクトリの `results/` |
-| [syzygy](syzygy/README.md) | White 曲面、Kronecker 評価、346補助加群・最初の純性 | 出力は `data/syzygy/` |
+| [numerical](numerical/README.md) | 第2〜5章：数値的存在領域、Hilbert・正値錐の恒等式、334重み5複体 | 出力は `data/numerical/` |
+| [koszul](koszul/README.md) | 第6・7章：有限 Frobenius 模型、有限重みの完全性、対照テンソル | 入力は `integer_tensors.json`、保存済み証明書は同ディレクトリの `results/` |
+| [coefficient](coefficient/README.md) | 第7章：正則開集合、明示族、行列式・Schur・重み8の証明書 | 出力は `data/coefficient/` |
+| [enlargement](enlargement/README.md) | 付録A：入射障害、同時拡大、平方零退化と二因子 Tor | 保存済み証明書は同ディレクトリの `results/` |
+| [syzygy](syzygy/README.md) | 第8章・付録B：White 曲面、Kronecker 評価、346補助加群・最初の純性 | 出力は `data/syzygy/` |
 
-`build_pdfs.py` は六つの現行 LuaLaTeX 文書と文献・相互参照を組版する入口である。
+`build_pdfs.py` は [博士論文主原稿](../papers/triangular-ginzburg.tex) と
+[研究ノート](../papers/research-notes.tex) の二文書を、この順で組版する入口である。
+博士論文は八章と二付録からなり、研究ノートはその定理番号を外部参照する。
+
+```bash
+python code/build_pdfs.py
+```
+
 組版依存と実際の組版確認状況はリポジトリの README と検証状態を参照する。
 
 ## 証明書を読む際の境界

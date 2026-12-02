@@ -1,0 +1,291 @@
+% !TeX root = ../triangular-ginzburg.tex
+% 2026-12-03 / v2.0
+\section{六点配置が与える普遍的な非存在}
+
+主予想\ref{conj:existence-classification}における $C=-2$ の例外は、
+変異の最小代表 $(3,3,4)$ に現れる。この章では、係数によらない重み5の障害を
+Segre 多様体の六点切断から導く。非存在は一般点での障害を半連続性により全係数へ移して得られ、
+特定のテンソルの有限計算だけに依存しない。
+
+\subsection{三十個の双対元}
+
+\begin{theorem}\label{ng:334}
+全ての $W\in k^3\otimes k^3\otimes k^4$ について
+\[
+ \dim(A_W)_{5,02}\ge30,\qquad
+ \dim H^{-1}(\Gamma_W)_{5,02}\ge1.
+\]
+従ってこの型には正則ポテンシャルがない。
+\end{theorem}
+\begin{proof}
+まず $W$ を一般に取る。収縮写像とその像を
+\[
+ m_W:Z^*\longrightarrow X\otimes Y,
+ \qquad m_W(\zeta)=(\operatorname{id}_X\otimes
+ \operatorname{id}_Y\otimes\zeta)(W),
+ \qquad B=m_W(Z^*)
+\]
+とおく。一般の $W$ では $m_W$ は単射で、$B$ は一般の4次元部分空間である。
+従って
+\[
+ D=(X\otimes Y)/B,\qquad \dim D=5,
+ \qquad D^*=B^\perp\subset X^*\otimes Y^*
+\]
+となる。
+
+Segre 多様体
+\[
+ S=\mathbb P(X^*)\times\mathbb P(Y^*)
+ \ \subset\ \mathbb P(X^*\otimes Y^*)\cong\mathbb P^8
+\]
+は次元4、次数 $\binom42=6$ である。
+一般の $\mathbb P(D^*)\cong\mathbb P^4$ との交わりは、相異なる6点
+\begin{equation}\label{ng:334-sixpoints}
+ S\cap\mathbb P(D^*)
+ =\{[p_1],\ldots,[p_6]\},\qquad
+ p_i=\xi_i\otimes\eta_i\in D^*,
+ \quad \xi_i\in X^*,\quad\eta_i\in Y^*
+\end{equation}
+からなる。
+
+この6点は $\mathbb P(D^*)$ 内で線形一般位置にある。
+そのことを確認するため、$\mathbb P(D^*)$ を切り出す4枚の一般超平面のうち、
+最初の3枚で $S$ を切る。
+Bertini の定理と随伴公式により、得られる曲線
+$E\subset\mathbb P^5$ は滑らかな連結楕円曲線である。
+実際、$H=\mathcal O_S(1,1)$ とおけば $K_S=-3H$ なので $K_E=0$ であり、
+$\deg\mathcal O_E(1)=H^4=6$ である。
+また線形切断の Koszul 解像と K\"unneth 公式から
+\[
+ H^0(E,\mathcal O_E(1))
+ \cong H^0(S,H)/\langle\text{最初の3枚の超平面の方程式}\rangle
+\]
+であり、その次元は $9-3=6$ である。従って $E\subset\mathbb P^5$ は線形正規である。
+最後の超平面が切り出す因子を $\Delta=p_1+\cdots+p_6$ と書くと、
+各 $i$ について
+\[
+ h^0\bigl(E,\mathcal O_E(1)(-\Delta+p_i)\bigr)
+ =h^0\bigl(E,\mathcal O_E(p_i)\bigr)=1.
+\]
+従って、6点のうち任意の5点を含む $\mathbb P^5$ の超平面は、
+この最後の超平面に限られる。つまり任意の5点は $\mathbb P(D^*)$ 全体を張る。
+このため代表元 $p_i$ をそれぞれ非零定数倍して、
+\begin{equation}\label{ng:334-frame}
+ p_1,\ldots,p_5\text{ は }D^*\text{ の基底},
+ \qquad p_6=p_1+\cdots+p_5
+\end{equation}
+とできる。
+
+さらに一般の $B$ は非零の階数1のテンソルを含まない。
+これは $\mathbb P(B)\cong\mathbb P^3$ が、双対側の Segre 多様体
+\[
+ \mathbb P(X)\times\mathbb P(Y)\subset\mathbb P(X\otimes Y)\cong\mathbb P^8
+\]
+と交わらないことを意味する。その Segre 多様体の次元は4であり、
+$3+4<8$ なので一般の $\mathbb P^3$ はこれと交わらない。
+従って
+\begin{equation}\label{ng:334-no-rank-one}
+ \zeta\ne0\quad\Longrightarrow\quad
+ \rk m_W(\zeta)\geq2.
+\end{equation}
+ここでは $X\otimes Y$ の元を写像 $Y^*\to X$ とみなしている。
+以上の条件はそれぞれ非空な開条件なので、一般の $W$ に対して同時に成立する。
+
+\smallskip
+\noindent\textbf{異なる2点から得られる双対元。}
+
+収縮による双線形写像を
+\[
+ \tau:X^*\times Y^*\longrightarrow Z,
+ \qquad \tau(\xi,\eta)
+ =(\xi\otimes\eta\otimes\operatorname{id}_Z)(W)
+\]
+と書く。$p_i\in B^\perp$ であることは $\tau(\xi_i,\eta_i)=0$ と同値である。
+そこで
+\[
+ U_i=\tau(X^*,\eta_i)\subset Z,
+ \qquad V_j=\tau(\xi_j,Y^*)\subset Z
+\]
+とおくと、$\dim U_i\leq2$、$\dim V_j\leq2$ である。
+
+交わり \eqref{ng:334-sixpoints} は有限なので、$i\ne j$ なら
+$[\xi_i]\ne[\xi_j]$ かつ $[\eta_i]\ne[\eta_j]$ である。
+例えば $[\xi_i]=[\xi_j]$ なら、2点を結ぶ Segre 多様体上の直線が
+$\mathbb P(D^*)$ に含まれてしまう。
+また $i\ne j$ に対して
+\[
+ \tau(\xi_j,\eta_i)\ne0
+\]
+である。零であれば $[\xi_j\otimes\eta_i]$ も交わりに属し、
+$[\xi_j\otimes\eta_j]$ と結ぶ直線が再び交わりに含まれてしまうからである。
+この非零元は $U_i\cap V_j$ に属するため、
+\[
+ \dim(U_i+V_j)\leq2+2-1=3.
+\]
+$\dim Z=4$ なので、各順序付きの組 $i\ne j$ に対して
+\begin{equation}\label{ng:334-zeta}
+ 0\ne\zeta_{ij}\in(U_i+V_j)^\perp\subset Z^*
+\end{equation}
+を選べる。
+
+長さ5の道は $XYZXY$ の型である。
+2か所の $XY$ の関係を先に割ると $D\otimes Z\otimes D$ が得られる。
+残る関係の空間は
+\[
+ \mathcal L\otimes D+D\otimes\mathcal R,
+\]
+ただし $\mathcal L\subset D\otimes Z$ は
+$X\otimes\langle\partial_\xi W:\xi\in X^*\rangle$ の像、
+$\mathcal R\subset Z\otimes D$ は
+$\langle\partial_\eta W:\eta\in Y^*\rangle\otimes Y$ の像である。
+ここで $\partial_\xi W\in Y\otimes Z$、
+$\partial_\eta W\in Z\otimes X$ は巡回微分を表す。
+従って
+\begin{equation}\label{ng:334-geometric-quotient}
+ (A_W)_{5,02}
+ \cong
+ \frac{D\otimes Z\otimes D}
+ {\mathcal L\otimes D+D\otimes\mathcal R}.
+\end{equation}
+
+各 $i\ne j$ に対して
+\[
+ F_{ij}=p_i\otimes\zeta_{ij}\otimes p_j
+ \in D^*\otimes Z^*\otimes D^*
+\]
+とおく。$p_i=\xi_i\otimes\eta_i$ と $\zeta_{ij}(U_i)=0$ により、
+$F_{ij}$ は $\mathcal L\otimes D$ を零に送る。
+同様に $p_j=\xi_j\otimes\eta_j$ と $\zeta_{ij}(V_j)=0$ により、
+$D\otimes\mathcal R$ も零に送る。
+従って $F_{ij}$ は \eqref{ng:334-geometric-quotient} の商の双対元を定める。
+
+\smallskip
+\noindent\textbf{30個の元の線形独立性。}
+
+まず $i\ne j$ なら $\zeta_{ij}$ と $\zeta_{ji}$ は比例しない。
+比例すると仮定し、その共通の非零方向を $\zeta$ とする。
+\eqref{ng:334-zeta} の条件から
+\[
+ m_W(\zeta)(\eta_i)=0,
+ \qquad m_W(\zeta)(\eta_j)=0
+\]
+となる。$\eta_i,\eta_j$ は線形独立なので
+$\rk m_W(\zeta)\leq1$ となり、\eqref{ng:334-no-rank-one} と矛盾する。
+
+いま線形関係
+\[
+ \sum_{i\ne j}\lambda_{ij}
+ p_i\otimes\zeta_{ij}\otimes p_j=0
+\]
+があるとする。\eqref{ng:334-frame} を使って最初と最後の因子を
+基底 $p_1,\ldots,p_5$ で展開すると、各 $r=1,\ldots,5$ に対し
+両端が $p_r,p_r$ となる成分は
+\[
+ \lambda_{r6}\zeta_{r6}+\lambda_{6r}\zeta_{6r}=0
+\]
+である。2つの $\zeta$ は線形独立だから、
+$\lambda_{r6}=\lambda_{6r}=0$ となる。
+残る関係は $1\leq i,j\leq5$、$i\ne j$ の項だけであり、
+$p_1,\ldots,p_5$ が基底かつ $\zeta_{ij}\ne0$ であることから
+全ての $\lambda_{ij}$ が零となる。
+これで $6\cdot5=30$ 個の $F_{ij}$ の線形独立性が示された。
+従って一般の $W$ に対して
+\begin{equation}\label{ng:334-geometric-bound}
+ \dim_k(A_W)_{5,02}\geq30
+\end{equation}
+である。
+
+\smallskip
+\noindent\textbf{全ポテンシャルへの帰結。}
+
+固定した道の基底で道長5の関係を並べると、その係数は $W$ の係数の多項式となる。
+従って $(A_W)_{5,02}$ の次元は上半連続であり、一般点で最小となる。
+\eqref{ng:334-geometric-bound} は、この次元が任意の $W$ に対して30以上であることを含意する。
+
+重み5、始点0、終点2の Ginzburg 複体の次元は
+\[
+ 0\longrightarrow k^8\longrightarrow k^{163}
+ \longrightarrow k^{450}\longrightarrow k^{324}\longrightarrow0
+\]
+であり、右端を次数0とする。次数 $-3$ の基底は $t_0z_j^*,z_j^*t_2$。
+それらの微分における $x_1x_1^*z_j^*$ と $z_j^*y_1^*y_1$ の係数を順に見ると、
+左端の微分は $W$ によらず単射である。
+Euler 特性が29であるため
+$h^{-1}=h^0+h^{-2}-29\ge1$ となる。
+\end{proof}
+
+\begin{corollary}\label{ng:numerical-obstruction}
+正則性の必要条件は $C=0$ または $C\le-7$ である。
+\end{corollary}
+\begin{proof}
+最小代表で \eqref{ng:reduced-bound} を用いる。
+$a\ge4$ なら $C\le-16$、$a=3,b\ge4$ なら $C\le-7$。
+$a=b=3$ では $c=3,4$ だけで、それぞれ $C=0,-2$ である。
+後者を定理\ref{ng:334}と変異不変性で除く。
+\end{proof}
+
+\subsection{数値的正値性は十分でない}
+
+上の非存在は Hilbert 行列の係数が負になるためではない。
+$M$ を $(3,3,4)$ の隣接行列、$H=(I-Mt+M^{\mathsf T}t^2-It^3)^{-1}$ とする。
+
+\begin{proposition}\label{ng:positivity}
+$H$, $(M^{\mathsf T}-tI)H$, $(M-M^{\mathsf T}t-t^2I)H$ の全係数は非負である。
+従って Bocklandt の三つの数値的条件はポテンシャルの存在に十分でない。
+\end{proposition}
+\begin{proof}
+$D=(1-s)(1-4s+s^2)$, $D^{-1}=\sum d_ns^n$ とすると
+$d_0=1,d_1=5$, $d_n=4d_{n-1}-d_{n-2}+1$ であり、帰納的に $d_n\ge3d_{n-1}>0$。
+三つの分子行列は順に
+\[
+\begin{pmatrix}
+1+7s+s^2&t(3+9s)&t^2(5+4s)\\
+t^2(9+3s)&1+14s+s^2&t(3+9s)\\
+t(4+5s)&t^2(9+3s)&1+7s+s^2
+\end{pmatrix},
+\]
+\[
+\begin{pmatrix}
+t(15+13s-s^2)&t^2(33+3s)&4+23s\\
+3+12s&t(8+13s-s^2)&t^2(12+3s)\\
+t^2(23+4s)&3+33s&t(8+20s-s^2)
+\end{pmatrix},
+\]
+\[
+\begin{pmatrix}
+t^2(10-18s-s^2)&3+3s-18s^2&t(5-6s-8s^2)\\
+t(9-15s-6s^2)&t^2(17-32s-s^2)&3+3s-18s^2\\
+4-3s-10s^2&t(9-15s-6s^2)&t^2(10-18s-s^2)
+\end{pmatrix}.
+\]
+最初の二つは直ちに非負である。最後の行列の六種類の分子を
+表示順に $10-18s-s^2$, $3+3s-18s^2$, $5-6s-8s^2$,
+$9-15s-6s^2$, $17-32s-s^2$, $4-3s-10s^2$ と取る。
+$D$ で割った $s$ の係数は $32,18,19,30,53,17$、
+$n\ge2$ の係数はそれぞれ
+$\frac{35}{9}d_n,d_n,\frac{19}{9}d_n,\frac{10}{3}d_n,
+\frac{56}{9}d_n,\frac{17}{9}d_n$ 以上である。
+同文献における最後の符号を $+t^2I$ と解釈しても、非負な $2t^2H$ を加えるだけである。
+\end{proof}
+
+\subsection{一般点での障害の大きさ}
+
+非存在の証明には計算機は不要であるが、障害の正確な大きさも確定できる。
+\begin{proposition}\label{ng:334-exact}
+一般の $(3,3,4)$ テンソルの重み5、端点 $02$ における
+コホモロジー次元は $(h^{-3},h^{-2},h^{-1},h^0)=(0,0,1,30)$ である。
+\end{proposition}
+\begin{proof}
+添字を0から取り、
+\begin{align*}
+W_0={}&x_0y_1z_0+x_0y_2z_1+x_1y_0z_2+x_1y_2z_3\\
+&+x_2y_0(z_0+z_1+z_2+z_3)
+ +x_2y_1(2z_0+3z_1+5z_2+7z_3)
+\end{align*}
+を用いる。定理\ref{ng:334}の複体を通常の道の基底で書き、
+graded Leibniz 則で微分を構成すると、$\QQ$ 上の階数は順に $8,155,294$ となる。
+独立に実行できる証明書 \texttt{code/numerical/weight5\_complex.py} は
+全ての基底語、微分、$d^2=0$ および有理数階数を定義から生成する。
+従ってこの点で主張の次元を得る。定理\ref{ng:334}の普遍下界と
+コホモロジー次元の上半連続性を合わせれば一般点の等式になる。
+\end{proof}
